@@ -320,3 +320,7 @@ body.app-stamp button:active,body.app-palchejil button:active{transform:none}
 #lifeNav,#lifeNav *{box-sizing:border-box}
 body.app-gojeon main>header{padding-top:24px!important}
 body.app-gojeon #lifeNav{background:rgba(30,37,32,.9)}
+/* 배경음 고르기: 종류가 늘어 옆으로 밀어서 고름 */
+body.app-gojeon [aria-label^="BGM 소리 고르기"]{display:flex;overflow-x:auto;scrollbar-width:none;gap:2px;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent);padding-right:18px}
+body.app-gojeon [aria-label^="BGM 소리 고르기"]::-webkit-scrollbar{display:none}
+body.app-gojeon [aria-label^="BGM 소리 고르기"] button{flex:none;padding:9px 13px;font-size:13px}
