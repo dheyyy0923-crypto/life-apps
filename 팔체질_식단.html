@@ -175,6 +175,14 @@ footer a{color:inherit;font-weight:700}
 .scroll-btns{position:fixed;right:10px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;display:flex;flex-direction:column;border:1px solid var(--border);border-radius:999px;background:var(--surface);box-shadow:0 6px 20px rgba(16,42,28,.18);overflow:hidden}
 .scroll-btns button{width:44px;height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:var(--accent);line-height:1.1}
 .scroll-btns .sep{height:1px;background:var(--border);margin:0 10px}
+.pc-file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.pc-photo-prev{margin-top:14px;border-radius:14px;overflow:hidden;background:var(--fill,#EDF0EC);text-align:center}
+.pc-photo-prev img{display:block;width:100%;max-height:340px;object-fit:contain}
+.pc-prog{display:flex;align-items:center;gap:10px;margin-top:12px}
+.pc-prog progress{flex:1;height:12px;accent-color:var(--ink,#101A15)}
+.pc-prog span{font-weight:900;font-size:15px;min-width:42px;text-align:right}
+.pc-edit{margin-top:16px}
+.pc-edit summary{font-weight:800;font-size:15px;cursor:pointer;padding:6px 0}
 </style>
 <link rel="stylesheet" href="theme.css?v=8">
 <meta name="theme-color" content="#F3F5F2">
@@ -485,6 +493,18 @@ function loadMyMeals() {
 }
 function saveMyMeals(list) { try { localStorage.setItem("palchejil-my-meals", JSON.stringify(list)); } catch (e) {} }
 function myPlace() { try { return localStorage.getItem("palchejil-my-place") || ""; } catch (e) { return ""; } }
+// 한 달 식단표(달, 메뉴 글) 저장: 나갔다 들어와도 그대로 보이게
+function loadMonthStore() { try { var r = JSON.parse(localStorage.getItem("palchejil-my-month") || "null"); return r && typeof r === "object" ? r : null; } catch (e) { return null; } }
+function saveMonthStore(ym, text) { try { localStorage.setItem("palchejil-my-month", JSON.stringify({ ym: ym, text: text })); } catch (e) {} }
+// 저장된 하루치 식단으로 한 달 메뉴 글 만들기(예전에 넣은 기록용)
+function monthTextFromMeals(ym) {
+  return loadMyMeals().filter(function (m) { return m.date.slice(0, 7) === ym; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; }).map(function (m) {
+    return Number(m.date.slice(5, 7)) + "/" + Number(m.date.slice(8, 10)) + "\n" + m.items.map(function (it) { return it.name + (it.codes && it.codes.length ? "(" + it.codes.join(".") + ")" : ""); }).join("\n");
+  }).join("\n\n");
+}
+// 사진 올리기 상태(화면을 다시 그려도 유지)
+var ocrPhoto = null, ocrBusy = false, ocrPct = 0, ocrMsgText = "";
+function setOcrMsg(t) { ocrMsgText = t; var el = document.getElementById("ocrMsg"); if (el) el.textContent = t; }
 function worstTier(list) { var w = null; list.forEach(function (t) { if (t && (w === null || TIER_ORDER[t] > TIER_ORDER[w])) w = t; }); return w; }
 function ingredientMap(cid) {
   var map = {};
@@ -559,14 +579,24 @@ function mealFormHtml(day) {
     '<button type="button" data-action="pc-tab" data-tab="day" class="' + (mealTab === "day" ? "on" : "") + '">하루씩</button></div>';
   var place = '<label>직장 이름 <input id="myPlace" value="' + esc(myPlace()) + '" placeholder="예: 우리 회사, ○○초등학교"></label>';
   if (mealTab === "month") {
+    var ms = loadMonthStore();
+    var mym = ms && ms.ym ? ms.ym : ym;
+    var mtext = ms && typeof ms.text === "string" ? ms.text : monthTextFromMeals(mym);
+    var photoPart = ocrPhoto
+      ? '<div class="pc-photo-prev"><img src="' + esc(ocrPhoto.url) + '" alt="고른 식단표 사진"></div>' +
+        '<div class="pc-btns"><button type="button" class="pc-btn" data-action="pc-ocr-start"' + (ocrBusy ? " disabled" : "") + ">" + (ocrBusy ? "읽는 중…" : "올리기 · 읽기 시작") + "</button>" +
+        (ocrBusy ? "" : '<button type="button" class="pc-btn ghost" data-action="pc-photo">다른 사진 고르기</button>') + "</div>" +
+        (ocrBusy ? '<div class="pc-prog"><progress id="ocrProg" max="100" value="' + ocrPct + '"></progress><span id="ocrPct">' + ocrPct + "%</span></div>" : "")
+      : '<div class="pc-btns"><button type="button" class="pc-btn ghost" data-action="pc-photo">📷 식단표 사진 찍기 · 고르기</button></div>' +
+        '<p class="pc-hint pc-faint">사진을 찍거나 고른 다음 「올리기」를 누르면 한 달치 메뉴를 읽어서, 날짜마다 내 체질에 맞는지 분석해 드려요.</p>';
     return '<div class="pc-box">' + tabs + place +
-      '<label>몇 월 식단표인가요? <input type="month" id="myMonth" value="' + esc(ym) + '"></label>' +
-      '<input type="file" id="menuPhoto" accept="image/*" capture="environment" hidden>' +
-      '<div class="pc-btns"><button type="button" class="pc-btn ghost" data-action="pc-photo">📷 식단표 사진 찍기 · 고르기</button></div>' +
-      '<p class="pc-hint pc-faint">식단표 사진을 찍으면 한 달치 메뉴를 읽어서, 날짜마다 내 체질에 맞는지 분석해 드려요.</p>' +
-      '<p class="pc-hint" id="ocrMsg" aria-live="polite"></p>' +
-      '<label>한 달 메뉴 <textarea id="myMonthMenu" rows="9" placeholder="사진을 찍으면 한 달치 메뉴가 여기에 들어와요.&#10;직접 적어도 돼요. 날짜 다음 줄부터 메뉴를 한 줄에 하나씩.&#10;&#10;12/1&#10;현미밥&#10;된장국(5.6)&#10;12/2&#10;제육볶음(10)"></textarea></label>' +
-      '<div class="pc-btns"><button type="button" class="pc-btn" data-action="pc-month-save">한 달 식단 분석하기</button></div></div>';
+      '<label>몇 월 식단표인가요? <input type="month" id="myMonth" value="' + esc(mym) + '"></label>' +
+      '<input type="file" id="menuPhoto" accept="image/*" class="pc-file" tabindex="-1" aria-hidden="true">' +
+      photoPart +
+      '<p class="pc-hint" id="ocrMsg" aria-live="polite">' + esc(ocrMsgText) + "</p>" +
+      '<details class="pc-edit"><summary>메뉴 직접 적기 · 고치기</summary>' +
+      '<label>한 달 메뉴 <textarea id="myMonthMenu" rows="9" placeholder="사진을 올리면 한 달치 메뉴가 여기에 들어와요.&#10;직접 적어도 돼요. 날짜 다음 줄부터 메뉴를 한 줄에 하나씩.&#10;&#10;12/1&#10;현미밥&#10;된장국(5.6)&#10;12/2&#10;제육볶음(10)">' + esc(mtext) + "</textarea></label>" +
+      '<div class="pc-btns"><button type="button" class="pc-btn" data-action="pc-month-save">한 달 식단 분석하기</button></div></details></div>';
   }
   return '<div class="pc-box">' + tabs + place +
     '<label>날짜 <input type="date" id="myDate" value="' + esc(day ? day.date : todayIso()) + '"></label>' +
@@ -602,7 +632,7 @@ function prepMenuPhoto(file) {
 }
 // 식단표 사진 OCR 결과(단어 위치)를 날짜 칸별 메뉴로 정리
 function menuOcrToText(words, ym) {
-  var FIX = [[/[뷰부류복]음/g, "볶음"], [/톤까스/g, "돈까스"], [/돈가스/g, "돈까스"], [/어[목룩륵]/g, "어묵"], [/고동어/g, "고등어"], [/^글$/, "귤"], [/나몰/g, "나물"], [/묶음/g, "볶음"], [/[총롱]나물/g, "콩나물"], [/[씨짜]개/g, "찌개"], [/^투부/, "두부"], [/조[힘팀]/g, "조림"], [/(^|\s)[까꾸깍깜짝꺽]두?기(?=[(\d\s.,]|$)/g, "$1깍두기"], [/떡[뷰부복보볶]이/g, "떡볶이"], [/붙고기/g, "불고기"], [/보음/g, "볶음"], [/[?¿!]+$/, ""]];
+  var FIX = [[/[뷰부류복]음/g, "볶음"], [/톤까스/g, "돈까스"], [/돈가스/g, "돈까스"], [/어[목룩륵]/g, "어묵"], [/고동어/g, "고등어"], [/^글$/, "귤"], [/나몰/g, "나물"], [/묶음/g, "볶음"], [/[총롱]나물/g, "콩나물"], [/[씨짜]개/g, "찌개"], [/^투부/, "두부"], [/조[힘팀]/g, "조림"], [/(^|\s)[까꾸깍깜짝꺽]두?기(?=[(\d\s.,]|$)/g, "$1깍두기"], [/떡[뷰부복보볶]이/g, "떡볶이"], [/붙고기/g, "불고기"], [/참쌀/g, "찹쌀"], [/참스테이크/g, "찹스테이크"], [/단팔/g, "단팥"], [/감글/g, "감귤"], [/달갈/g, "달걀"], [/만듯/g, "만둣"], [/보음/g, "볶음"], [/[?¿!]+$/, ""]];
   var y = Number(ym.slice(0, 4)), m = Number(ym.slice(5, 7));
   var ws = words.filter(function (w) { return w && w.text && w.text.trim(); }).map(function (w) {
     var b = w.bbox; return { t: w.text.trim(), x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1, cx: (b.x0 + b.x1) / 2, cy: (b.y0 + b.y1) / 2, h: b.y1 - b.y0, line: w.line };
@@ -635,7 +665,7 @@ function menuOcrToText(words, ym) {
   var anchors = ws.filter(function (w) {
     var v = null, tt = w.t.replace(/^[^\d(]+/, ""), mm = tt.match(/^(\d{1,2})\s*[\/월]\s*(\d{1,2})(?:[^가-힣]{0,5}|일?\s*\(?[월화수목금토일].{0,3})$/);
     if (mm && +mm[1] === m) { v = +mm[2]; if (v > 31) v = +String(mm[2]).charAt(0); }
-    else if ((mm = tt.match(/^\(?(\d{1,2})\)?(?:일)?(?:\(?[월화수목금토일](?:요일)?\)?)?[.,]?$/))) v = +mm[1];
+    else if ((mm = w.t.match(/^(\d{1,2})(?:일)?(?:\(?[월화수목금토일](?:요일)?\)?)?[.,]?$/))) v = +mm[1];
     if (!v || v < 1 || v > 31) return false;
     // 바로 왼쪽에 글자가 붙어 있으면 알레르기 번호이지 날짜가 아님
     var leftNb = ws.some(function (o) { return o !== w && Math.abs(o.cy - w.cy) < H * 0.7 && o.x1 <= w.x0 + 2 && w.x0 - o.x1 < H * 2.5; });
@@ -700,6 +730,11 @@ function menuOcrToText(words, ym) {
     if (!key || key < 1 || key > 31) return;
     (cells[key] = cells[key] || []).push(w);
   });
+  // 칸 오른쪽 끝(줄이 넘쳐서 다음 줄로 이어졌는지 보려고)
+  var colRight = cols.map(function (c, i) { return cols[i + 1] ? cols[i + 1].left - H * 0.3 : null; });
+  ws.forEach(function (w) { var ci = colOf(w.x0 + H * 0.5); if (ci >= 0 && !cols[ci + 1]) colRight[ci] = Math.max(colRight[ci] || 0, w.x1); });
+  var SKIP = /^(중식|석식|조식|점심|식단표?|급식|영양|에너지|열량|탄수화물|단백질|지방|비타민|칼슘|철분|티아민|리보플라빈|나트륨|원산지|알레르기|kcal|mg)/;
+  var JUNK = /[|_~`'"“”‘’<>\[\]{}#@$%^*=+\\、：:;!?¿]/g;
   var out = [], n = 0;
   Object.keys(cells).map(Number).sort(function (a, b) { return a - b; }).forEach(function (d) {
     // 같은 높이끼리 한 줄로
@@ -707,23 +742,45 @@ function menuOcrToText(words, ym) {
       var L = lines[lines.length - 1];
       if (L && Math.abs(w.cy - L.cy) < H * 0.6) L.ws.push(w); else lines.push({ cy: w.cy, ws: [w] });
     });
-    var items = [];
+    var ci = colOf(cells[d][0].x0 + H * 0.5), right = colRight[ci] || 0;
+    // 줄을 이어 붙이기: 칸 끝까지 찬 줄이나 괄호·빗금에서 끊긴 줄은 띄어 쓰지 않고 붙임
+    var all = "", prevFull = false;
     lines.forEach(function (L) {
-      var sorted = L.ws.sort(function (a, b) { return a.x0 - b.x0; }), s = "";
-      sorted.forEach(function (w, i) { s += (i && w.x0 - sorted[i - 1].x1 > H * 1.1 ? " " : "") + w.t; });
-      FIX.forEach(function (f) { s = s.replace(f[0], f[1]); });
-      s = s.replace(/[|_~`'"“”‘’<>\[\]{}#@$%^&*=+\\]/g, "").trim();
-      if ((s.match(/[가-힣]/g) || []).length < 1) return;
-      if (/^\(?[월화수목금토일](?:요일)?\)?$/.test(s)) return;
-      // 끝에 붙은 알레르기 번호 → (5.6)
-      var mm = s.match(/^(.*?[가-힣a-zA-Z)）])\s*\(?((?:\d{1,2}\s*[.,·]\s*)*\d{1,2})[.,]?\)?\.?$/);
-      if (mm) { var codes = mm[2].split(/[^\d]+/).filter(function (x) { return x && +x >= 1 && +x <= 19; }); s = mm[1].trim() + (codes.length ? "(" + codes.join(".") + ")" : ""); }
-      s = s.replace(/[.,]+$/, "").trim();
-      if ((s.replace(/\(.*\)$/, "").match(/[가-힣]/g) || []).length < 1) return;
-      items.push(s);
+      var sorted = L.ws.sort(function (a, b) { return a.x0 - b.x0; }), t = "";
+      sorted.forEach(function (w, i) { t += (i && w.x0 - sorted[i - 1].x1 > H * 1.1 ? " " : "") + w.t; });
+      t = t.replace(JUNK, "").trim();
+      if (!t) return;
+      var open = (all.match(/\(/g) || []).length > (all.match(/\)/g) || []).length;
+      var glue = !all ? "" : (open || /[\/&]$/.test(all) || /^[\/&]/.test(t) || (prevFull && /[가-힣]$/.test(all) && /^[가-힣]/.test(t))) ? "" : " ";
+      all += glue + t;
+      prevFull = right && sorted[sorted.length - 1].x1 > right - H * 1.6;
     });
-    if (!items.length) return;
-    n++; out.push(m + "/" + d); items.forEach(function (it) { out.push(it); }); out.push("");
+    // 메뉴 하나씩 나누기: 알레르기 번호 묶음 뒤, 줄 바꿈 자리, 밥 뒤, 끝의 우유 앞
+    var items = [], parts = all.split(/(\([\d\s.,·]+\)?)/);
+    parts.forEach(function (part) {
+      if (/^\([\d\s.,·]+\)?$/.test(part)) {
+        var codes = part.split(/[^\d]+/).filter(function (x) { return x && +x >= 1 && +x <= 19; });
+        if (items.length && codes.length && !items[items.length - 1].codes.length) items[items.length - 1].codes = codes;
+        return;
+      }
+      part.split(/\s+/).forEach(function (tok) {
+        if (!tok) return;
+        var cm = tok.match(/^(.*?[가-힣)])((?:\d{1,2}[.,])*\d{1,2})[.,]?$/), codes = [];
+        if (cm) { tok = cm[1]; codes = cm[2].split(/[^\d]+/).filter(function (x) { return x && +x >= 1 && +x <= 19; }); }
+        var pieces = tok.replace(/([가-힣]{1,}밥)(?=[가-힣]{2,})/g, "$1 ").replace(/([가-힣])(우유)$/, "$1 $2").split(" ");
+        pieces.forEach(function (pc, i) { items.push({ name: pc, codes: i === pieces.length - 1 ? codes : [] }); });
+      });
+    });
+    var names = [];
+    items.forEach(function (it) {
+      var nm = it.name.replace(/^[^가-힣(]+/, "").replace(/[.,]+$/, "");
+      FIX.forEach(function (f) { nm = nm.replace(f[0], f[1]); });
+      if ((nm.match(/[가-힣]/g) || []).length < 1 || SKIP.test(nm)) return;
+      if (/^[월화수목금토일](요일)?$/.test(nm.replace(/[()]/g, ""))) return;
+      names.push(nm + (it.codes.length ? "(" + it.codes.join(".") + ")" : ""));
+    });
+    if (!names.length) return;
+    n++; out.push(m + "/" + d); names.forEach(function (it) { out.push(it); }); out.push("");
   });
   return { text: out.join("\n").trim(), days: n, ym: y + "-" + String(m).padStart(2, "0") };
 }
@@ -1160,12 +1217,81 @@ function setQuery(name, scrollTop) {
   if (scrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+// 한 달 메뉴 글을 날짜별로 저장하고 분석 화면 보여 주기
+function analyzeMonth() {
+  var pl = (document.getElementById("myPlace") || {}).value || "";
+  try { localStorage.setItem("palchejil-my-place", pl.trim()); } catch (err) {}
+  var ym2 = (document.getElementById("myMonth") || {}).value || todayIso().slice(0, 7);
+  var text = (document.getElementById("myMonthMenu") || {}).value || "";
+  saveMonthStore(ym2, text);
+  var parsed = parseMonthText(text, ym2);
+  var keys = Object.keys(parsed).filter(function (k) { return parsed[k].length; });
+  if (!keys.length) { setOcrMsg("날짜를 찾지 못했어요. 날짜(예: 12/1)를 한 줄에 쓰고 그 아래에 메뉴를 적어 주세요."); return 0; }
+  var list2 = loadMyMeals().filter(function (x) { return keys.indexOf(x.date) < 0; });
+  keys.forEach(function (k) { list2.push({ date: k, items: parsed[k] }); });
+  saveMyMeals(list2);
+  keys.sort(); state.mealDate = keys.filter(function (k) { return k >= todayIso(); })[0] || keys[0];
+  mealTab = "month";
+  var h2b = document.querySelector("#sec-meals h2"); if (h2b) h2b.textContent = "직장 식단표" + (pl.trim() ? " · " + pl.trim() : "");
+  renderMeals();
+  var mh = document.querySelector(".meal-head"); if (mh && mh.scrollIntoView) mh.scrollIntoView({ behavior: "smooth", block: "start" });
+  return keys.length;
+}
+// 고른 사진 올려서 글자 읽기: 진행 막대를 보여 주고, 다 읽으면 바로 분석
+function setOcrProgress(pct) {
+  ocrPct = Math.max(ocrPct, Math.min(100, Math.round(pct)));
+  var pr = document.getElementById("ocrProg"), sp = document.getElementById("ocrPct");
+  if (pr) pr.value = ocrPct; if (sp) sp.textContent = ocrPct + "%";
+}
+function startMenuOcr() {
+  if (!ocrPhoto || ocrBusy) return;
+  var file = ocrPhoto.file;
+  ocrBusy = true; ocrPct = 0; ocrMsgText = "사진을 올렸어요. 읽기 도구를 준비하는 중이에요… (처음에는 30초쯤 걸려요)";
+  renderMeals();
+  var pv = document.querySelector(".pc-prog"); if (pv && pv.scrollIntoView) pv.scrollIntoView({ behavior: "smooth", block: "center" });
+  var fail = function (t) { ocrBusy = false; ocrPct = 0; ocrMsgText = t; renderMeals(); };
+  var go = function () {
+    setOcrProgress(3);
+    prepMenuPhoto(file).then(function (img) {
+      setOcrProgress(8);
+      return window.Tesseract.recognize(img, "kor", {
+        logger: function (m) {
+          if (!m || typeof m.progress !== "number") return;
+          if (m.status === "recognizing text") { setOcrProgress(40 + m.progress * 60); setOcrMsg("사진 속 글자를 읽는 중이에요…"); }
+          else if (/language|traineddata/.test(m.status || "")) { setOcrProgress(10 + m.progress * 25); setOcrMsg("한글 읽기 자료를 내려받는 중이에요… (처음 한 번만)"); }
+          else setOcrProgress(Math.min(38, ocrPct + 1));
+        }
+      }, { text: true, blocks: true });
+    }).then(function (r) {
+      var data = (r && r.data) || {}, words = [];
+      (data.blocks || []).forEach(function (b) { (b.paragraphs || []).forEach(function (p) { (p.lines || []).forEach(function (l) { (l.words || []).forEach(function (w) { words.push(w); }); }); }); });
+      if (!words.length && data.words) words = data.words;
+      var monthEl = document.getElementById("myMonth");
+      var res = menuOcrToText(words, (monthEl && monthEl.value) || todayIso().slice(0, 7));
+      var ta = document.getElementById("myMonthMenu");
+      ocrBusy = false; ocrPct = 0;
+      if (res.days >= 1) {
+        if (monthEl && res.ym) monthEl.value = res.ym;
+        if (ta) ta.value = res.text;
+        if (ocrPhoto) { URL.revokeObjectURL(ocrPhoto.url); ocrPhoto = null; }
+        ocrMsgText = res.days + "일치 메뉴를 읽어서 분석했어요. 아래에서 날짜별로 볼 수 있어요.";
+        analyzeMonth();
+      } else {
+        fail("식단표에서 날짜 칸을 찾지 못했어요. 식단표 전체가 화면에 반듯하게 들어오게 다시 찍어서 올려 주세요.");
+      }
+    }).catch(function () { fail("사진을 읽지 못했어요. 「올리기 · 읽기 시작」을 다시 누르거나 직접 적어 주세요."); });
+  };
+  if (window.Tesseract) go();
+  else { var sc = document.createElement("script"); sc.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"; sc.onload = go; sc.onerror = function () { fail("사진 읽기 도구를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요."); }; document.head.appendChild(sc); }
+}
+
 document.addEventListener("click", function (e) {
   var btn = e.target.closest ? e.target.closest("[data-action]") : null;
   if (!btn) return;
   var action = btn.getAttribute("data-action");
   if (action === "pick-const") {
     state.cid = btn.getAttribute("data-id");
+    try { localStorage.setItem("palchejil-my-cid", state.cid); } catch (err) {}
     state.query = "";
     state.mealDate = null;
     state.nutFilter = null;
@@ -1173,6 +1299,7 @@ document.addEventListener("click", function (e) {
     window.scrollTo({ top: 0 });
   } else if (action === "change-const") {
     state.cid = null;
+    try { localStorage.removeItem("palchejil-my-cid"); } catch (err) {}
     state.query = "";
     renderPicker();
     window.scrollTo({ top: 0 });
@@ -1196,22 +1323,9 @@ document.addEventListener("click", function (e) {
   } else if (action === "pc-photo") {
     var fi = document.getElementById("menuPhoto"); if (fi) fi.click();
   } else if (action === "pc-month-save") {
-    var pl = (document.getElementById("myPlace") || {}).value || "";
-    try { localStorage.setItem("palchejil-my-place", pl.trim()); } catch (err) {}
-    var ym2 = (document.getElementById("myMonth") || {}).value || todayIso().slice(0, 7);
-    var parsed = parseMonthText((document.getElementById("myMonthMenu") || {}).value || "", ym2);
-    var keys = Object.keys(parsed).filter(function (k) { return parsed[k].length; });
-    var om = document.getElementById("ocrMsg");
-    if (!keys.length) { if (om) om.textContent = "날짜를 찾지 못했어요. 날짜(예: 12/1)를 한 줄에 쓰고 그 아래에 메뉴를 적어 주세요."; return; }
-    var list2 = loadMyMeals().filter(function (x) { return keys.indexOf(x.date) < 0; });
-    keys.forEach(function (k) { list2.push({ date: k, items: parsed[k] }); });
-    saveMyMeals(list2);
-    keys.sort(); state.mealDate = keys.filter(function (k) { return k >= todayIso(); })[0] || keys[0];
-    mealTab = "day";
-    var h2b = document.querySelector("#sec-meals h2"); if (h2b) h2b.textContent = "직장 식단표" + (pl.trim() ? " · " + pl.trim() : "");
-    renderMeals();
-    var om2 = document.getElementById("ocrMsg");
-    var mh = document.querySelector(".meal-head"); if (mh) mh.scrollIntoView({ behavior: "smooth", block: "start" });
+    analyzeMonth();
+  } else if (action === "pc-ocr-start") {
+    startMenuOcr();
   } else if (action === "my-save") {
     var place = (document.getElementById("myPlace") || {}).value || "";
     try { localStorage.setItem("palchejil-my-place", place.trim()); } catch (err) {}
@@ -1248,6 +1362,11 @@ document.addEventListener("click", function (e) {
   }
 });
 document.addEventListener("input", function (e) {
+  if (e.target.id === "myPlace") { try { localStorage.setItem("palchejil-my-place", e.target.value.trim()); } catch (err) {} }
+  if (e.target.id === "myMonthMenu") {
+    var mEl = document.getElementById("myMonth");
+    saveMonthStore((mEl && mEl.value) || todayIso().slice(0, 7), e.target.value);
+  }
   if (e.target.id === "search") {
     state.query = e.target.value;
     renderSearch();
@@ -1255,37 +1374,20 @@ document.addEventListener("input", function (e) {
 });
 document.addEventListener("change", function (e) {
   if (e.target.id === "menuPhoto" && e.target.files && e.target.files[0]) {
-    var file = e.target.files[0], om = document.getElementById("ocrMsg");
-    var go = function () {
-      if (om) om.textContent = "사진 속 글자를 읽는 중이에요… (처음에는 30초쯤 걸려요)";
-      prepMenuPhoto(file).then(function (img) {
-        return window.Tesseract.recognize(img, "kor", {}, { text: true, blocks: true });
-      }).then(function (r) {
-        var data = (r && r.data) || {}, words = [];
-        (data.blocks || []).forEach(function (b) { (b.paragraphs || []).forEach(function (p) { (p.lines || []).forEach(function (l) { (l.words || []).forEach(function (w) { words.push(w); }); }); }); });
-        if (!words.length && data.words) words = data.words;
-        var monthEl = document.getElementById("myMonth");
-        var res = menuOcrToText(words, (monthEl && monthEl.value) || todayIso().slice(0, 7));
-        var ta = document.getElementById("myMonthMenu");
-        if (res.days >= 1) {
-          if (monthEl && res.ym) monthEl.value = res.ym;
-          if (ta) ta.value = res.text;
-          if (om) om.textContent = res.days + "일치 메뉴를 읽었어요. 바로 분석해 드릴게요. 틀린 글자가 있으면 고친 뒤 「한 달 식단 분석하기」를 다시 눌러 주세요.";
-          var sb = document.querySelector('[data-action="pc-month-save"]');
-          if (sb) sb.click();
-          var om3 = document.getElementById("ocrMsg");
-          if (om3) om3.textContent = res.days + "일치 메뉴를 읽어서 분석했어요. 틀린 글자가 있으면 「한 달 식단표」 칸에서 고친 뒤 다시 분석하면 돼요.";
-        } else {
-          var lines = String(data.text || "").split(/\n/).map(function (x) { return x.replace(/[ \t]+/g, " ").trim(); }).filter(function (x) { return /[가-힣]/.test(x) || /^\d{1,2}(\s|$)/.test(x); });
-          if (ta) ta.value = lines.join("\n");
-          if (om) om.textContent = lines.length ? "날짜 칸을 찾지 못해서 읽은 글자만 넣었어요. 표 전체가 반듯하게 나오도록 다시 찍거나, 날짜(예: 12/1)를 한 줄에 쓰고 그 아래 메뉴를 적어 주세요." : "글자를 읽지 못했어요. 더 밝고 반듯하게 찍어 주세요.";
-        }
-      }).catch(function () { if (om) om.textContent = "사진을 읽지 못했어요. 다시 시도하거나 직접 적어 주세요."; });
-    };
-    if (window.Tesseract) go();
-    else { var sc = document.createElement("script"); sc.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"; sc.onload = go; sc.onerror = function () { if (om) om.textContent = "사진 읽기 도구를 불러오지 못했어요. 인터넷 연결을 확인해 주세요."; }; document.head.appendChild(sc); }
+    if (ocrBusy) return;
+    if (ocrPhoto) URL.revokeObjectURL(ocrPhoto.url);
+    var file = e.target.files[0];
+    ocrPhoto = { file: file, url: URL.createObjectURL(file) };
+    ocrMsgText = "사진을 골랐어요. 「올리기 · 읽기 시작」을 누르면 한 달 메뉴를 읽어요.";
     e.target.value = "";
+    renderMeals();
+    var pb = document.querySelector('[data-action="pc-ocr-start"]'); if (pb && pb.scrollIntoView) pb.scrollIntoView({ behavior: "smooth", block: "center" });
     return;
+  }
+  if (e.target.id === "myMonth") {
+    var ms0 = loadMonthStore();
+    var ta0 = document.getElementById("myMonthMenu");
+    saveMonthStore(e.target.value, ta0 ? ta0.value : (ms0 && ms0.text) || "");
   }
   if (e.target.id === "mealDate") {
     var days = mealDays();
@@ -1296,11 +1398,15 @@ document.addEventListener("change", function (e) {
   }
 });
 
-renderPicker();
+// 지난번에 고른 체질이 있으면 바로 그 화면으로(넣어 둔 식단표가 바로 보이게)
+(function () {
+  var saved = null; try { saved = localStorage.getItem("palchejil-my-cid"); } catch (err) {}
+  if (saved && DATA.charts[saved]) { state.cid = saved; renderMain(); } else renderPicker();
+})();
 
 </script>
 <script src="shell.js?v=6"></script>
 <script src="press.js?v=6"></script>
-<script src="sync.js?v=6" data-app="palchejil" data-keys="palchejil-site-conditions,palchejil-my-meals,palchejil-my-place"></script>
+<script src="sync.js?v=6" data-app="palchejil" data-keys="palchejil-site-conditions,palchejil-my-meals,palchejil-my-place,palchejil-my-month,palchejil-my-cid"></script>
 </body>
 </html>
