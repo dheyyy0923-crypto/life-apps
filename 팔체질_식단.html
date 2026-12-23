@@ -570,6 +570,158 @@ function mealFormHtml(day) {
     '<div class="pc-btns"><button type="button" class="pc-btn" data-action="my-save">이 날 식단 저장</button>' +
     (day ? '<button type="button" class="pc-btn ghost" data-action="my-delete">이 날 지우기</button>' : "") + "</div></div>";
 }
+// 식단표 사진을 읽기 좋게: 흑백, 크게, 대비 높이기
+function prepMenuPhoto(file) {
+  return new Promise(function (resolve) {
+    var url = URL.createObjectURL(file), im = new Image();
+    im.onload = function () {
+      try {
+        var w = im.naturalWidth, h = im.naturalHeight, long = Math.max(w, h);
+        var k = long < 1800 ? Math.min(2.5, 2400 / long) : Math.min(1, 3200 / long);
+        var cw = Math.round(w * k), ch = Math.round(h * k);
+        var c = document.createElement("canvas"); c.width = cw; c.height = ch;
+        var g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(im, 0, 0, cw, ch);
+        var d = g.getImageData(0, 0, cw, ch), px = d.data, hist = new Array(256).fill(0), i, v;
+        for (i = 0; i < px.length; i += 4) { v = (px[i] * 299 + px[i + 1] * 587 + px[i + 2] * 114) / 1000 | 0; px[i] = v; hist[v]++; }
+        var n = cw * ch, cut = n * 0.02, lo = 0, hi = 255, acc = 0;
+        for (acc = 0, lo = 0; lo < 255 && (acc += hist[lo]) < cut; lo++);
+        for (acc = 0, hi = 255; hi > 0 && (acc += hist[hi]) < cut; hi--);
+        var span = Math.max(1, hi - lo);
+        for (i = 0; i < px.length; i += 4) { v = Math.max(0, Math.min(255, (px[i] - lo) * 255 / span)); px[i] = px[i + 1] = px[i + 2] = v; }
+        g.putImageData(d, 0, 0); URL.revokeObjectURL(url); resolve(c);
+      } catch (err) { URL.revokeObjectURL(url); resolve(file); }
+    };
+    im.onerror = function () { URL.revokeObjectURL(url); resolve(file); };
+    im.src = url;
+  });
+}
+// 식단표 사진 OCR 결과(단어 위치)를 날짜 칸별 메뉴로 정리
+function menuOcrToText(words, ym) {
+  var FIX = [[/[뷰부류복]음/g, "볶음"], [/톤까스/g, "돈까스"], [/돈가스/g, "돈까스"], [/어[목룩륵]/g, "어묵"], [/고동어/g, "고등어"], [/^글$/, "귤"], [/나몰/g, "나물"], [/묶음/g, "볶음"], [/[총롱]나물/g, "콩나물"], [/[씨짜]개/g, "찌개"], [/^투부/, "두부"], [/조[힘팀]/g, "조림"], [/(^|\s)[까꾸깍깜짝꺽]두?기(?=[(\d\s.,]|$)/g, "$1깍두기"], [/떡[뷰부복보볶]이/g, "떡볶이"], [/붙고기/g, "불고기"], [/보음/g, "볶음"], [/[?¿!]+$/, ""]];
+  var y = Number(ym.slice(0, 4)), m = Number(ym.slice(5, 7));
+  var ws = words.filter(function (w) { return w && w.text && w.text.trim(); }).map(function (w) {
+    var b = w.bbox; return { t: w.text.trim(), x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1, cx: (b.x0 + b.x1) / 2, cy: (b.y0 + b.y1) / 2, h: b.y1 - b.y0, line: w.line };
+  });
+  if (!ws.length) return { text: "", days: 0 };
+  var hs = ws.map(function (w) { return w.h; }).sort(function (a, b) { return a - b; });
+  var H = hs[Math.floor(hs.length / 2)] || 20;
+  // 사진 기울기 바로잡기: 같은 줄 옆 단어끼리의 기울기 중간값
+  var sl = [];
+  ws.forEach(function (a) {
+    var nb = null; ws.forEach(function (b) { if (b !== a && b.x0 > a.x1 - 2 && b.x0 - a.x1 < H * 3 && Math.abs(b.cy - a.cy) < H * 0.8 && (!nb || b.x0 < nb.x0)) nb = b; });
+    if (nb && nb.cx - a.cx > H) sl.push((nb.cy - a.cy) / (nb.cx - a.cx));
+  });
+  sl.sort(function (a, b) { return a - b; });
+  var sk = sl.length > 10 ? sl[Math.floor(sl.length / 2)] : 0;
+  if (Math.abs(sk) > 0.003) ws.forEach(function (w) {
+    var nx = function (x, y) { return x + sk * y; }, ny = function (x, y) { return y - sk * x; };
+    var cx = nx(w.cx, w.cy), cy = ny(w.cx, w.cy), hw = (w.x1 - w.x0) / 2, hh = (w.y1 - w.y0) / 2;
+    w.cx = cx; w.cy = cy; w.x0 = cx - hw; w.x1 = cx + hw; w.y0 = cy - hh; w.y1 = cy + hh;
+  });
+  // 머리글에서 "2026년 12월" 찾기
+  var all = ws.map(function (w) { return w.t; }).join(" ");
+  var ymm = all.match(/(20\d\d)\s*년\s*(\d{1,2})\s*[월뭘윌]/);
+  if (ymm && +ymm[2] >= 1 && +ymm[2] <= 12) { y = +ymm[1]; m = +ymm[2]; }
+  else if ((ymm = all.match(/(?:^|\s)(\d{1,2})\s*월\s*(?:중식|식단|급식|석식|조식)/)) && +ymm[1] >= 1 && +ymm[1] <= 12) m = +ymm[1];
+  // "12/1" 꼴 날짜가 여럿이면 가장 많은 달을 그 달로
+  var mc = {}; ws.forEach(function (w) { var x = w.t.replace(/^[^\d(]+/, "").match(/^(\d{1,2})\s*\/\s*\d/); if (x && +x[1] >= 1 && +x[1] <= 12) mc[x[1]] = (mc[x[1]] || 0) + 1; });
+  Object.keys(mc).forEach(function (k) { if (mc[k] >= 3 && (!mc[m] || mc[k] > mc[m])) m = +k; });
+  // 날짜 칸 표시(1~31 숫자 단어)
+  var anchors = ws.filter(function (w) {
+    var v = null, tt = w.t.replace(/^[^\d(]+/, ""), mm = tt.match(/^(\d{1,2})\s*[\/월]\s*(\d{1,2})(?:[^가-힣]{0,5}|일?\s*\(?[월화수목금토일].{0,3})$/);
+    if (mm && +mm[1] === m) { v = +mm[2]; if (v > 31) v = +String(mm[2]).charAt(0); }
+    else if ((mm = tt.match(/^\(?(\d{1,2})\)?(?:일)?(?:\(?[월화수목금토일](?:요일)?\)?)?[.,]?$/))) v = +mm[1];
+    if (!v || v < 1 || v > 31) return false;
+    // 바로 왼쪽에 글자가 붙어 있으면 알레르기 번호이지 날짜가 아님
+    var leftNb = ws.some(function (o) { return o !== w && Math.abs(o.cy - w.cy) < H * 0.7 && o.x1 <= w.x0 + 2 && w.x0 - o.x1 < H * 2.5; });
+    if (leftNb) return false; w.v = v; return true;
+  });
+  if (anchors.length < 3) return { text: "", days: 0 };
+  // 열 나누기(왼쪽 x로 묶기). 한 번만 나온 열은 칸 안 글자를 숫자로 잘못 읽은 것이라 뺌
+  var makeCols = function (list) {
+    var cs = []; list.slice().sort(function (a, b) { return a.x0 - b.x0; }).forEach(function (a) {
+      var c = cs[cs.length - 1];
+      if (c && a.x0 - c.last < H * 4) { c.items.push(a); c.last = a.x0; } else cs.push({ items: [a], last: a.x0 });
+    });
+    return cs;
+  };
+  var cols = makeCols(anchors);
+  if (Math.max.apply(null, cols.map(function (c) { return c.items.length; })) >= 3) {
+    anchors = anchors.filter(function (a) { return cols.some(function (c) { return c.items.length >= 2 && c.items.indexOf(a) >= 0; }); });
+    if (anchors.length < 3) return { text: "", days: 0 };
+    cols = makeCols(anchors);
+  }
+  cols.forEach(function (c, i) { c.left = Math.min.apply(null, c.items.map(function (a) { return a.x0; })); c.items.forEach(function (a) { a.col = i; }); });
+  // 줄(주) 나누기
+  var ys = anchors.slice().sort(function (a, b) { return a.cy - b.cy; });
+  var rows = []; ys.forEach(function (a) {
+    var r = rows[rows.length - 1];
+    if (r && a.cy - r.last < H * 2.5) { r.items.push(a); r.last = a.cy; } else rows.push({ items: [a], last: a.cy });
+  });
+  // 줄마다 (날짜 - 열 번호)가 같아야 함: 가장 많이 맞는 값을 그 줄 기준으로
+  rows.forEach(function (r) {
+    var cnt = {}; r.items.forEach(function (a) { var k = a.v - a.col; cnt[k] = (cnt[k] || 0) + 1; });
+    r.off = null; Object.keys(cnt).forEach(function (k) { if (r.off === null || cnt[k] > cnt[r.off]) r.off = k; });
+    r.n = cnt[r.off]; r.off = +r.off;
+    r.cy = r.items.reduce(function (s, a) { return s + a.cy; }, 0) / r.items.length;
+  });
+  // 날짜가 하나만 보인 줄: 앞뒤 주와 7일 차이로 확인하고, 칸 안 글자(예: 귤→2)면 버림
+  var gaps = []; for (var gi = 1; gi < rows.length; gi++) gaps.push(rows[gi].cy - rows[gi - 1].cy);
+  gaps.sort(function (a, b) { return a - b; });
+  var gap = gaps.length ? gaps[Math.floor(gaps.length / 2)] : 0;
+  rows = rows.filter(function (r, i) {
+    if (r.n >= 2) return true;
+    var p = rows[i - 1], q = rows[i + 1];
+    if ((p && p.n >= 2 && r.off === p.off + 7) || (q && q.n >= 2 && r.off === q.off - 7)) return true;
+    if (gap && ((p && r.cy - p.cy < gap * 0.7) || (q && q.cy - r.cy < gap * 0.7))) return false;
+    if (p && p.n >= 2) r.off = p.off + 7; else if (q && q.n >= 2) r.off = q.off - 7;
+    return true;
+  });
+  rows.forEach(function (r) {
+    r.items.forEach(function (a) { var v = r.off + a.col; if (v >= 1 && v <= 31) a.v = v; });
+    r.top = Math.min.apply(null, r.items.map(function (a) { return a.y0; }));
+  });
+  var colOf = function (cx) { var ci = -1; cols.forEach(function (c, i) { if (cx >= c.left - H * 0.8) ci = i; }); return ci; };
+  // 단어를 칸(줄×열)에 넣기
+  var cells = {};
+  ws.forEach(function (w) {
+    if (anchors.indexOf(w) >= 0) return;
+    var ci = colOf(w.x0 + H * 0.5); if (ci < 0) return;
+    var ri = -1; rows.forEach(function (r, i) { if (r.top - H * 0.6 <= w.cy) ri = i; });
+    if (ri < 0) return;
+    var r = rows[ri], own = null;
+    r.items.forEach(function (a) { if (a.col === ci) own = a; });
+    var key = own ? own.v : r.off + ci;
+    if (!key || key < 1 || key > 31) return;
+    (cells[key] = cells[key] || []).push(w);
+  });
+  var out = [], n = 0;
+  Object.keys(cells).map(Number).sort(function (a, b) { return a - b; }).forEach(function (d) {
+    // 같은 높이끼리 한 줄로
+    var lines = []; cells[d].sort(function (a, b) { return a.cy - b.cy; }).forEach(function (w) {
+      var L = lines[lines.length - 1];
+      if (L && Math.abs(w.cy - L.cy) < H * 0.6) L.ws.push(w); else lines.push({ cy: w.cy, ws: [w] });
+    });
+    var items = [];
+    lines.forEach(function (L) {
+      var sorted = L.ws.sort(function (a, b) { return a.x0 - b.x0; }), s = "";
+      sorted.forEach(function (w, i) { s += (i && w.x0 - sorted[i - 1].x1 > H * 1.1 ? " " : "") + w.t; });
+      FIX.forEach(function (f) { s = s.replace(f[0], f[1]); });
+      s = s.replace(/[|_~`'"“”‘’<>\[\]{}#@$%^&*=+\\]/g, "").trim();
+      if ((s.match(/[가-힣]/g) || []).length < 1) return;
+      if (/^\(?[월화수목금토일](?:요일)?\)?$/.test(s)) return;
+      // 끝에 붙은 알레르기 번호 → (5.6)
+      var mm = s.match(/^(.*?[가-힣a-zA-Z)）])\s*\(?((?:\d{1,2}\s*[.,·]\s*)*\d{1,2})[.,]?\)?\.?$/);
+      if (mm) { var codes = mm[2].split(/[^\d]+/).filter(function (x) { return x && +x >= 1 && +x <= 19; }); s = mm[1].trim() + (codes.length ? "(" + codes.join(".") + ")" : ""); }
+      s = s.replace(/[.,]+$/, "").trim();
+      if ((s.replace(/\(.*\)$/, "").match(/[가-힣]/g) || []).length < 1) return;
+      items.push(s);
+    });
+    if (!items.length) return;
+    n++; out.push(m + "/" + d); items.forEach(function (it) { out.push(it); }); out.push("");
+  });
+  return { text: out.join("\n").trim(), days: n, ym: y + "-" + String(m).padStart(2, "0") };
+}
 function parseMonthText(text, ym) {
   var y = Number(ym.slice(0, 4)), m = Number(ym.slice(5, 7));
   var days = {}, cur = null;
@@ -1101,11 +1253,28 @@ document.addEventListener("change", function (e) {
     var file = e.target.files[0], om = document.getElementById("ocrMsg");
     var go = function () {
       if (om) om.textContent = "사진 속 글자를 읽는 중이에요… (처음에는 30초쯤 걸려요)";
-      window.Tesseract.recognize(file, "kor+eng").then(function (r) {
-        var t = (r && r.data && r.data.text || "").replace(/[ \t]+/g, " ").trim();
+      prepMenuPhoto(file).then(function (img) {
+        return window.Tesseract.recognize(img, "kor", {}, { text: true, blocks: true });
+      }).then(function (r) {
+        var data = (r && r.data) || {}, words = [];
+        (data.blocks || []).forEach(function (b) { (b.paragraphs || []).forEach(function (p) { (p.lines || []).forEach(function (l) { (l.words || []).forEach(function (w) { words.push(w); }); }); }); });
+        if (!words.length && data.words) words = data.words;
+        var monthEl = document.getElementById("myMonth");
+        var res = menuOcrToText(words, (monthEl && monthEl.value) || todayIso().slice(0, 7));
         var ta = document.getElementById("myMonthMenu");
-        if (ta) ta.value = t;
-        if (om) om.textContent = t ? "다 읽었어요. 날짜와 메뉴가 맞는지 한 번 확인하고 「한 달 식단 분석하기」를 눌러 주세요." : "글자를 읽지 못했어요. 더 밝고 반듯하게 찍어 주세요.";
+        if (res.days >= 1) {
+          if (monthEl && res.ym) monthEl.value = res.ym;
+          if (ta) ta.value = res.text;
+          if (om) om.textContent = res.days + "일치 메뉴를 읽었어요. 바로 분석해 드릴게요. 틀린 글자가 있으면 고친 뒤 「한 달 식단 분석하기」를 다시 눌러 주세요.";
+          var sb = document.querySelector('[data-action="pc-month-save"]');
+          if (sb) sb.click();
+          var om3 = document.getElementById("ocrMsg");
+          if (om3) om3.textContent = res.days + "일치 메뉴를 읽어서 분석했어요. 틀린 글자가 있으면 「한 달 식단표」 칸에서 고친 뒤 다시 분석하면 돼요.";
+        } else {
+          var lines = String(data.text || "").split(/\n/).map(function (x) { return x.replace(/[ \t]+/g, " ").trim(); }).filter(function (x) { return /[가-힣]/.test(x) || /^\d{1,2}(\s|$)/.test(x); });
+          if (ta) ta.value = lines.join("\n");
+          if (om) om.textContent = lines.length ? "날짜 칸을 찾지 못해서 읽은 글자만 넣었어요. 표 전체가 반듯하게 나오도록 다시 찍거나, 날짜(예: 12/1)를 한 줄에 쓰고 그 아래 메뉴를 적어 주세요." : "글자를 읽지 못했어요. 더 밝고 반듯하게 찍어 주세요.";
+        }
       }).catch(function () { if (om) om.textContent = "사진을 읽지 못했어요. 다시 시도하거나 직접 적어 주세요."; });
     };
     if (window.Tesseract) go();
