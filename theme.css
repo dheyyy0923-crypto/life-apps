@@ -202,69 +202,121 @@ body.app-expense .amt{white-space:nowrap}
 body.app-expense .months{gap:4px}
 body.app-expense .months button{min-width:0;padding-inline:0}
 
-/* ═════════ v3 입체감 ═════════
-   빛은 늘 위에서. 떠 있는 것(카드) = 부드러운 그림자, 누르는 것(버튼) = 아래쪽 두께(--edge), 적는 곳(입력칸) = 안쪽으로 파임.
-   누르면 살짝 커졌다 돌아옴(press.js). 글씨에는 그림자를 넣지 않아요. */
-:root{
-  --lift:0 1px 0 #fff inset,0 1px 2px rgba(6,36,23,.12),0 8px 18px -4px rgba(6,36,23,.18),0 20px 34px -18px rgba(6,36,23,.28);
-  --well:inset 0 3px 6px rgba(6,36,23,.16),inset 0 1px 2px rgba(6,36,23,.14);
-  --well-dark:inset 0 3px 8px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.1);
-}
-body.life{background:linear-gradient(180deg,#F5F8F1,#E4EBDD) fixed!important}
-.life-top,body.app-palchejil .hero{background:linear-gradient(180deg,#145038,#0A3322);box-shadow:0 14px 26px -10px rgba(6,36,23,.55),inset 0 -1px 0 rgba(255,255,255,.12);position:relative;z-index:1}
-#lifeSyncBar{background:#145038}
-body.app-palchejil .hero{border-radius:0 0 26px 26px}
-body.app-stamp .life-top,body.app-expense .life-top{box-shadow:0 14px 26px -10px rgba(6,36,23,.55),inset 0 -1px 0 rgba(255,255,255,.12)}
-.life-hero{background:radial-gradient(90% 80% at 40% 10%,rgba(255,255,255,.55),transparent 70%),var(--spark);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -5px 0 rgba(70,30,0,.16),0 10px 20px -4px rgba(0,0,0,.4)}
+/* ═════════ v4 「선명한 카드 + 유리 메뉴」 ═════════
+   바탕은 밝은 무채색, 앱마다 선명한 색 카드(--hero) 하나, 글씨·주요 버튼은 거의 검정(--ink).
+   테두리·광택·두꺼운 버튼 모서리는 쓰지 않음. 깊이는 부드러운 그림자와 입체 그림으로만. */
+:root{--ink:#101A15;--sub:#525E57;--page:#F3F5F2;--fill:#EDF0EC;--soft:0 1px 2px rgba(16,26,21,.04),0 10px 30px -8px rgba(16,26,21,.10);--navh:calc(84px + env(safe-area-inset-bottom));
+  --life-bg:#F3F5F2;--life-ink:#101A15;--life-muted:#525E57;--life-line:#E4E8E3;--life-tint:#EDF0EC;--life-green:#101A15}
+html{background:var(--page)}
+body.life{background:var(--page)!important;color:var(--ink)}
+body.app-palchejil{--hero:#BDF06A;--hero2:#DDF98F} body.app-stamp{--hero:#FF9CB3;--hero2:#FFC3C4} body.app-expense{--hero:#FF9B57;--hero2:#FFC27A}
 
-/* 카드 */
-body.app-stamp .card,body.app-expense .card,body.app-expense ul,body.app-palchejil .note,body.app-palchejil .const-card,body.app-palchejil .card,body.app-palchejil .compact,body.app-palchejil .dish-card,body.app-palchejil .summary,body.app-palchejil .overview,body.app-palchejil .legend,body.app-palchejil .table,body.app-palchejil .family,body.app-palchejil .empty,.pc-box{border-color:rgba(11,59,39,.08);box-shadow:var(--lift)}
-body.app-expense .sub{border-color:rgba(11,59,39,.08);box-shadow:0 1px 0 #fff inset,0 3px 0 #C4D0BF,0 10px 16px -6px rgba(6,36,23,.25)}
-body.app-expense .sub.on{box-shadow:inset 0 0 0 3px var(--c),0 1px 0 #C4D0BF}
-body.app-palchejil .const-card,body.app-palchejil .compact{box-shadow:0 1px 0 #fff inset,0 4px 0 #C4D0BF,0 12px 20px -8px rgba(6,36,23,.3)}
+#lifeSyncBar{background:transparent;color:var(--ink)}
+#lifeSyncBar .in{padding:6px 20px;min-height:52px}
+#lifeSyncBar a{color:var(--ink);font-size:17px;letter-spacing:-.03em}
+#lifeSyncMsg{color:var(--sub);font-weight:600}
+#lifeSyncBtn{background:#fff;color:var(--ink);border-radius:999px;min-height:38px;padding:0 15px;font-size:13px;box-shadow:var(--soft)}
 
-/* 누르는 버튼 */
-#lifeSyncBtn,.pc-btn,.pc-tabs button.on,body.app-stamp .round,body.app-stamp .todaybtn,body.app-stamp .save,body.app-stamp .primary,body.app-expense .add,body.app-expense .save,body.app-expense .life-top .navbtn,body.app-expense .close,body.app-expense .backup button,body.app-expense .catgrid button,body.app-expense .tabs button.on,body.app-palchejil .change,body.app-palchejil .quick button,body.app-palchejil .nav button,body.app-palchejil .scroll-btns{
-  --edge:#04190F;--drop:4px;background-image:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0) 55%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 var(--drop) 0 var(--edge),0 calc(var(--drop) + 5px) 12px -2px rgba(6,36,23,.4);
-  transition:transform .08s,box-shadow .08s}
-.pc-btn,body.app-stamp .save,body.app-stamp .primary,body.app-expense .add,body.app-expense .save{background-color:#12543A}
-.pc-btn.ghost,body.app-palchejil .nav button{--edge:#C08A00;background-color:var(--spark)}
-body.app-palchejil .change{--edge:#A9BBAD}
-body.app-expense .tabs button.on{--edge:#B8602A;--drop:2px}
-body.app-expense .close,body.app-expense .backup button,body.app-expense .catgrid button{--edge:#B3C2AE;--drop:3px}
-body.app-expense .catgrid button.on{--edge:rgba(0,0,0,.45)}
-#lifeSyncBtn,.pc-tabs button.on,body.app-palchejil .quick button{--drop:3px}
-body.app-palchejil .quick{gap:11px 8px}
-body.app-palchejil .quick button{border:0}
-body.app-palchejil .scroll-btns{background-color:#12543A}
-body.app-expense .bottom{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+/* 색 카드 */
+.life-top,body.app-palchejil .hero{background:radial-gradient(90% 90% at 100% 0,var(--hero2),transparent 70%),var(--hero);color:var(--ink);border-radius:32px;box-shadow:0 24px 40px -22px color-mix(in srgb,var(--hero) 80%,#401000)}
+.life-hero{background:none;border-radius:0;overflow:visible}
+.life-hero img{filter:drop-shadow(0 14px 14px rgba(40,20,0,.18))}
 
-/* 파인 곳 */
-.pc-tabs,body.app-expense .bar,body.app-stamp .track,body.app-expense .months .col{box-shadow:var(--well)}
-body.app-expense .tabs{box-shadow:var(--well-dark)}
-.pc-box input,.pc-box textarea,body.app-expense .field,body.app-expense .search,body.app-stamp .memo input,body.app-stamp .addform input{background:#F7FAF4;box-shadow:var(--well)}
-body.app-palchejil .searchbox{box-shadow:var(--well),0 8px 18px -4px rgba(0,0,0,.4)}
+/* ── 하단 메뉴 ── */
+#lifeNav{position:fixed;z-index:50;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));translate:-50% 0;width:min(calc(100% - 28px),420px);display:grid;grid-template-columns:repeat(5,1fr);padding:7px;border-radius:30px;background:rgba(255,255,255,.76);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 1px 2px rgba(16,26,21,.08),0 18px 40px -10px rgba(16,26,21,.28);font-family:var(--life-sans);transition:translate .28s cubic-bezier(.2,.8,.2,1),opacity .2s}
+#lifeNav.away{translate:-50% 130%;opacity:0;pointer-events:none}
+#lifeNav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:52px;border-radius:23px;color:#59645E;font-size:11px;font-weight:700;letter-spacing:-.02em;text-decoration:none}
+#lifeNav a[aria-current]{background:var(--ink);color:#fff}
+#lifeNav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-/* 볼록한 표식 */
-body.app-expense .coin,body.app-palchejil .const-orb,body.app-palchejil .badge i,body.app-palchejil .tier-badge{background-image:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,0) 50%,rgba(0,0,0,.14));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(0,0,0,.2),0 4px 8px -1px rgba(6,36,23,.38)}
-body.app-expense .bar i,body.app-stamp .fill{background-image:linear-gradient(90deg,rgba(255,255,255,.3),rgba(255,255,255,0) 60%,rgba(0,0,0,.15))}
-body.app-expense .bar i{background-image:linear-gradient(180deg,rgba(255,255,255,.38),rgba(0,0,0,.12))}
-body.app-expense .months .col span{background-image:linear-gradient(90deg,rgba(255,255,255,.25),rgba(255,255,255,0) 45%,rgba(0,0,0,.18))}
-/* 스탬프: 찍은 것은 볼록, 안 찍은 것은 눌릴 준비가 된 단추 */
-body.app-stamp .stamp{background-image:radial-gradient(circle at 35% 22%,rgba(255,255,255,.5),transparent 55%);box-shadow:inset 0 -2px 0 rgba(0,0,0,.22),0 2px 4px rgba(6,36,23,.4)!important}
-body.app-stamp .type .big{border:0;transition:transform .1s,box-shadow .1s}
-body.app-stamp .type[aria-pressed="false"] .big{background-image:linear-gradient(180deg,#fff,#EDF2E9)!important;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 2px currentColor,0 5px 0 -1px color-mix(in srgb,currentColor 45%,#fff),0 11px 14px -4px rgba(6,36,23,.32)}
-body.app-stamp .type[aria-pressed="true"] .big{background-image:radial-gradient(circle at 35% 20%,rgba(255,255,255,.45),transparent 55%);box-shadow:inset 0 3px 7px rgba(0,0,0,.4),0 1px 0 #fff!important;transform:translateY(4px) rotate(-4deg)}
-body.app-stamp .dnum.today{background:linear-gradient(180deg,#1F6A48,#0B3B27);box-shadow:0 3px 6px rgba(6,36,23,.4)}
-body.app-stamp .day.sel{box-shadow:inset 0 0 0 2.5px var(--life-green),0 6px 12px -4px rgba(6,36,23,.35)}
+/* 공통 카드·칸·버튼 */
+body.app-stamp .card,body.app-expense .card,body.app-expense ul,body.app-palchejil .note,body.app-palchejil .const-card,body.app-palchejil .card,body.app-palchejil .compact,body.app-palchejil .overview,body.app-palchejil .legend,body.app-palchejil .table,body.app-palchejil .family,body.app-palchejil .empty,.pc-box{background:#fff;border:0;border-radius:26px;box-shadow:var(--soft)}
+.pc-box input,.pc-box textarea,body.app-expense .field,body.app-stamp .memo input,body.app-stamp .addform input{background:var(--fill);border:2px solid transparent;border-radius:16px}
+.pc-box input:focus,.pc-box textarea:focus,body.app-expense .field:focus,body.app-stamp .memo input:focus{border-color:var(--ink);background:#fff}
+.pc-btn,body.app-stamp .save,body.app-stamp .primary,body.app-expense .save{background:var(--ink);color:#fff;border-radius:18px;font-weight:800}
 
-/* 고전 카드: 배경에 깊이, 단추에 두께 */
-body.app-gojeon #lifeSyncBar{background:#0B3B27}
-body.app-gojeon main button[class*="bg-[var(--accent)]"],body.app-gojeon main button[class*="bg-[var(--surface)]"]{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 0 rgba(0,0,0,.42),0 12px 18px -4px rgba(0,0,0,.45)}
-body.app-gojeon main button[class*="bg-[var(--surface)]"]{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 4px 0 rgba(0,0,0,.42),0 12px 18px -4px rgba(0,0,0,.45)}
-body.app-gojeon main section[class*="bg-[var(--surface)]"]{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 16px 28px -10px rgba(0,0,0,.55)}
-body.app-gojeon main nav>div{box-shadow:var(--well-dark)}
-@media (prefers-reduced-motion:reduce){body.life button,body.life .big{transition:none!important}}
-/* 누름 효과는 press.js가 맡으니 옛 축소 효과는 끔 */
+/* ── 스탬프 ── */
+body.app-stamp main{padding-bottom:calc(var(--navh) + 24px)}
+body.app-stamp .life-top{margin-inline:-8px;padding:22px 20px 20px;grid-template-columns:1fr 160px}
+body.app-stamp .life-top .life-hero{height:140px;margin:-12px -10px 0 0}
+body.app-stamp .kicker{color:#7A1230;letter-spacing:.02em;font-size:13px}
+body.app-stamp h1{font-size:72px;font-weight:800}
+body.app-stamp h1 small{color:var(--ink);font-weight:700}
+body.app-stamp .total{color:var(--ink)} body.app-stamp .total b{color:var(--ink);font-size:38px;font-weight:800}
+body.app-stamp .round,body.app-stamp .todaybtn{background:rgba(255,255,255,.55);color:var(--ink);border-radius:999px}
+body.app-stamp .card{padding:20px 16px} body.app-stamp .card h2{font-weight:800}
+body.app-stamp .track{width:12px;border-radius:99px;background:var(--fill)} body.app-stamp .fill{border-radius:99px}
+body.app-stamp .day{border-top-color:#F0F2EF}
+body.app-stamp .day.sel{background:#FFE6EB;box-shadow:none;border-radius:18px}
+body.app-stamp .stamp{box-shadow:none!important;width:23px;height:23px}
+body.app-stamp .big{border:0;width:60px;height:60px}
+body.app-stamp .type[aria-pressed="true"] .big{box-shadow:0 10px 18px -6px currentColor!important}
+body.app-stamp .addbtn{border:0;background:var(--fill);border-radius:16px;color:var(--ink)}
+body.app-stamp .todaybadge{border-radius:99px;padding:3px 10px}
+
+/* ── 생활비 ── */
+body.app-expense main{padding-bottom:calc(var(--navh) + 90px)}
+body.app-expense .life-top{margin-inline:-4px;padding:14px 16px 20px}
+body.app-expense .tabs{background:rgba(255,255,255,.38);border-radius:999px}
+body.app-expense .tabs button{color:#4A2208;border-radius:999px;min-height:42px}
+body.app-expense .tabs button.on{background:var(--ink);color:#fff}
+body.app-expense .life-top h1{font-size:18px;font-weight:700}
+body.app-expense .life-top .navbtn{background:rgba(255,255,255,.5);color:var(--ink);border-radius:999px}
+body.app-expense .life-top .total{color:var(--ink);font-weight:800;margin:14px 4px 12px}
+body.app-expense .sumrow .life-hero{width:176px;height:132px;margin:-14px -8px -44px 0}
+body.app-expense .life-top .compare{background:var(--ink);color:#fff;border-radius:16px;font-size:14px;line-height:1.4;padding:9px 14px;word-break:keep-all}
+body.app-expense .life-top + h2{margin-top:36px} body.app-expense h2,body.app-expense .card h1{font-weight:800}
+body.app-expense .sub{border:0;border-radius:22px;padding:15px;box-shadow:var(--soft)}
+body.app-expense .sub.on{box-shadow:inset 0 0 0 2.5px var(--c),var(--soft)}
+body.app-expense .bar{height:7px;border-radius:99px;background:var(--fill);margin-top:12px} body.app-expense .bar i{border-radius:99px}
+body.app-expense .coin{border-radius:14px;font-weight:800}
+body.app-expense .months .col{border-radius:12px;background:var(--fill)}
+body.app-expense .search{border:0;border-radius:999px;box-shadow:var(--soft)}
+body.app-expense li + li{border-color:#F0F2EF}
+body.app-expense .bottom{background:none;pointer-events:none;padding:0 20px;bottom:calc(var(--navh) + 6px)}
+body.app-expense .add{pointer-events:auto;display:block;width:auto;margin-left:auto;background:var(--ink);border-radius:999px;min-height:56px;padding:0 24px;font-size:17px;font-weight:800;box-shadow:0 16px 28px -8px rgba(16,26,21,.5)}
+body.app-expense .sheetbg{z-index:60;background:rgba(16,26,21,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+body.app-expense .sheet{border-radius:34px 34px 0 0;padding-top:24px}
+body.app-expense .catgrid button{background:var(--fill);border-radius:16px}
+body.app-expense .close,body.app-expense .backup button{background:var(--fill);color:var(--ink);border-radius:999px}
+
+/* ── 팔체질 ── */
+body.app-palchejil main{padding-bottom:calc(var(--navh) + 40px)}
+body.app-palchejil .hero{margin:0 12px;padding:22px 20px 24px}
+body.app-palchejil .hero h1{color:var(--ink);font-weight:800!important}
+body.app-palchejil .hero .life-hero{height:216px;margin:2px 0 0}
+body.app-palchejil .eyebrow,body.app-palchejil .hero .trait{color:#23490B}
+body.app-palchejil .hero .sub{color:var(--ink);margin-top:8px} body.app-palchejil .hero .desc{color:#2E3F22}
+body.app-palchejil .badge{color:var(--ink)} body.app-palchejil .badge i{border-radius:14px;font-size:17px;width:38px;height:38px}
+body.app-palchejil .change{background:var(--ink);color:#fff;border-radius:999px}
+body.app-palchejil .searchbox{border:0;border-radius:20px;padding:6px 8px 6px 16px;box-shadow:0 14px 26px -14px rgba(35,73,11,.6)}
+body.app-palchejil .searchbox svg{color:var(--ink)} body.app-palchejil .clear{background:var(--fill);border-radius:14px}
+body.app-palchejil .quick button{background:rgba(255,255,255,.62);color:var(--ink);border:0;border-radius:999px;font-weight:700}
+body.app-palchejil .nav button{background:#fff;border-radius:22px;box-shadow:var(--soft);font-weight:800;padding:18px 14px}
+body.app-palchejil .nav{margin-top:4px}
+body.app-palchejil .const-card.recent{border:0;box-shadow:inset 0 0 0 2.5px var(--ink),var(--soft)}
+body.app-palchejil .const-orb{border-radius:22px} body.app-palchejil .tier-badge{border-radius:15px}
+body.app-palchejil .dish-card,body.app-palchejil .summary,body.app-palchejil .group{border-radius:26px} body.app-palchejil .part-group{border-radius:18px;padding:14px}
+body.app-palchejil .food-chip{border-radius:10px} body.app-palchejil .cond-btn{border-color:transparent;border-radius:20px;box-shadow:var(--soft)} body.app-palchejil .cond-btn.on{border-color:var(--personal)}
+.pc-tabs{background:var(--fill);border-radius:999px} .pc-tabs button{border-radius:999px} .pc-tabs button.on{background:var(--ink);color:#fff}
+.pc-btn.ghost{background:var(--hero);color:var(--ink)}
+body.app-palchejil .google{border:0;background:var(--ink);color:#fff;border-radius:18px}
+body.app-palchejil .scroll-btns{bottom:calc(var(--navh) + 10px);background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:999px;box-shadow:var(--soft)}
+body.app-palchejil .scroll-btns button{color:var(--ink)} body.app-palchejil .scroll-btns .sep{background:#D9DED8}
+
+/* ── 고전 카드: 혼자만 밤 화면 ── */
+body.app-gojeon,body.app-gojeon [data-generated-space-root]{--bg:#111512!important;--surface:#1D231F!important;--surface-2:#1D231F!important;--text:#FAFAF5!important;--dim:#B9C2BB!important;--border:#2A322D!important;--accent:#F3E3BA!important;--on-accent:#15140E!important}
+body.app-gojeon{background:#111512!important}
+body.app-gojeon #lifeSyncBar{background:#111512} body.app-gojeon #lifeSyncBar a{color:#fff} body.app-gojeon #lifeSyncMsg{color:#B9C2BB} body.app-gojeon #lifeSyncBtn{background:#1D231F;color:#fff}
+body.app-gojeon > #lifeSyncBar + div{top:calc(52px + env(safe-area-inset-top))!important}
+body.app-gojeon main>header p.font-serif-kr,body.app-gojeon main h2{font-weight:800!important}
+body.app-gojeon .min-h-screen{display:flex;flex-direction:column}
+body.app-gojeon .min-h-screen>main{padding-bottom:calc(var(--navh) + 24px)!important}
+body.app-gojeon .min-h-screen>.fixed.bottom-0{position:static;order:-1;padding-top:6px;padding-bottom:0} /* 배경음은 맨 위로 */
+body.app-gojeon .min-h-screen>.fixed.bottom-0>div{margin-bottom:0;box-shadow:none}
+body.app-gojeon #lifeNav{background:rgba(38,45,40,.74);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 18px 40px -10px #000}
+body.app-gojeon #lifeNav a{color:#B9C2BB} body.app-gojeon #lifeNav a[aria-current]{background:#F3E3BA;color:#15140E}
 body.app-stamp button:active,body.app-palchejil button:active{transform:none}
+#lifeNav,#lifeNav *{box-sizing:border-box}
+body.app-gojeon main>header{padding-top:24px!important}
+body.app-gojeon #lifeNav{background:rgba(30,37,32,.9)}

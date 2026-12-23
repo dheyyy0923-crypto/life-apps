@@ -2,7 +2,7 @@
    scale 속성만 움직여서 원래 기울기·위치(transform)는 건드리지 않아요. */
 (function () {
   var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)");
-  var PICK = "button, a.app, #lifeSyncBar a, [role=button]";
+  var PICK = "button, a.w, #lifeNav a, #lifeSyncBar a, [role=button]";
   var held = null, size = 1, downAt = 0;
   function target(e) {
     var el = e.target && e.target.closest ? e.target.closest(PICK) : null;

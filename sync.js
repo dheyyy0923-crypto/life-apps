@@ -11,7 +11,7 @@
 
   var bar = document.createElement("div");
   bar.id = "lifeSyncBar";
-  bar.innerHTML = '<div class="in"><a href="index.html"><span aria-hidden="true">←</span>앱 모음</a><span id="lifeSyncMsg" aria-live="polite"></span><button id="lifeSyncBtn" type="button">구글로 로그인</button></div>';
+  bar.innerHTML = '<div class="in"><a href="index.html">생활 앱</a><span id="lifeSyncMsg" aria-live="polite"></span><button id="lifeSyncBtn" type="button">구글로 로그인</button></div>';
   function mount() { if (!document.getElementById("lifeSyncBar")) document.body.insertBefore(bar, document.body.firstChild); }
   if (document.body) mount(); else document.addEventListener("DOMContentLoaded", mount);
   function msg(t) { var m = document.getElementById("lifeSyncMsg") || bar.querySelector("#lifeSyncMsg"); if (m) m.textContent = t; }

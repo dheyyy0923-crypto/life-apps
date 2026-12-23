@@ -3,43 +3,65 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0B3B27">
+<meta name="theme-color" content="#F3F5F2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="생활 앱">
 <title>로제타의 생활 앱</title>
-<link rel="stylesheet" href="theme.css?v=5">
+<link rel="stylesheet" href="theme.css?v=6">
 <style>
-body{margin:0;min-height:100vh;min-height:100dvh}
-main{max-width:640px;margin:0 auto;padding:0 16px 48px}
-.life-top{padding-top:calc(34px + env(safe-area-inset-top));padding-bottom:104px}
-h1{font-size:clamp(46px,14vw,68px);font-weight:900;line-height:1;letter-spacing:-.055em;margin:0}
-h1 em{font-style:normal;color:var(--spark)}
-.lead{font-size:17px;font-weight:700;line-height:1.5;margin:16px 0 0;color:#fff}
-.list{display:grid;grid-template-columns:1fr 1fr;gap:24px 14px;margin-top:-72px;position:relative;z-index:2}
-a.app{display:flex;flex-direction:column;border-radius:20px;text-decoration:none;color:#fff;background:linear-gradient(180deg,#0E3F2A,#062417);box-shadow:0 6px 0 #03130B,0 18px 26px -6px rgba(6,36,23,.55);transition:transform .1s,box-shadow .1s}
-.pic{background:radial-gradient(90% 80% at 38% 8%,rgba(255,255,255,.6),transparent 70%),var(--c);display:block;border-radius:20px 20px 0 0;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -8px 12px -8px rgba(60,30,0,.4)}
-.pic img{display:block;width:100%;aspect-ratio:4/3;transform:translateY(-9px) scale(1.04)}
-.cap{display:block;padding:13px 14px 16px;flex:1}
-.name{display:block;font-weight:900;font-size:20px;letter-spacing:-.045em}
-.desc{display:block;font-size:14px;font-weight:600;line-height:1.42;margin-top:4px;color:#D6E7DB;word-break:keep-all}
-.foot{color:var(--life-muted);font-size:14px;font-weight:600;line-height:1.6;margin:24px 2px 0}
-.foot a{color:var(--life-green);font-weight:800}
+*{box-sizing:border-box}
+body{margin:0}
+main{max-width:620px;margin:0 auto;padding:calc(30px + env(safe-area-inset-top)) 14px calc(var(--navh) + 20px)}
+.date{margin:0 8px;color:var(--sub);font-size:16px;font-weight:700}
+h1{margin:2px 8px 18px;font-size:36px;font-weight:800;letter-spacing:-.055em;line-height:1.15}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.w{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:196px;padding:20px;border-radius:32px;color:var(--ink);text-decoration:none;background:radial-gradient(90% 90% at 100% 0,var(--b),transparent 70%),var(--a);box-shadow:0 22px 34px -22px color-mix(in srgb,var(--a) 75%,#301000)}
+.wide{grid-column:1/-1;min-height:172px}
+.n{font-size:17px;font-weight:800;letter-spacing:-.035em}
+.big{font-size:clamp(31px,9.5vw,42px);font-weight:800;letter-spacing:-.06em;line-height:1.1;margin-top:4px;white-space:nowrap}
+.big small{font-size:.5em;letter-spacing:-.02em;margin-left:2px}
+.d{font-size:15px;font-weight:600;line-height:1.45;letter-spacing:-.025em;margin-top:6px;word-break:keep-all}
+.wide .t{max-width:53%}
+.wide .big{font-size:30px;white-space:normal;line-height:1.18;margin-top:8px}
+.w img{position:absolute;pointer-events:none;filter:drop-shadow(0 14px 14px rgba(40,20,0,.2))}
+.wide img{width:206px;right:-8px;bottom:4px}
+.half img{width:146px;right:-6px;bottom:0}
+.dark{color:#FAFAF5}
+.foot{color:var(--sub);font-size:14px;font-weight:500;line-height:1.6;margin:22px 8px 0;word-break:keep-all}
+.foot a{color:var(--ink);font-weight:700}
 </style>
 </head>
 <body class="life">
 <main>
-<div class="life-top">
-<h1>로제타의<br><em>생활 앱</em></h1>
-<p class="lead">먹고, 돌보고, 쓰고, 읽는 하루를 여기에 모아요.</p>
+<p class="date" id="date">로제타의 생활 앱</p>
+<h1>오늘 하루,<br>가볍게 챙겨요</h1>
+<div class="grid">
+<a class="w wide" href="팔체질_식단.html" style="--a:#BDF06A;--b:#E2FA9C"><span class="t"><span class="n">팔체질 식단</span><span class="big" style="display:block">오늘 뭐 먹지?</span><span class="d" style="display:block" id="mMeal">내 체질에 맞는지 바로 찾아봐요</span></span><img src="assets/art-palchejil.svg?v=4" alt=""></a>
+<a class="w half" href="관리_스탬프_달력.html" style="--a:#FF9CB3;--b:#FFCBCB"><span class="n">관리 스탬프</span><span id="mStamp" class="d">오늘 한 관리를 콕 찍어요</span><img src="assets/art-stamp.svg?v=4" alt=""></a>
+<a class="w half" href="생활비_기록.html" style="--a:#FF9B57;--b:#FFC98A"><span class="n">생활비</span><span id="mMoney" class="d">쓴 돈을 한눈에 봐요</span><img src="assets/art-expense.svg?v=4" alt=""></a>
+<a class="w wide dark" href="고전_카드.html" style="--a:#151B17;--b:#38463D"><span class="t"><span class="n">고전 카드</span><span class="big" style="display:block">옛 문장 한 줄</span><span class="d" style="display:block">매일 한 편, 천천히 따라 써요</span></span><img src="assets/art-gojeon.svg?v=4" alt=""></a>
 </div>
-<div class="list">
-<a class="app" href="팔체질_식단.html" style="--c:#FFCB45"><span class="pic"><img src="assets/art-palchejil.svg?v=4" alt=""></span><span class="cap"><span class="name">팔체질 식단</span><span class="desc">내 체질에 맞는 음식과 직장 식단표</span></span></a>
-<a class="app" href="관리_스탬프_달력.html" style="--c:#FFA9B4"><span class="pic"><img src="assets/art-stamp.svg?v=4" alt=""></span><span class="cap"><span class="name">관리 스탬프</span><span class="desc">홈케어, 관리, 운동을 한 달 달력에</span></span></a>
-<a class="app" href="생활비_기록.html" style="--c:#FF9A55"><span class="pic"><img src="assets/art-expense.svg?v=4" alt=""></span><span class="cap"><span class="name">생활비 기록</span><span class="desc">식비와 뷰티 지출을 달마다</span></span></a>
-<a class="app" href="고전_카드.html" style="--c:#BFD8A6"><span class="pic"><img src="assets/art-gojeon.svg?v=4" alt=""></span><span class="cap"><span class="name">고전 카드</span><span class="desc">매일 한 편, 옛 문장 따라 쓰기</span></span></a>
-</div>
-<p class="foot">앱에서 구글로 로그인하면 폰과 컴퓨터에서 기록이 이어지고, 본인만 볼 수 있어요. <a href="privacy.html">개인정보 처리 안내</a></p>
+<p class="foot">앱에서 구글로 로그인하면 기록이 폰과 컴퓨터에서 이어지고, 본인만 볼 수 있어요. <a href="privacy.html">개인정보 처리 안내</a></p>
 </main>
-<script src="press.js?v=5"></script>
+<script>
+(function(){
+  var d=new Date(),p=function(n){return String(n).padStart(2,"0")},ym=d.getFullYear()+"-"+p(d.getMonth()+1),iso=ym+"-"+p(d.getDate());
+  function get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+  function $(i){return document.getElementById(i)}
+  function show(){
+    $("date").textContent=(d.getMonth()+1)+"월 "+d.getDate()+"일 "+"일월화수목금토"[d.getDay()]+"요일";
+    var s=get("care-stamp-calendar:blank-v1"),r=get("saenghwalbi-homepage-blank-v1"),m=get("palchejil-my-meals");
+    var c=s&&s.stamps?s.stamps.filter(function(x){return x.date.indexOf(ym)===0}).length:0;
+    if(c){$("mStamp").className="big";$("mStamp").innerHTML=c+"<small>회</small>"}
+    var w=Array.isArray(r)?r.reduce(function(a,x){return a+(String(x.date).indexOf(ym)===0?Number(x.amount)||0:0)},0):0;
+    if(w){$("mMoney").className="big";$("mMoney").innerHTML=w>=10000?Math.round(w/10000).toLocaleString("ko-KR")+"<small>만원</small>":w.toLocaleString("ko-KR")+"<small>원</small>"}
+    var t=Array.isArray(m)?m.filter(function(x){return x.date===iso})[0]:null;
+    if(t&&t.raw&&t.raw.length)$("mMeal").textContent="오늘 직장 메뉴 "+t.raw.slice(0,2).map(function(x){return x.name}).join(", ");
+  }
+  show(); addEventListener("pageshow",show);
+})();
+</script>
+<script src="shell.js?v=6"></script>
+<script src="press.js?v=6"></script>
 </body>
 </html>
