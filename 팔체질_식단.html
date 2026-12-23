@@ -176,6 +176,8 @@ footer a{color:inherit;font-weight:700}
 .pc-prog{display:flex;align-items:center;gap:10px;margin-top:12px}
 .pc-prog progress{flex:1;height:12px;accent-color:var(--ink,#101A15)}
 .pc-prog span{font-weight:900;font-size:15px;min-width:42px;text-align:right}
+.pc-edit{margin-top:16px}
+.pc-edit summary{font-weight:800;font-size:15px;cursor:pointer;padding:6px 0}
 </style>
 <link rel="stylesheet" href="theme.css?v=7">
 <meta name="theme-color" content="#F3F5F2">
@@ -587,8 +589,9 @@ function mealFormHtml(day) {
       '<input type="file" id="menuPhoto" accept="image/*" class="pc-file" tabindex="-1" aria-hidden="true">' +
       photoPart +
       '<p class="pc-hint" id="ocrMsg" aria-live="polite">' + esc(ocrMsgText) + "</p>" +
+      '<details class="pc-edit"><summary>메뉴 직접 적기 · 고치기</summary>' +
       '<label>한 달 메뉴 <textarea id="myMonthMenu" rows="9" placeholder="사진을 올리면 한 달치 메뉴가 여기에 들어와요.&#10;직접 적어도 돼요. 날짜 다음 줄부터 메뉴를 한 줄에 하나씩.&#10;&#10;12/1&#10;현미밥&#10;된장국(5.6)&#10;12/2&#10;제육볶음(10)">' + esc(mtext) + "</textarea></label>" +
-      '<div class="pc-btns"><button type="button" class="pc-btn" data-action="pc-month-save">한 달 식단 분석하기</button></div></div>';
+      '<div class="pc-btns"><button type="button" class="pc-btn" data-action="pc-month-save">한 달 식단 분석하기</button></div></details></div>';
   }
   return '<div class="pc-box">' + tabs + place +
     '<label>날짜 <input type="date" id="myDate" value="' + esc(day ? day.date : todayIso()) + '"></label>' +
@@ -624,7 +627,7 @@ function prepMenuPhoto(file) {
 }
 // 식단표 사진 OCR 결과(단어 위치)를 날짜 칸별 메뉴로 정리
 function menuOcrToText(words, ym) {
-  var FIX = [[/[뷰부류복]음/g, "볶음"], [/톤까스/g, "돈까스"], [/돈가스/g, "돈까스"], [/어[목룩륵]/g, "어묵"], [/고동어/g, "고등어"], [/^글$/, "귤"], [/나몰/g, "나물"], [/묶음/g, "볶음"], [/[총롱]나물/g, "콩나물"], [/[씨짜]개/g, "찌개"], [/^투부/, "두부"], [/조[힘팀]/g, "조림"], [/(^|\s)[까꾸깍깜짝꺽]두?기(?=[(\d\s.,]|$)/g, "$1깍두기"], [/떡[뷰부복보볶]이/g, "떡볶이"], [/붙고기/g, "불고기"], [/보음/g, "볶음"], [/[?¿!]+$/, ""]];
+  var FIX = [[/[뷰부류복]음/g, "볶음"], [/톤까스/g, "돈까스"], [/돈가스/g, "돈까스"], [/어[목룩륵]/g, "어묵"], [/고동어/g, "고등어"], [/^글$/, "귤"], [/나몰/g, "나물"], [/묶음/g, "볶음"], [/[총롱]나물/g, "콩나물"], [/[씨짜]개/g, "찌개"], [/^투부/, "두부"], [/조[힘팀]/g, "조림"], [/(^|\s)[까꾸깍깜짝꺽]두?기(?=[(\d\s.,]|$)/g, "$1깍두기"], [/떡[뷰부복보볶]이/g, "떡볶이"], [/붙고기/g, "불고기"], [/참쌀/g, "찹쌀"], [/참스테이크/g, "찹스테이크"], [/단팔/g, "단팥"], [/감글/g, "감귤"], [/달갈/g, "달걀"], [/만듯/g, "만둣"], [/보음/g, "볶음"], [/[?¿!]+$/, ""]];
   var y = Number(ym.slice(0, 4)), m = Number(ym.slice(5, 7));
   var ws = words.filter(function (w) { return w && w.text && w.text.trim(); }).map(function (w) {
     var b = w.bbox; return { t: w.text.trim(), x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1, cx: (b.x0 + b.x1) / 2, cy: (b.y0 + b.y1) / 2, h: b.y1 - b.y0, line: w.line };
@@ -657,7 +660,7 @@ function menuOcrToText(words, ym) {
   var anchors = ws.filter(function (w) {
     var v = null, tt = w.t.replace(/^[^\d(]+/, ""), mm = tt.match(/^(\d{1,2})\s*[\/월]\s*(\d{1,2})(?:[^가-힣]{0,5}|일?\s*\(?[월화수목금토일].{0,3})$/);
     if (mm && +mm[1] === m) { v = +mm[2]; if (v > 31) v = +String(mm[2]).charAt(0); }
-    else if ((mm = tt.match(/^\(?(\d{1,2})\)?(?:일)?(?:\(?[월화수목금토일](?:요일)?\)?)?[.,]?$/))) v = +mm[1];
+    else if ((mm = w.t.match(/^(\d{1,2})(?:일)?(?:\(?[월화수목금토일](?:요일)?\)?)?[.,]?$/))) v = +mm[1];
     if (!v || v < 1 || v > 31) return false;
     // 바로 왼쪽에 글자가 붙어 있으면 알레르기 번호이지 날짜가 아님
     var leftNb = ws.some(function (o) { return o !== w && Math.abs(o.cy - w.cy) < H * 0.7 && o.x1 <= w.x0 + 2 && w.x0 - o.x1 < H * 2.5; });
@@ -722,6 +725,11 @@ function menuOcrToText(words, ym) {
     if (!key || key < 1 || key > 31) return;
     (cells[key] = cells[key] || []).push(w);
   });
+  // 칸 오른쪽 끝(줄이 넘쳐서 다음 줄로 이어졌는지 보려고)
+  var colRight = cols.map(function (c, i) { return cols[i + 1] ? cols[i + 1].left - H * 0.3 : null; });
+  ws.forEach(function (w) { var ci = colOf(w.x0 + H * 0.5); if (ci >= 0 && !cols[ci + 1]) colRight[ci] = Math.max(colRight[ci] || 0, w.x1); });
+  var SKIP = /^(중식|석식|조식|점심|식단표?|급식|영양|에너지|열량|탄수화물|단백질|지방|비타민|칼슘|철분|티아민|리보플라빈|나트륨|원산지|알레르기|kcal|mg)/;
+  var JUNK = /[|_~`'"“”‘’<>\[\]{}#@$%^*=+\\、：:;!?¿]/g;
   var out = [], n = 0;
   Object.keys(cells).map(Number).sort(function (a, b) { return a - b; }).forEach(function (d) {
     // 같은 높이끼리 한 줄로
@@ -729,23 +737,45 @@ function menuOcrToText(words, ym) {
       var L = lines[lines.length - 1];
       if (L && Math.abs(w.cy - L.cy) < H * 0.6) L.ws.push(w); else lines.push({ cy: w.cy, ws: [w] });
     });
-    var items = [];
+    var ci = colOf(cells[d][0].x0 + H * 0.5), right = colRight[ci] || 0;
+    // 줄을 이어 붙이기: 칸 끝까지 찬 줄이나 괄호·빗금에서 끊긴 줄은 띄어 쓰지 않고 붙임
+    var all = "", prevFull = false;
     lines.forEach(function (L) {
-      var sorted = L.ws.sort(function (a, b) { return a.x0 - b.x0; }), s = "";
-      sorted.forEach(function (w, i) { s += (i && w.x0 - sorted[i - 1].x1 > H * 1.1 ? " " : "") + w.t; });
-      FIX.forEach(function (f) { s = s.replace(f[0], f[1]); });
-      s = s.replace(/[|_~`'"“”‘’<>\[\]{}#@$%^&*=+\\]/g, "").trim();
-      if ((s.match(/[가-힣]/g) || []).length < 1) return;
-      if (/^\(?[월화수목금토일](?:요일)?\)?$/.test(s)) return;
-      // 끝에 붙은 알레르기 번호 → (5.6)
-      var mm = s.match(/^(.*?[가-힣a-zA-Z)）])\s*\(?((?:\d{1,2}\s*[.,·]\s*)*\d{1,2})[.,]?\)?\.?$/);
-      if (mm) { var codes = mm[2].split(/[^\d]+/).filter(function (x) { return x && +x >= 1 && +x <= 19; }); s = mm[1].trim() + (codes.length ? "(" + codes.join(".") + ")" : ""); }
-      s = s.replace(/[.,]+$/, "").trim();
-      if ((s.replace(/\(.*\)$/, "").match(/[가-힣]/g) || []).length < 1) return;
-      items.push(s);
+      var sorted = L.ws.sort(function (a, b) { return a.x0 - b.x0; }), t = "";
+      sorted.forEach(function (w, i) { t += (i && w.x0 - sorted[i - 1].x1 > H * 1.1 ? " " : "") + w.t; });
+      t = t.replace(JUNK, "").trim();
+      if (!t) return;
+      var open = (all.match(/\(/g) || []).length > (all.match(/\)/g) || []).length;
+      var glue = !all ? "" : (open || /[\/&]$/.test(all) || /^[\/&]/.test(t) || (prevFull && /[가-힣]$/.test(all) && /^[가-힣]/.test(t))) ? "" : " ";
+      all += glue + t;
+      prevFull = right && sorted[sorted.length - 1].x1 > right - H * 1.6;
     });
-    if (!items.length) return;
-    n++; out.push(m + "/" + d); items.forEach(function (it) { out.push(it); }); out.push("");
+    // 메뉴 하나씩 나누기: 알레르기 번호 묶음 뒤, 줄 바꿈 자리, 밥 뒤, 끝의 우유 앞
+    var items = [], parts = all.split(/(\([\d\s.,·]+\)?)/);
+    parts.forEach(function (part) {
+      if (/^\([\d\s.,·]+\)?$/.test(part)) {
+        var codes = part.split(/[^\d]+/).filter(function (x) { return x && +x >= 1 && +x <= 19; });
+        if (items.length && codes.length && !items[items.length - 1].codes.length) items[items.length - 1].codes = codes;
+        return;
+      }
+      part.split(/\s+/).forEach(function (tok) {
+        if (!tok) return;
+        var cm = tok.match(/^(.*?[가-힣)])((?:\d{1,2}[.,])*\d{1,2})[.,]?$/), codes = [];
+        if (cm) { tok = cm[1]; codes = cm[2].split(/[^\d]+/).filter(function (x) { return x && +x >= 1 && +x <= 19; }); }
+        var pieces = tok.replace(/([가-힣]{1,}밥)(?=[가-힣]{2,})/g, "$1 ").replace(/([가-힣])(우유)$/, "$1 $2").split(" ");
+        pieces.forEach(function (pc, i) { items.push({ name: pc, codes: i === pieces.length - 1 ? codes : [] }); });
+      });
+    });
+    var names = [];
+    items.forEach(function (it) {
+      var nm = it.name.replace(/^[^가-힣(]+/, "").replace(/[.,]+$/, "");
+      FIX.forEach(function (f) { nm = nm.replace(f[0], f[1]); });
+      if ((nm.match(/[가-힣]/g) || []).length < 1 || SKIP.test(nm)) return;
+      if (/^[월화수목금토일](요일)?$/.test(nm.replace(/[()]/g, ""))) return;
+      names.push(nm + (it.codes.length ? "(" + it.codes.join(".") + ")" : ""));
+    });
+    if (!names.length) return;
+    n++; out.push(m + "/" + d); names.forEach(function (it) { out.push(it); }); out.push("");
   });
   return { text: out.join("\n").trim(), days: n, ym: y + "-" + String(m).padStart(2, "0") };
 }
@@ -1239,12 +1269,10 @@ function startMenuOcr() {
         if (monthEl && res.ym) monthEl.value = res.ym;
         if (ta) ta.value = res.text;
         if (ocrPhoto) { URL.revokeObjectURL(ocrPhoto.url); ocrPhoto = null; }
-        ocrMsgText = res.days + "일치 메뉴를 읽어서 분석했어요. 틀린 글자가 있으면 아래 「한 달 메뉴」에서 고친 뒤 「한 달 식단 분석하기」를 누르면 돼요.";
+        ocrMsgText = res.days + "일치 메뉴를 읽어서 분석했어요. 아래에서 날짜별로 볼 수 있어요.";
         analyzeMonth();
       } else {
-        var lines = String(data.text || "").split(/\n/).map(function (x) { return x.replace(/[ \t]+/g, " ").trim(); }).filter(function (x) { return /[가-힣]/.test(x) || /^\d{1,2}(\s|$)/.test(x); });
-        if (lines.length && ta) { ta.value = lines.join("\n"); saveMonthStore((monthEl && monthEl.value) || todayIso().slice(0, 7), ta.value); }
-        fail(lines.length ? "날짜 칸을 찾지 못해서 읽은 글자만 넣었어요. 표 전체가 반듯하게 나오도록 다시 찍거나, 날짜(예: 12/1)를 한 줄에 쓰고 그 아래 메뉴를 적어 주세요." : "글자를 읽지 못했어요. 더 밝고 반듯하게 찍어서 다시 올려 주세요.");
+        fail("식단표에서 날짜 칸을 찾지 못했어요. 식단표 전체가 화면에 반듯하게 들어오게 다시 찍어서 올려 주세요.");
       }
     }).catch(function () { fail("사진을 읽지 못했어요. 「올리기 · 읽기 시작」을 다시 누르거나 직접 적어 주세요."); });
   };
