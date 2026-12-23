@@ -15,6 +15,7 @@ GitHub Pages로 공개되어 누구나 자기 기록을 넣어 쓸 수 있습니
 - shell.js: 모든 화면 공통 하단 메뉴
 - press.js: 누르면 살짝 커지고 밝아졌다 튀며 돌아오는 효과(모든 앱 공통)
 - assets/: 앱별 일러스트(SVG)
+- manifest-*.webmanifest, assets/icon-*.png: 앱마다 따로 "홈 화면에 추가"되도록 하는 설정과 아이콘(hub=모음, palchejil, stamp, expense, gojeon). 각 html <title> 바로 아래에 manifest·apple-touch-icon 태그가 있음
 
 ## 고칠 때 지킬 것
 - 로제타에게는 늘 한국어로, 쉬운 말로 답합니다.

@@ -1,0 +1,24 @@
+{
+ "id": "./?app=palchejil",
+ "name": "팔체질 식단",
+ "short_name": "팔체질 식단",
+ "description": "8체질 음식 검색과 직장 식단표 판정",
+ "lang": "ko",
+ "start_url": "./팔체질_식단.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F3F5F2",
+ "theme_color": "#F3F5F2",
+ "icons": [
+  {
+   "src": "assets/icon-palchejil-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "assets/icon-palchejil-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
