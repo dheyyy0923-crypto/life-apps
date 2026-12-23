@@ -171,7 +171,7 @@ footer a{color:inherit;font-weight:700}
 .scroll-btns button{width:44px;height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:var(--accent);line-height:1.1}
 .scroll-btns .sep{height:1px;background:var(--border);margin:0 10px}
 </style>
-<link rel="stylesheet" href="theme.css?v=3">
+<link rel="stylesheet" href="theme.css?v=5">
 <meta name="theme-color" content="#0B3B27">
 </head>
 <body class="life app-palchejil">
@@ -949,7 +949,7 @@ function renderPicker() {
   document.getElementById("app").innerHTML =
     '<header class="hero"><div class="wrap"><p class="eyebrow">8체질 섭생표</p>' +
     "<h1>팔체질 식단 앱</h1>" +
-    '<div class="life-hero"><img src="assets/art-palchejil.svg?v=2" alt=""></div>' +
+    '<div class="life-hero"><img src="assets/art-palchejil.svg?v=4" alt=""></div>' +
     '<p class="sub">내 체질을 고르면, 맞는 음식과 피할 음식을 한눈에 나눠줘요.</p>' +
     '<div class="badges" aria-hidden="true">' + badges + "</div></div></header>" +
     "<main>" +
@@ -1125,6 +1125,7 @@ document.addEventListener("change", function (e) {
 renderPicker();
 
 </script>
+<script src="press.js?v=5"></script>
 <script src="sync.js?v=2" data-app="palchejil" data-keys="palchejil-site-conditions,palchejil-my-meals,palchejil-my-place"></script>
 </body>
 </html>

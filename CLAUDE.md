@@ -12,6 +12,8 @@ GitHub Pages로 공개되어 누구나 자기 기록을 넣어 쓸 수 있습니
 - privacy.html: 개인정보 처리 안내
 - 고전_카드.html: 고전 문장 따라 쓰기(뮤즈 React 번들). <head> 맨 위 연결부 스크립트가 뮤즈 서버(./actions) 대신 localStorage(gojeon-notes-v1, 손글씨는 gojeon-hand-v1)에 저장. 번들 본문은 고치지 말고 연결부와 theme.css로 고칩니다
 - theme.css: 공통 디자인 v2. 진초록 #0B3B27 머리판, 흰 카드, 거의 검정 글씨 #0E1A13, 굵은 Pretendard(800~900). 앱별 포인트색 --spark(팔체질 #FFCB45, 스탬프 #FFA9B4, 생활비 #FF9A55, 고전 #F4C552). 옅은 회색·반투명 글씨 금지(사진 안내 문구 .pc-faint만 예외). 고친 뒤에는 각 html의 ?v= 숫자를 올려야 폰에 바로 보입니다
+- press.js: 누르면 살짝 커지고 밝아졌다 튀며 돌아오는 효과(모든 앱 공통)
+- theme.css 끝의 "v3 입체감": 카드=그림자, 버튼=아래 두께(--edge), 입력칸=안쪽으로 파임. 빛은 위에서
 - assets/: 앱별 일러스트(SVG)
 
 ## 고칠 때 지킬 것
