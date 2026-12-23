@@ -84,9 +84,12 @@
     .bottom { background:linear-gradient(to top,#12150f 65%,transparent); }
   }
 </style>
+<link rel="stylesheet" href="theme.css">
+<meta name="theme-color" content="#F8F4EE">
 </head>
-<body>
+<body class="life app-expense">
 <main>
+  <div class="life-hero"><img src="assets/art-expense.svg" alt=""></div>
   <div class="tabs" id="tabs"></div>
   <section class="card">
     <div class="monthrow">
@@ -109,7 +112,7 @@
   <div id="list"></div>
   <section class="card backup">
     <h1>기록 파일로 보관하기</h1>
-    <p class="small dim">이 홈페이지 파일 안에서 고친 기록은 이 브라우저에 저장돼요. 다른 기기로 옮길 때는 백업 파일을 받아 두세요. 영수증 사진 읽기와 돈 아끼기 음성 대화는 뮤즈 앱에서만 돼요.</p>
+    <p class="small dim">구글로 로그인하면 기록이 계정에 저장돼 어느 기기에서나 이어져요. 따로 보관하고 싶을 때는 백업 파일을 받아 두세요.</p>
     <button id="exportBtn">백업 파일 받기</button>
     <button id="importBtn">백업 파일 불러오기</button>
     <input type="file" id="importFile" accept="application/json,.json" hidden>

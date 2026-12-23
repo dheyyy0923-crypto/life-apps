@@ -5,12 +5,14 @@ GitHub Pages로 공개되어 누구나 자기 기록을 넣어 쓸 수 있습니
 
 ## 들어 있는 것
 - index.html: 앱 모음 첫 화면
-- 팔체질_식단.html: 8체질 음식 검색, 음식 분류표, 우리 식당 식단(직접 입력), 내 몸 맞춤 식탁
+- 팔체질_식단.html: 8체질 음식 검색, 음식 분류표, 직장 식단표(한 달치 입력·사진 글자 읽기 Tesseract.js), 내 몸 맞춤 식탁
 - 관리_스탬프_달력.html: 관리 종류별 스탬프 달력
 - 생활비_기록.html: 식비·뷰티 지출 기록
 - sync.js: 구글 로그인과 기록 동기화(Firebase 프로젝트 rosetta-life-apps). 각 앱 맨 아래 <script src="sync.js" data-app=... data-keys=...>로 붙어 있음
 - privacy.html: 개인정보 처리 안내
-- (준비 중) 고전 카드
+- 고전_카드.html: 고전 문장 따라 쓰기(뮤즈 React 번들). <head> 맨 위 연결부 스크립트가 뮤즈 서버(./actions) 대신 localStorage(gojeon-notes-v1, 손글씨는 gojeon-hand-v1)에 저장. 번들 본문은 고치지 말고 연결부와 theme.css로 고칩니다
+- theme.css: 공통 디자인(글꼴 Pretendard·Gowun Batang, 아이보리 바탕, 앱별 색: 팔체질 세이지 #5E7D5B, 스탬프 라벤더 #8C6E9C, 생활비 테라코타 #B8694D). body class="life app-이름"
+- assets/: 앱별 일러스트(SVG)
 
 ## 고칠 때 지킬 것
 - 로제타에게는 늘 한국어로, 쉬운 말로 답합니다.

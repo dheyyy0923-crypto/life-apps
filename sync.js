@@ -11,10 +11,10 @@
 
   var bar = document.createElement("div");
   bar.id = "lifeSyncBar";
-  bar.style.cssText = "position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:99999;display:flex;align-items:center;gap:6px;" +
-    "background:rgba(255,255,255,.94);border:1px solid rgba(0,0,0,.08);box-shadow:0 4px 16px rgba(0,0,0,.12);border-radius:999px;padding:6px 8px 6px 12px;" +
-    "font:600 13px -apple-system,'Apple SD Gothic Neo',sans-serif;color:#2b2620;max-width:92vw";
-  bar.innerHTML = '<a href="index.html" style="color:inherit;text-decoration:none;font-weight:800" aria-label="앱 모음으로">⌂</a><span id="lifeSyncMsg">불러오는 중…</span><button id="lifeSyncBtn" type="button" style="border:0;border-radius:999px;padding:7px 12px;font:inherit;font-weight:800;background:#2b2620;color:#fff;cursor:pointer">구글로 로그인</button>';
+  bar.style.cssText = "position:fixed;right:10px;top:calc(10px + env(safe-area-inset-top));z-index:99999;display:flex;align-items:center;gap:6px;" +
+    "background:rgba(255,253,249,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(60,44,28,.08);box-shadow:0 4px 14px rgba(60,44,28,.10);border-radius:999px;padding:4px 4px 4px 10px;" +
+    "font:600 12px 'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo',sans-serif;color:#6F665D;max-width:80vw";
+  bar.innerHTML = '<a href="index.html" style="color:inherit;text-decoration:none;font-weight:800" aria-label="앱 모음으로">⌂</a><span id="lifeSyncMsg"></span><button id="lifeSyncBtn" type="button" style="border:0;border-radius:999px;padding:6px 11px;font:inherit;font-weight:700;background:#2B2723;color:#fff;cursor:pointer">구글로 로그인</button>';
   function mount() { if (!document.getElementById("lifeSyncBar")) document.body.appendChild(bar); }
   if (document.body) mount(); else document.addEventListener("DOMContentLoaded", mount);
   function msg(t) { var m = document.getElementById("lifeSyncMsg") || bar.querySelector("#lifeSyncMsg"); if (m) m.textContent = t; }
@@ -24,7 +24,7 @@
     if (i >= SDK.length) return done();
     var s = document.createElement("script"); s.src = SDK[i];
     s.onload = function () { load(i + 1, done); };
-    s.onerror = function () { msg("연결 안 됨 · 이 기기에만 저장"); };
+    s.onerror = function () { msg("오프라인"); };
     document.head.appendChild(s);
   }
 
@@ -37,7 +37,7 @@
     timer = setTimeout(function () {
       msg("저장 중…");
       ref.set({ data: snapshotLocal(), updatedAt: firebase.firestore.FieldValue.serverTimestamp() })
-        .then(function () { msg(name() + " · 저장됨"); })
+        .then(function () { msg("✓ 저장됨"); })
         .catch(function () { msg("저장 실패 · 다시 시도해 주세요"); });
     }, 600);
   }
@@ -64,9 +64,9 @@
     }
     auth.onAuthStateChanged(function (u) {
       user = u;
-      if (!u) { ref = null; msg("이 기기에만 저장 중"); btn("구글로 로그인", login); return; }
+      if (!u) { ref = null; msg(""); btn("구글로 로그인", login); return; }
       btn("로그아웃", logout);
-      msg(name() + " · 불러오는 중…");
+      msg("불러오는 중…");
       ref = db.collection("users").doc(u.uid).collection("apps").doc(APP);
       ref.get().then(function (d) {
         var remote = d.exists ? (d.data().data || {}) : null;
@@ -81,7 +81,7 @@
         var flag = "lifeSyncApplied:" + APP;
         if (changed && !sessionStorage.getItem(flag)) { sessionStorage.setItem(flag, "1"); location.reload(); return; }
         sessionStorage.removeItem(flag);
-        msg(name() + " · 저장됨");
+        msg("✓ 저장됨");
       }).catch(function () { msg("기록을 불러오지 못했어요"); });
     });
   });

@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>팔체질 식단 앱</title>
-<meta name="description" content="목양·목음·토양·토음·금양·금음·수양·수음 여덟 체질별 음식 검색과 우리 식당 식단 판정">
+<meta name="description" content="목양·목음·토양·토음·금양·금음·수양·수음 여덟 체질별 음식 검색과 직장 식단표 판정">
 <style>
 :root{color-scheme:light dark;--bg:#f4f6f2;--surface:#fff;--text:#17211a;--dim:#5f6f63;--border:#e0e7de;--accent:#0f4a2a;--on-accent:#fff;--gold:#c9a45c;--oo:#14713a;--oo-bg:#d9f2e1;--o:#4d7c0f;--o-bg:#ecf6d3;--mid:#a16207;--mid-bg:#fdf0c4;--x:#c2410c;--x-bg:#ffe7d6;--xx:#b42318;--xx-bg:#fde0dc;--personal:#a91c57;--personal-bg:#fae4ee;--nut-carb:rgba(253,224,71,.8);--nut-protein:rgba(253,164,175,.8);--nut-fat:rgba(253,186,116,.85);--nut-vitamin:rgba(134,239,172,.8);--nut-mineral:rgba(147,197,253,.85);--on-nut:#1f2a1e}
 @media (prefers-color-scheme:dark){:root{--bg:#0e130f;--surface:#171e18;--text:#eef4ee;--dim:#a3b3a6;--border:#28332a;--accent:#1d6b3c;--oo:#5fd68a;--oo-bg:#173b24;--o:#b5dd6e;--o-bg:#2e3d14;--mid:#f2c94c;--mid-bg:#40350e;--x:#ffa06e;--x-bg:#472511;--xx:#ff8a7a;--xx-bg:#4a1d17;--personal:#f9a8d4;--personal-bg:#401c2e}}
@@ -171,8 +171,10 @@ footer a{color:inherit;font-weight:700}
 .scroll-btns button{width:44px;height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:var(--accent);line-height:1.1}
 .scroll-btns .sep{height:1px;background:var(--border);margin:0 10px}
 </style>
+<link rel="stylesheet" href="theme.css">
+<meta name="theme-color" content="#F8F4EE">
 </head>
-<body>
+<body class="life app-palchejil">
 <div id="app"></div>
 <div class="scroll-btns" role="group" aria-label="화면 이동">
 <button type="button" data-action="scroll-top" aria-label="가장 위로 가기"><span aria-hidden="true">⌃</span>위로</button>
@@ -544,15 +546,50 @@ function mealDays() {
     return { date: m.date, source: "upload", kcal: null, raw: m.items, dishes: m.items.map(function (it) { return judgeDish(it.name, it.codes || [], cid); }) };
   });
 }
+var mealTab = "month";
 function mealFormHtml(day) {
   var text = day ? day.raw.map(function (it) { return it.name + (it.codes && it.codes.length ? "(" + it.codes.join(".") + ")" : ""); }).join("\n") : "";
-  return '<div class="myform" style="background:var(--surface);border-radius:16px;padding:14px;margin:0 0 14px">' +
-    '<label style="display:block;font-weight:800;margin-bottom:6px">식당 이름 <input id="myPlace" value="' + esc(myPlace()) + '" placeholder="예: 우리 회사 구내식당" style="width:100%;margin-top:4px;padding:10px;border-radius:10px;border:1px solid #ccc;font:inherit"></label>' +
-    '<label style="display:block;font-weight:800;margin:10px 0 6px">날짜 <input type="date" id="myDate" value="' + esc(day ? day.date : todayIso()) + '" style="padding:8px;border-radius:10px;border:1px solid #ccc;font:inherit"></label>' +
-    '<label style="display:block;font-weight:800">메뉴 <span style="font-weight:600;font-size:13px;opacity:.7">한 줄에 하나씩 · 알레르기 번호는 괄호로 예: 배추김치(9.13)</span>' +
-    '<textarea id="myMenu" rows="6" placeholder="현미밥&#10;된장국(5.6)&#10;제육볶음(10)&#10;배추김치(9)" style="width:100%;margin-top:4px;padding:10px;border-radius:10px;border:1px solid #ccc;font:inherit">' + esc(text) + '</textarea></label>' +
-    '<div style="display:flex;gap:8px;margin-top:10px"><button type="button" data-action="my-save" style="flex:1;padding:12px;border-radius:12px;background:var(--oo);color:#fff;font-weight:900">이 날 식단 저장</button>' +
-    (day ? '<button type="button" data-action="my-delete" style="padding:12px;border-radius:12px;background:var(--xx-bg);color:var(--xx);font-weight:800">이 날 지우기</button>' : "") + "</div></div>";
+  var ym = (day ? day.date : todayIso()).slice(0, 7);
+  var tabs = '<div class="pc-tabs" role="tablist"><button type="button" data-action="pc-tab" data-tab="month" class="' + (mealTab === "month" ? "on" : "") + '">한 달 식단표</button>' +
+    '<button type="button" data-action="pc-tab" data-tab="day" class="' + (mealTab === "day" ? "on" : "") + '">하루씩</button></div>';
+  var place = '<label>직장 이름 <input id="myPlace" value="' + esc(myPlace()) + '" placeholder="예: 우리 회사, ○○초등학교"></label>';
+  if (mealTab === "month") {
+    return '<div class="pc-box">' + tabs + place +
+      '<label>몇 월 식단표인가요? <input type="month" id="myMonth" value="' + esc(ym) + '"></label>' +
+      '<input type="file" id="menuPhoto" accept="image/*" capture="environment" hidden>' +
+      '<div class="pc-btns"><button type="button" class="pc-btn ghost" data-action="pc-photo">📷 식단표 사진 찍기 · 고르기</button></div>' +
+      '<p class="pc-hint pc-faint">식단표 사진을 찍으면 한 달치 메뉴를 읽어서, 날짜마다 내 체질에 맞는지 분석해 드려요.</p>' +
+      '<p class="pc-hint" id="ocrMsg" aria-live="polite"></p>' +
+      '<label>한 달 메뉴 <textarea id="myMonthMenu" rows="9" placeholder="사진을 찍으면 한 달치 메뉴가 여기에 들어와요.&#10;직접 적어도 돼요. 날짜 다음 줄부터 메뉴를 한 줄에 하나씩.&#10;&#10;12/1&#10;현미밥&#10;된장국(5.6)&#10;12/2&#10;제육볶음(10)"></textarea></label>' +
+      '<div class="pc-btns"><button type="button" class="pc-btn" data-action="pc-month-save">한 달 식단 분석하기</button></div></div>';
+  }
+  return '<div class="pc-box">' + tabs + place +
+    '<label>날짜 <input type="date" id="myDate" value="' + esc(day ? day.date : todayIso()) + '"></label>' +
+    '<label>메뉴 <span class="pc-faint" style="font-size:12.5px">한 줄에 하나씩 · 알레르기 번호는 괄호로</span>' +
+    '<textarea id="myMenu" rows="6" placeholder="현미밥&#10;된장국(5.6)&#10;제육볶음(10)&#10;배추김치(9)">' + esc(text) + '</textarea></label>' +
+    '<div class="pc-btns"><button type="button" class="pc-btn" data-action="my-save">이 날 식단 저장</button>' +
+    (day ? '<button type="button" class="pc-btn ghost" data-action="my-delete">이 날 지우기</button>' : "") + "</div></div>";
+}
+function parseMonthText(text, ym) {
+  var y = Number(ym.slice(0, 4)), m = Number(ym.slice(5, 7));
+  var days = {}, cur = null;
+  text.split(/\n/).forEach(function (raw) {
+    var line = raw.trim(); if (!line) return;
+    var mm = line.match(/^(\d{4})[-.\/](\d{1,2})[-.\/](\d{1,2})/) || null, d = null, mo = m, yy = y, rest = line;
+    if (mm) { yy = +mm[1]; mo = +mm[2]; d = +mm[3]; rest = line.slice(mm[0].length); }
+    else if ((mm = line.match(/^(\d{1,2})\s*[\/.월]\s*(\d{1,2})\s*일?/))) { mo = +mm[1]; d = +mm[2]; rest = line.slice(mm[0].length); }
+    else if ((mm = line.match(/^(\d{1,2})\s*일/))) { d = +mm[1]; rest = line.slice(mm[0].length); }
+    if (d && d >= 1 && d <= 31 && mo >= 1 && mo <= 12) {
+      cur = yy + "-" + String(mo).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+      days[cur] = days[cur] || [];
+      rest = rest.replace(/^[\s()（）월화수목금토일요:·,-]+/, "");
+      rest.split(/[,，·]/).forEach(function (p) { var it = parseMenuLine(p); if (it) days[cur].push(it); });
+      return;
+    }
+    if (!cur) return;
+    line.split(/[,，]/).forEach(function (p) { var it = parseMenuLine(p); if (it && it.name.length > 1) days[cur].push(it); });
+  });
+  return days;
 }
 function selectedMeal() {
   var days = mealDays();
@@ -634,7 +671,7 @@ function renderMeals() {
   var day = selectedMeal();
   if (!day) {
     box.innerHTML = mealFormHtml(null) + '<div class="empty"><p class="big">아직 넣은 식단이 없어요</p>' +
-      "<p>위에 식당 이름과 그날 메뉴를 적고 저장하면, 내 체질에 맞춰 먹어도 좋은 것·덜어 낼 것·피할 것을 나눠 줘요.</p></div>";
+      "<p>위에 한 달 식단표를 넣으면, 날마다 내 체질에 맞춰 먹어도 좋은 것·덜어 낼 것·피할 것을 나눠 줘요.</p></div>";
     return;
   }
   state.mealDate = day.date;
@@ -665,7 +702,7 @@ function renderMeals() {
     esc(day.date) + '" min="' + esc(days[0].date) + '" max="' + esc(days[days.length - 1].date) + '"></label></div>' +
     mealSummaryHtml(day, subject) + groups +
     '<p class="allergens">알레르기 번호: ' + esc(allergenText) + "</p>" +
-    '<p class="allergens">넣은 식단은 이 기기의 브라우저에만 저장돼요. 메뉴 이름 속 재료를 섭생표에 맞춰 추정한 판정이에요.</p>';
+    '<p class="allergens">넣은 식단은 로그인하면 내 계정에, 아니면 이 기기에 저장돼요. 메뉴 이름 속 재료를 섭생표에 맞춰 추정한 판정이에요.</p>';
 }
 
 /* ---------- 음식 분류표 ---------- */
@@ -912,12 +949,13 @@ function renderPicker() {
   document.getElementById("app").innerHTML =
     '<header class="hero"><div class="wrap"><p class="eyebrow">8체질 섭생표</p>' +
     "<h1>팔체질 식단 앱</h1>" +
+    '<div class="life-hero"><img src="assets/art-palchejil.svg" alt=""></div>' +
     '<p class="sub">내 체질을 고르면, 맞는 음식과 피할 음식을 한눈에 나눠줘요.</p>' +
     '<div class="badges" aria-hidden="true">' + badges + "</div></div></header>" +
     "<main>" +
-    '<section class="note" aria-label="사이트 파일 안내"><h2>앱 자체를 담은 사이트 파일이에요</h2>' +
-    "<p>분류표만 적은 문서가 아니라 눌러서 쓰는 앱 화면이에요. 체질 선택·음식 검색·음식 분류표·우리 식당 식단·내 몸 맞춤 식탁을 이 파일 안에서 쓸 수 있어요. " +
-    "다니는 직장이나 학교 식당 메뉴를 직접 넣으면 내 체질에 맞춰 나눠 줘요.</p></section>" +
+    '<section class="note" aria-label="사용 안내"><h2>이렇게 써 보세요</h2>' +
+    "<p>내 체질을 고르면 음식 검색, 음식 분류표, 직장 식단표, 내 몸 맞춤 식탁을 쓸 수 있어요. " +
+    "직장의 월별 식단표를 넣으면 날마다 내 체질에 맞춰 나눠 줘요.</p></section>" +
     '<div class="const-grid">' + cards + "</div>" +
     '<p class="source">등급은 세신한의원 8체질섭생표(공식 원본 2023.10.11 업데이트) 기준이에요. 목양체질 수박·메론은 온유한의원 종이 기준 O로 봐요.</p>' +
     "</main>";
@@ -940,11 +978,11 @@ function renderMain() {
     '<div class="quick">' + quick + "</div></div></header>" +
     "<main>" +
     '<nav class="nav" id="quickNav" aria-label="바로 가기 메뉴">' +
-    '<button type="button" data-action="goto" data-target="sec-meals"><span class="num">01</span>우리 식당<br>식단 보기</button>' +
+    '<button type="button" data-action="goto" data-target="sec-meals"><span class="num">01</span>직장 식단표<br>월별로 보기</button>' +
     '<button type="button" data-action="goto" data-target="sec-list"><span class="num">02</span>음식<br>분류표</button>' +
     '<button type="button" data-action="goto" data-target="sec-personal"><span class="num">03</span>내 몸 맞춤<br>식탁</button></nav>' +
     '<section class="results" id="searchResults" aria-live="polite"></section>' +
-    '<div class="sec-title" id="sec-meals"><h2>우리 식당 식단' + (myPlace() ? " · " + esc(myPlace()) : "") + '</h2><p>직장·학교 식당 메뉴를 날짜별로 넣고, 해로운 재료가 든 메뉴를 미리 확인하세요.</p></div>' +
+    '<div class="sec-title" id="sec-meals"><h2>직장 식단표' + (myPlace() ? " · " + esc(myPlace()) : "") + '</h2><p>직장 식단표를 한 달치 넣어 두고, 날마다 해로운 재료가 든 메뉴를 미리 확인하세요.</p></div>' +
     '<div id="mealBody"></div>' +
     '<div class="sec-title" id="sec-list"><h2>음식 분류표</h2><p>매우 유익부터 아주 해로움까지 순서대로 보고, 형광펜 색은 대표 영양소예요. 음식을 누르면 검색으로 자세히 보여줘요.</p></div>' +
     '<div id="classificationBody"></div>' +
@@ -996,6 +1034,27 @@ document.addEventListener("click", function (e) {
     var idx = day ? days.indexOf(day) : -1;
     var next = days[idx + (action === "meal-next" ? 1 : -1)];
     if (next) { state.mealDate = next.date; renderMeals(); }
+  } else if (action === "pc-tab") {
+    mealTab = btn.getAttribute("data-tab"); renderMeals();
+  } else if (action === "pc-photo") {
+    var fi = document.getElementById("menuPhoto"); if (fi) fi.click();
+  } else if (action === "pc-month-save") {
+    var pl = (document.getElementById("myPlace") || {}).value || "";
+    try { localStorage.setItem("palchejil-my-place", pl.trim()); } catch (err) {}
+    var ym2 = (document.getElementById("myMonth") || {}).value || todayIso().slice(0, 7);
+    var parsed = parseMonthText((document.getElementById("myMonthMenu") || {}).value || "", ym2);
+    var keys = Object.keys(parsed).filter(function (k) { return parsed[k].length; });
+    var om = document.getElementById("ocrMsg");
+    if (!keys.length) { if (om) om.textContent = "날짜를 찾지 못했어요. 날짜(예: 12/1)를 한 줄에 쓰고 그 아래에 메뉴를 적어 주세요."; return; }
+    var list2 = loadMyMeals().filter(function (x) { return keys.indexOf(x.date) < 0; });
+    keys.forEach(function (k) { list2.push({ date: k, items: parsed[k] }); });
+    saveMyMeals(list2);
+    keys.sort(); state.mealDate = keys.filter(function (k) { return k >= todayIso(); })[0] || keys[0];
+    mealTab = "day";
+    var h2b = document.querySelector("#sec-meals h2"); if (h2b) h2b.textContent = "직장 식단표" + (pl.trim() ? " · " + pl.trim() : "");
+    renderMeals();
+    var om2 = document.getElementById("ocrMsg");
+    var mh = document.querySelector(".meal-head"); if (mh) mh.scrollIntoView({ behavior: "smooth", block: "start" });
   } else if (action === "my-save") {
     var place = (document.getElementById("myPlace") || {}).value || "";
     try { localStorage.setItem("palchejil-my-place", place.trim()); } catch (err) {}
@@ -1006,7 +1065,7 @@ document.addEventListener("click", function (e) {
     saveMyMeals(list);
     state.mealDate = date;
     var h2 = document.querySelector("#sec-meals h2");
-    if (h2) h2.textContent = "우리 식당 식단" + (place.trim() ? " · " + place.trim() : "");
+    if (h2) h2.textContent = "직장 식단표" + (place.trim() ? " · " + place.trim() : "");
     renderMeals();
   } else if (action === "my-delete") {
     var d0 = state.mealDate;
@@ -1038,6 +1097,22 @@ document.addEventListener("input", function (e) {
   }
 });
 document.addEventListener("change", function (e) {
+  if (e.target.id === "menuPhoto" && e.target.files && e.target.files[0]) {
+    var file = e.target.files[0], om = document.getElementById("ocrMsg");
+    var go = function () {
+      if (om) om.textContent = "사진 속 글자를 읽는 중이에요… (처음에는 30초쯤 걸려요)";
+      window.Tesseract.recognize(file, "kor+eng").then(function (r) {
+        var t = (r && r.data && r.data.text || "").replace(/[ \t]+/g, " ").trim();
+        var ta = document.getElementById("myMonthMenu");
+        if (ta) ta.value = t;
+        if (om) om.textContent = t ? "다 읽었어요. 날짜와 메뉴가 맞는지 한 번 확인하고 「한 달 식단 분석하기」를 눌러 주세요." : "글자를 읽지 못했어요. 더 밝고 반듯하게 찍어 주세요.";
+      }).catch(function () { if (om) om.textContent = "사진을 읽지 못했어요. 다시 시도하거나 직접 적어 주세요."; });
+    };
+    if (window.Tesseract) go();
+    else { var sc = document.createElement("script"); sc.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"; sc.onload = go; sc.onerror = function () { if (om) om.textContent = "사진 읽기 도구를 불러오지 못했어요. 인터넷 연결을 확인해 주세요."; }; document.head.appendChild(sc); }
+    e.target.value = "";
+    return;
+  }
   if (e.target.id === "mealDate") {
     var days = mealDays();
     var near = null;

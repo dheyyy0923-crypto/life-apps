@@ -1,0 +1,75 @@
+/* 로제타의 생활 앱 — 공통 디자인. 각 앱 <head> 끝에서 불러와 앱 고유 스타일 위에 덮어씁니다. */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap");
+
+:root{
+  --life-bg:#F8F4EE; --life-surface:#FFFDF9; --life-line:#ECE4D8; --life-ink:#2B2723; --life-muted:#8B8177; --life-faint:#B8AEA2;
+  --life-shadow:0 1px 2px rgba(60,44,28,.04),0 8px 24px rgba(60,44,28,.06);
+  --life-sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  --life-serif:"Gowun Batang","AppleMyungjo","Noto Serif KR",serif;
+}
+html{-webkit-text-size-adjust:100%}
+body.life{font-family:var(--life-sans)!important;letter-spacing:-.012em;-webkit-font-smoothing:antialiased;color-scheme:light}
+.life-hero{max-width:560px;margin:4px auto 0;padding:0 8px}
+.life-hero img{display:block;width:100%;height:auto;max-height:200px;object-fit:contain;animation:lifeFloat 1.1s ease-out both}
+@keyframes lifeFloat{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.life-hero img{animation:none}}
+
+/* ───────── 관리 스탬프 달력 (라벤더) ───────── */
+body.app-stamp{--bg:#F8F4EE!important;--surface:#FFFDF9!important;--tint:#F3EDF5!important;--text:#2B2723!important;--dim:#8B8177!important;--faint:#B8AEA2!important;--border:#ECE4D8!important;--hairline:#F1EBE2!important;--accent:#8C6E9C!important;--on-accent:#fff!important;background:var(--life-bg)!important}
+body.app-stamp .serif, body.app-stamp h1, body.app-stamp .panel h2{font-family:var(--life-serif)!important}
+body.app-stamp h1{font-size:40px!important;letter-spacing:-.02em}
+body.app-stamp .kicker{color:var(--accent)!important;letter-spacing:.28em}
+body.app-stamp .card{border-radius:24px!important;box-shadow:var(--life-shadow)!important;border-color:var(--life-line)!important}
+body.app-stamp .sitefile{display:none!important}
+body.app-stamp .day.sel{background:#F3EDF5!important}
+body.app-stamp .rule{background:linear-gradient(90deg,transparent,var(--border),transparent)!important}
+
+/* ───────── 생활비 기록 (테라코타) ───────── */
+body.app-expense{background:var(--life-bg)!important;color:var(--life-ink)!important}
+body.app-expense h1, body.app-expense h2, body.app-expense h3, body.app-expense .total, body.app-expense .amt, body.app-expense .catsum{font-family:var(--life-serif)!important}
+body.app-expense .total{font-size:40px!important;letter-spacing:-.02em}
+body.app-expense .tabs, body.app-expense .card, body.app-expense ul{background:var(--life-surface)!important;border-color:var(--life-line)!important;box-shadow:var(--life-shadow)!important}
+body.app-expense .card{border-radius:24px!important}
+body.app-expense .tabs button{color:var(--life-muted)!important}
+body.app-expense .tabs button.on, body.app-expense .compare, body.app-expense .add, body.app-expense .save{background:#B8694D!important;color:#fff!important}
+body.app-expense .add{box-shadow:0 10px 26px rgba(184,105,77,.28)!important}
+body.app-expense .navbtn, body.app-expense .sub, body.app-expense .backup button, body.app-expense .close{background:#F3ECE3!important;color:var(--life-muted)!important}
+body.app-expense .sub.on{background:var(--life-surface)!important}
+body.app-expense .dim, body.app-expense .item .meta, body.app-expense .legend{color:var(--life-muted)!important}
+body.app-expense li + li{border-color:#F1EBE2!important}
+body.app-expense .search{background:var(--life-surface)!important;border-color:var(--life-line)!important}
+body.app-expense .field, body.app-expense .catgrid button{background:#F3ECE3!important}
+body.app-expense .bottom{background:linear-gradient(to top,var(--life-bg) 65%,transparent)!important}
+body.app-expense .bar{background:#EFE7DC!important}
+
+/* ───────── 팔체질 식단 (세이지) ───────── */
+body.app-palchejil{--bg:#F8F4EE!important;--surface:#FFFDF9!important;--text:#2B2723!important;--dim:#857B71!important;--border:#ECE4D8!important;--accent:#5E7D5B!important;--gold:#C3A270!important;background:var(--life-bg)!important}
+body.app-palchejil h1, body.app-palchejil h2, body.app-palchejil .const-name, body.app-palchejil .const-orb, body.app-palchejil .note h2{font-family:var(--life-serif)!important}
+body.app-palchejil .hero{background:linear-gradient(180deg,#EEF2E8 0%,#F8F4EE 100%)!important;color:var(--life-ink)!important;border-bottom:1px solid var(--life-line)}
+body.app-palchejil .hero h1, body.app-palchejil .hero .trait{color:var(--life-ink)!important}
+body.app-palchejil .hero .sub, body.app-palchejil .hero .desc{color:var(--life-muted)!important}
+body.app-palchejil .eyebrow{color:#5E7D5B!important}
+body.app-palchejil .badge{color:var(--life-muted)!important}
+body.app-palchejil .badge i{box-shadow:none!important}
+body.app-palchejil .change{background:#fff!important;color:#5E7D5B!important;border:1px solid #D9E2D3!important}
+body.app-palchejil .searchbox{box-shadow:var(--life-shadow)!important;border:1px solid var(--life-line)}
+body.app-palchejil .const-card, body.app-palchejil .note{border-color:var(--life-line)!important;box-shadow:var(--life-shadow)!important;border-radius:22px!important}
+body.app-palchejil .const-card.recent{border-color:var(--gold)!important}
+body.app-palchejil .hero .life-hero{margin-top:14px}
+.pc-faint{color:#B9B0A5!important;font-weight:500!important}
+.pc-box{background:var(--life-surface);border:1px solid var(--life-line);border-radius:20px;padding:16px;margin:0 0 14px;box-shadow:var(--life-shadow)}
+.pc-box label{display:block;font-weight:700;font-size:14px;margin-top:10px}
+.pc-box input,.pc-box textarea{width:100%;margin-top:6px;padding:11px 13px;border-radius:14px;border:1px solid var(--life-line);background:#FBF8F3;font:inherit;color:inherit;outline:none}
+.pc-box textarea::placeholder,.pc-box input::placeholder{color:#C4BBB0}
+.pc-btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.pc-btn{flex:1;min-width:120px;padding:12px;border-radius:999px;font-weight:800;background:#5E7D5B;color:#fff}
+.pc-btn.ghost{background:#F1EEE6;color:#5E7D5B}
+.pc-tabs{display:flex;gap:6px;background:#F1EEE6;border-radius:999px;padding:4px;margin-bottom:6px}
+.pc-tabs button{flex:1;border-radius:999px;padding:8px 0;font-weight:700;color:var(--life-muted);min-height:0}
+.pc-tabs button.on{background:#fff;color:#5E7D5B;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.pc-hint{font-size:12.5px;line-height:1.6;margin:8px 2px 0}
+
+/* ───────── 고전 카드 ───────── */
+body.app-gojeon .font-serif-kr, body.app-gojeon .font-myeongjo{font-family:var(--life-serif)!important}
+body.app-gojeon .life-hero{padding-top:6px}
