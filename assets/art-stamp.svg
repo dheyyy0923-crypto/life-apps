@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" fill="none">
+<defs><radialGradient id="g" cx="50%" cy="55%" r="60%"><stop offset="0" stop-color="#F1EAF3"/><stop offset="1" stop-color="#F1EAF3" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="200" cy="118" rx="190" ry="105" fill="url(#g)"/>
+<rect x="120" y="38" width="170" height="150" rx="16" fill="#FFFDF9" stroke="#E7DDE8" stroke-width="2" transform="rotate(-4 205 113)"/>
+<g transform="rotate(-4 205 113)"><rect x="120" y="38" width="170" height="26" rx="14" fill="#E9DDEE"/>
+<g fill="none" stroke="#D9CCDF" stroke-width="1.6" stroke-dasharray="3 3"><circle cx="146" cy="88" r="9"/><circle cx="172" cy="88" r="9"/><circle cx="224" cy="88" r="9"/><circle cx="250" cy="88" r="9"/><circle cx="146" cy="116" r="9"/><circle cx="198" cy="116" r="9"/><circle cx="224" cy="116" r="9"/><circle cx="172" cy="144" r="9"/><circle cx="224" cy="144" r="9"/><circle cx="250" cy="144" r="9"/><circle cx="146" cy="168" r="9"/><circle cx="198" cy="168" r="9"/></g>
+<circle cx="198" cy="88" r="10" fill="#9C7FAE"/><circle cx="276" cy="88" r="10" fill="#C98FA6"/><circle cx="172" cy="116" r="10" fill="#7FA392"/><circle cx="250" cy="116" r="10" fill="#9C7FAE"/><circle cx="198" cy="144" r="10" fill="#D6A26F"/><circle cx="146" cy="144" r="10" fill="#C98FA6"/>
+<path d="M194 88l3 3 6-6M246 116l3 3 6-6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(300 120) rotate(14)"><rect x="-14" y="-40" width="28" height="44" rx="12" fill="#B79AC4"/><rect x="-22" y="2" width="44" height="14" rx="6" fill="#8C6E9C"/><ellipse cx="0" cy="-44" rx="10" ry="6" fill="#CDB6D6"/></g>
+<g transform="translate(88 150)"><rect x="-18" y="-30" width="36" height="46" rx="10" fill="#F4E6E4" stroke="#E2CFCB" stroke-width="2"/><rect x="-14" y="-40" width="28" height="12" rx="5" fill="#E8C9C3"/><path d="M-8 -6h16" stroke="#D3AFA8" stroke-width="2" stroke-linecap="round"/></g>
+<g opacity=".9"><path d="M58 92c-2-20 12-32 26-34-2 16-12 28-26 34z" fill="#A9BFA8"/><path d="M64 88c8-10 14-18 20-28" stroke="#86A086" stroke-width="1.4"/><path d="M70 112c-6-16 2-30 14-36 2 14-4 28-14 36z" fill="#BFD0BC"/></g>
+<g opacity=".8"><path d="M340 182c18-6 30 0 38 10-14 6-28 2-38-10z" fill="#E4D3E8"/></g>
+</svg>
