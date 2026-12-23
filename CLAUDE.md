@@ -11,7 +11,7 @@ GitHub Pages로 공개되어 누구나 자기 기록을 넣어 쓸 수 있습니
 - sync.js: 구글 로그인과 기록 동기화(Firebase 프로젝트 rosetta-life-apps). 각 앱 맨 아래 <script src="sync.js" data-app=... data-keys=...>로 붙어 있음
 - privacy.html: 개인정보 처리 안내
 - 고전_카드.html: 고전 문장 따라 쓰기(뮤즈 React 번들). <head> 맨 위 연결부 스크립트가 뮤즈 서버(./actions) 대신 localStorage(gojeon-notes-v1, 손글씨는 gojeon-hand-v1)에 저장. 번들 본문은 고치지 말고 연결부와 theme.css로 고칩니다
-- theme.css: 공통 디자인. 맨 아래 "v4" 부분이 현재 디자인(위쪽 v2는 바탕). 밝은 무채색 바탕 + 앱마다 선명한 색 카드 --hero 하나 + 거의 검정 글씨·버튼(--ink) + 반투명 하단 메뉴. 옅은 글씨, 광택, 두꺼운 버튼 모서리 금지. 고친 뒤 각 html의 ?v= 숫자를 올릴 것
+- theme.css: 공통 디자인. 맨 아래 "v4" 부분이 현재 디자인(위쪽 v2는 바탕). 밝은 무채색 바탕 + 앱마다 차분한 색 카드 --hero 하나(2026-12-23 네온빛을 빼고 톤을 낮춤: 식단 #CBE2A1, 스탬프 #F5BFC8, 생활비 #F6BE95. 아이콘·index.html 카드 색도 같은 값) + 거의 검정 글씨·버튼(--ink) + 반투명 하단 메뉴. 옅은 글씨, 광택, 두꺼운 버튼 모서리 금지. 고친 뒤 각 html의 ?v= 숫자를 올릴 것
 - shell.js: 모든 화면 공통 하단 메뉴
 - press.js: 누르면 살짝 커지고 밝아졌다 튀며 돌아오는 효과(모든 앱 공통)
 - assets/: 앱별 일러스트(SVG)

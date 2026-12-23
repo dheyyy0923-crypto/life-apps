@@ -209,7 +209,7 @@ body.app-expense .months button{min-width:0;padding-inline:0}
   --life-bg:#F3F5F2;--life-ink:#101A15;--life-muted:#525E57;--life-line:#E4E8E3;--life-tint:#EDF0EC;--life-green:#101A15}
 html{background:var(--page)}
 body.life{background:var(--page)!important;color:var(--ink)}
-body.app-palchejil{--hero:#BDF06A;--hero2:#DDF98F} body.app-stamp{--hero:#FF9CB3;--hero2:#FFC3C4} body.app-expense{--hero:#FF9B57;--hero2:#FFC27A}
+body.app-palchejil{--hero:#CBE2A1;--hero2:#E3F0CB} body.app-stamp{--hero:#F5BFC8;--hero2:#FADCE0} body.app-expense{--hero:#F6BE95;--hero2:#FBD9BE}
 
 #lifeSyncBar{background:transparent;color:var(--ink)}
 #lifeSyncBar .in{padding:6px 20px;min-height:52px}
