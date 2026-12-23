@@ -1,75 +1,195 @@
-/* 로제타의 생활 앱 — 공통 디자인. 각 앱 <head> 끝에서 불러와 앱 고유 스타일 위에 덮어씁니다. */
+/* 로제타의 생활 앱 — 공통 디자인 v2 「진초록 · 굵은 글씨」
+   원칙: 진초록 머리판 + 거의 검정 글씨 + 앱마다 포인트색(--spark) 하나. 흐린 회색·반투명 글씨는 쓰지 않아요. */
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
 @import url("https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap");
 
 :root{
-  --life-bg:#F8F4EE; --life-surface:#FFFDF9; --life-line:#ECE4D8; --life-ink:#2B2723; --life-muted:#8B8177; --life-faint:#B8AEA2;
-  --life-shadow:0 1px 2px rgba(60,44,28,.04),0 8px 24px rgba(60,44,28,.06);
+  --life-green:#0B3B27; --life-green-2:#14593C; --life-deep:#062417;
+  --life-bg:#EEF2E9; --life-surface:#FFFFFF; --life-line:#CFD9CB; --life-ink:#0E1A13; --life-muted:#46564B; --life-tint:#E1EADC;
+  --life-shadow:0 2px 0 rgba(11,59,39,.08);
   --life-sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
   --life-serif:"Gowun Batang","AppleMyungjo","Noto Serif KR",serif;
+  --spark:#FFCB45;
 }
-html{-webkit-text-size-adjust:100%}
-body.life{font-family:var(--life-sans)!important;letter-spacing:-.012em;-webkit-font-smoothing:antialiased;color-scheme:light}
-.life-hero{max-width:560px;margin:4px auto 0;padding:0 8px}
-.life-hero img{display:block;width:100%;height:auto;max-height:200px;object-fit:contain;animation:lifeFloat 1.1s ease-out both}
-@keyframes lifeFloat{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+html{-webkit-text-size-adjust:100%;color-scheme:light!important;background:var(--life-green)}
+body.life{min-height:100vh;min-height:100dvh;font-family:var(--life-sans)!important;letter-spacing:-.02em;-webkit-font-smoothing:antialiased;color-scheme:light;overflow-x:clip;color:var(--life-ink);background:var(--life-bg)!important}
+body.app-stamp{--spark:#FFA9B4} body.app-expense{--spark:#FF9A55} body.app-gojeon{--spark:#F4C552}
+body.life :focus-visible{outline:3px solid #F5A800;outline-offset:2px}
+
+/* 맨 위 줄: 앱 모음 · 저장 상태 · 로그인 (화면을 가리지 않게 흐름 안에 둠) */
+#lifeSyncBar{background:var(--life-green);color:#fff;padding:env(safe-area-inset-top) 0 0;font:700 14px/1.2 var(--life-sans);letter-spacing:-.02em}
+#lifeSyncBar .in{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto;padding:8px 16px;min-height:56px}
+#lifeSyncBar a{color:#fff;text-decoration:none;display:flex;align-items:center;gap:6px;min-height:40px;font-weight:800;white-space:nowrap}
+#lifeSyncMsg{margin-left:auto;font-size:13px;color:#CFE6D6;text-align:right}
+#lifeSyncBtn{border:0;border-radius:10px;min-height:40px;padding:0 14px;font:inherit;font-weight:800;background:var(--life-green-2);color:#fff;cursor:pointer;white-space:nowrap}
+
+/* 진초록 머리판 */
+.life-top{background:var(--life-green);color:#fff;margin-inline:calc(50% - 50vw);padding:8px calc(50vw - 50%) 24px}
+.life-hero{background:var(--spark);border-radius:20px;overflow:hidden}
+.life-hero img{display:block;width:100%;height:100%;object-fit:contain;animation:lifeIn .45s cubic-bezier(.2,.8,.3,1) both}
+@keyframes lifeIn{from{transform:translateY(14px) scale(.96);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.life-hero img{animation:none}}
 
-/* ───────── 관리 스탬프 달력 (라벤더) ───────── */
-body.app-stamp{--bg:#F8F4EE!important;--surface:#FFFDF9!important;--tint:#F3EDF5!important;--text:#2B2723!important;--dim:#8B8177!important;--faint:#B8AEA2!important;--border:#ECE4D8!important;--hairline:#F1EBE2!important;--accent:#8C6E9C!important;--on-accent:#fff!important;background:var(--life-bg)!important}
-body.app-stamp .serif, body.app-stamp h1, body.app-stamp .panel h2{font-family:var(--life-serif)!important}
-body.app-stamp h1{font-size:40px!important;letter-spacing:-.02em}
-body.app-stamp .kicker{color:var(--accent)!important;letter-spacing:.28em}
-body.app-stamp .card{border-radius:24px!important;box-shadow:var(--life-shadow)!important;border-color:var(--life-line)!important}
-body.app-stamp .sitefile{display:none!important}
-body.app-stamp .day.sel{background:#F3EDF5!important}
-body.app-stamp .rule{background:linear-gradient(90deg,transparent,var(--border),transparent)!important}
+/* ───────── 관리 스탬프 달력 ───────── */
+body.app-stamp{--bg:var(--life-bg)!important;--surface:#fff!important;--tint:var(--life-tint)!important;--text:var(--life-ink)!important;--dim:var(--life-muted)!important;--faint:#5C6B60!important;--border:var(--life-line)!important;--hairline:#DDE5D9!important;--accent:var(--life-green)!important;--on-accent:#fff!important}
+body.app-stamp main{padding-top:0}
+body.app-stamp .serif{font-family:var(--life-sans)!important;letter-spacing:-.04em}
+body.app-stamp .life-top{display:grid;grid-template-columns:1fr 136px;gap:4px 14px;align-items:end}
+body.app-stamp .life-top .life-hero{grid-column:2;grid-row:1;height:124px}
+body.app-stamp header{display:contents}
+body.app-stamp header>div:first-child{grid-column:1;grid-row:1}
+body.app-stamp .kicker{color:var(--spark);font-size:12px;letter-spacing:.06em;font-weight:800}
+body.app-stamp h1{font-size:76px;font-weight:900;line-height:.95;margin:4px 0 0}
+body.app-stamp h1 small{display:block;color:#fff;font-size:17px;font-weight:800;margin:0 0 6px;letter-spacing:-.02em}
+body.app-stamp .nav{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;margin-top:14px}
+body.app-stamp .round,body.app-stamp .todaybtn{height:44px;border:0;box-shadow:none;background:var(--life-green-2);color:#fff;font-weight:800;border-radius:12px}
+body.app-stamp .round{width:44px;font-size:22px}
+body.app-stamp .todaybtn{font-size:15px;padding:0 16px}
+body.app-stamp .total{color:#fff;font-size:15px;font-weight:700;display:flex;align-items:baseline;gap:5px}
+body.app-stamp .total b{color:var(--spark);font-size:34px;font-weight:900;line-height:1}
+body.app-stamp .rule,body.app-stamp .sitefile{display:none!important}
+body.app-stamp .card{border-radius:20px;border:1px solid var(--life-line);box-shadow:none}
+body.app-stamp .card h2{font-size:19px;font-weight:900;color:var(--life-ink)}
+body.app-stamp .panel h2{font-size:26px}
+body.app-stamp .hint{font-weight:600}
+body.app-stamp .bar .n{font-size:20px;font-weight:900}
+body.app-stamp .bar .n small{font-weight:700}
+body.app-stamp .track{width:14px;height:68px;border-radius:5px}
+body.app-stamp .fill{border-radius:5px}
+body.app-stamp .bar .lb{font-size:12px;font-weight:800;color:var(--life-ink)}
+body.app-stamp .bar .pc{font-size:11px;font-weight:600}
+body.app-stamp .week span{font-size:13px;font-weight:800;letter-spacing:0;color:var(--life-ink)}
+body.app-stamp .dnum{font-size:16px;font-weight:800;width:28px;height:28px}
+body.app-stamp .dnum.today{background:var(--life-green);color:#fff;box-shadow:none}
+body.app-stamp .day.sel{background:#FFE3E6;box-shadow:inset 0 0 0 2.5px var(--life-green);border-radius:12px}
+body.app-stamp .stamp{width:22px;height:22px;font-size:11px;font-weight:900;border:0}
+body.app-stamp .big{font-weight:900;font-size:21px;border-style:solid}
+body.app-stamp .type .nm{font-size:13px;font-weight:700;color:var(--life-ink)}
+body.app-stamp .panel .wd,body.app-stamp .panel .sub{font-size:15px;font-weight:600}
+body.app-stamp .todaybadge{background:var(--life-green);color:#fff;box-shadow:none;border-radius:6px;font-weight:800;font-size:12px}
+body.app-stamp .memo input,body.app-stamp .addform input{background:#fff;border:2px solid var(--life-line);border-radius:12px;font-weight:600}
+body.app-stamp .save{border-radius:12px;font-size:15px;font-weight:800;padding:0 20px}
+body.app-stamp .addbtn{border:2px dashed #8FA394;border-radius:12px;min-height:48px;color:var(--life-green);font-size:15px;font-weight:800}
+body.app-stamp .foot{color:var(--life-muted);font-size:13px}
 
-/* ───────── 생활비 기록 (테라코타) ───────── */
-body.app-expense{background:var(--life-bg)!important;color:var(--life-ink)!important}
-body.app-expense h1, body.app-expense h2, body.app-expense h3, body.app-expense .total, body.app-expense .amt, body.app-expense .catsum{font-family:var(--life-serif)!important}
-body.app-expense .total{font-size:40px!important;letter-spacing:-.02em}
-body.app-expense .tabs, body.app-expense .card, body.app-expense ul{background:var(--life-surface)!important;border-color:var(--life-line)!important;box-shadow:var(--life-shadow)!important}
-body.app-expense .card{border-radius:24px!important}
-body.app-expense .tabs button{color:var(--life-muted)!important}
-body.app-expense .tabs button.on, body.app-expense .compare, body.app-expense .add, body.app-expense .save{background:#B8694D!important;color:#fff!important}
-body.app-expense .add{box-shadow:0 10px 26px rgba(184,105,77,.28)!important}
-body.app-expense .navbtn, body.app-expense .sub, body.app-expense .backup button, body.app-expense .close{background:#F3ECE3!important;color:var(--life-muted)!important}
-body.app-expense .sub.on{background:var(--life-surface)!important}
-body.app-expense .dim, body.app-expense .item .meta, body.app-expense .legend{color:var(--life-muted)!important}
-body.app-expense li + li{border-color:#F1EBE2!important}
-body.app-expense .search{background:var(--life-surface)!important;border-color:var(--life-line)!important}
-body.app-expense .field, body.app-expense .catgrid button{background:#F3ECE3!important}
-body.app-expense .bottom{background:linear-gradient(to top,var(--life-bg) 65%,transparent)!important}
-body.app-expense .bar{background:#EFE7DC!important}
+/* ───────── 생활비 기록 ───────── */
+body.app-expense{color:var(--life-ink)!important}
+body.app-expense main{padding-top:0}
+body.app-expense h1,body.app-expense h2,body.app-expense h3,body.app-expense .total,body.app-expense .amt,body.app-expense .catsum{font-family:var(--life-sans)!important;letter-spacing:-.04em}
+body.app-expense .life-top{padding-bottom:26px}
+body.app-expense .tabs{background:var(--life-deep);border:0;border-radius:14px;padding:4px}
+body.app-expense .tabs button{color:#CFE6D6;font-weight:800;border-radius:11px;min-height:44px}
+body.app-expense .tabs button.on{background:var(--spark);color:var(--life-ink)}
+body.app-expense .monthrow{justify-content:space-between;margin-top:14px}
+body.app-expense .sumrow{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+body.app-expense .sumrow .life-hero{width:150px;height:112px;flex:none;margin-bottom:-52px}
+body.app-expense .life-top + h2{margin-top:44px}
+body.app-expense .life-top h1{font-size:21px;font-weight:800;white-space:nowrap}
+body.app-expense .life-top .navbtn{background:var(--life-green-2);color:#fff;border-radius:12px;width:44px;height:44px;font-weight:800}
+body.app-expense .life-top .total{font-size:clamp(44px,13.5vw,64px);font-weight:900;line-height:1;margin:18px 0 14px;color:#fff;white-space:nowrap}
+body.app-expense .life-top .compare{background:#fff;color:var(--life-green);border-radius:8px;font-weight:800;font-size:15px}
+body.app-expense h2{font-size:23px;font-weight:900}
+body.app-expense .card h1{font-size:20px;font-weight:900}
+body.app-expense .card,body.app-expense ul{background:#fff;border:1px solid var(--life-line);border-radius:20px;box-shadow:none}
+body.app-expense .sub{background:#fff;border:1px solid var(--life-line);border-radius:16px;padding:12px;color:var(--life-ink)}
+body.app-expense .sub.on{background:#fff;box-shadow:inset 0 0 0 3px var(--c)}
+body.app-expense .sub b{font-size:16px;font-weight:800}
+body.app-expense .bar{height:9px;border-radius:4px;background:var(--life-tint);margin:9px 0 4px}
+body.app-expense .bar i{border-radius:4px}
+body.app-expense .coin{border-radius:11px;box-shadow:none;font-weight:900;font-size:16px}
+body.app-expense .dim,body.app-expense .item .meta,body.app-expense .legend,body.app-expense .months .mv,body.app-expense .months .ml{color:var(--life-muted)}
+body.app-expense .small{font-weight:600}
+body.app-expense .catsum{font-size:32px;font-weight:900}
+body.app-expense .legend{font-size:13px;font-weight:700}
+body.app-expense .months .mv{font-size:12px;font-weight:700}
+body.app-expense .months .ml{font-size:13px;font-weight:700}
+body.app-expense .months .col{background:var(--life-tint);border-radius:8px 8px 0 0}
+body.app-expense .months .ml.on{background:var(--life-green);color:#fff;box-shadow:none}
+body.app-expense .search{background:#fff;border:2px solid var(--life-green);border-radius:14px;color:var(--life-ink);font-weight:600}
+body.app-expense .search::placeholder,body.app-expense .field::placeholder,body.app-stamp input::placeholder{color:#64736A;opacity:1}
+body.app-expense .dayhead h3{font-size:18px;font-weight:900}
+body.app-expense .item .memo{font-size:16px;font-weight:700}
+body.app-expense .amt{font-size:17px;font-weight:900}
+body.app-expense li + li{border-color:#DDE5D9}
+body.app-expense .bottom{background:linear-gradient(to top,var(--life-bg) 62%,transparent)}
+body.app-expense .add,body.app-expense .save{background:var(--life-green);color:#fff;border-radius:16px;font-weight:900;box-shadow:none;min-height:58px}
+body.app-expense .sheetbg{background:rgba(6,36,23,.7)}
+body.app-expense .sheet{background:#fff;border-radius:24px 24px 0 0;color:var(--life-ink)}
+body.app-expense .sheet h1{font-size:25px;font-weight:900}
+body.app-expense .sheet label{font-size:15px;font-weight:800}
+body.app-expense .field{background:#fff;color:var(--life-ink);border:2px solid var(--life-line);border-radius:12px;font-weight:600}
+body.app-expense .field.amount{font-size:32px;font-weight:900}
+body.app-expense .catgrid button{background:var(--life-tint);color:var(--life-ink);border-radius:12px;font-weight:800}
+body.app-expense .catgrid button.on{color:#fff}
+body.app-expense .close,body.app-expense .backup button{background:var(--life-tint);color:var(--life-green);border-radius:12px;font-weight:800;min-height:44px}
 
-/* ───────── 팔체질 식단 (세이지) ───────── */
-body.app-palchejil{--bg:#F8F4EE!important;--surface:#FFFDF9!important;--text:#2B2723!important;--dim:#857B71!important;--border:#ECE4D8!important;--accent:#5E7D5B!important;--gold:#C3A270!important;background:var(--life-bg)!important}
-body.app-palchejil h1, body.app-palchejil h2, body.app-palchejil .const-name, body.app-palchejil .const-orb, body.app-palchejil .note h2{font-family:var(--life-serif)!important}
-body.app-palchejil .hero{background:linear-gradient(180deg,#EEF2E8 0%,#F8F4EE 100%)!important;color:var(--life-ink)!important;border-bottom:1px solid var(--life-line)}
-body.app-palchejil .hero h1, body.app-palchejil .hero .trait{color:var(--life-ink)!important}
-body.app-palchejil .hero .sub, body.app-palchejil .hero .desc{color:var(--life-muted)!important}
-body.app-palchejil .eyebrow{color:#5E7D5B!important}
-body.app-palchejil .badge{color:var(--life-muted)!important}
-body.app-palchejil .badge i{box-shadow:none!important}
-body.app-palchejil .change{background:#fff!important;color:#5E7D5B!important;border:1px solid #D9E2D3!important}
-body.app-palchejil .searchbox{box-shadow:var(--life-shadow)!important;border:1px solid var(--life-line)}
-body.app-palchejil .const-card, body.app-palchejil .note{border-color:var(--life-line)!important;box-shadow:var(--life-shadow)!important;border-radius:22px!important}
-body.app-palchejil .const-card.recent{border-color:var(--gold)!important}
-body.app-palchejil .hero .life-hero{margin-top:14px}
-.pc-faint{color:#B9B0A5!important;font-weight:500!important}
-.pc-box{background:var(--life-surface);border:1px solid var(--life-line);border-radius:20px;padding:16px;margin:0 0 14px;box-shadow:var(--life-shadow)}
-.pc-box label{display:block;font-weight:700;font-size:14px;margin-top:10px}
-.pc-box input,.pc-box textarea{width:100%;margin-top:6px;padding:11px 13px;border-radius:14px;border:1px solid var(--life-line);background:#FBF8F3;font:inherit;color:inherit;outline:none}
-.pc-box textarea::placeholder,.pc-box input::placeholder{color:#C4BBB0}
-.pc-btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.pc-btn{flex:1;min-width:120px;padding:12px;border-radius:999px;font-weight:800;background:#5E7D5B;color:#fff}
-.pc-btn.ghost{background:#F1EEE6;color:#5E7D5B}
-.pc-tabs{display:flex;gap:6px;background:#F1EEE6;border-radius:999px;padding:4px;margin-bottom:6px}
-.pc-tabs button{flex:1;border-radius:999px;padding:8px 0;font-weight:700;color:var(--life-muted);min-height:0}
-.pc-tabs button.on{background:#fff;color:#5E7D5B;box-shadow:0 1px 4px rgba(0,0,0,.06)}
-.pc-hint{font-size:12.5px;line-height:1.6;margin:8px 2px 0}
+/* ───────── 팔체질 식단 ───────── */
+body.app-palchejil{--bg:var(--life-bg)!important;--surface:#fff!important;--text:var(--life-ink)!important;--dim:var(--life-muted)!important;--border:var(--life-line)!important;--accent:var(--life-green)!important;--on-accent:#fff!important;--gold:#E0A100!important;
+  --oo:#0F6B36!important;--oo-bg:#CDEFD8!important;--o:#456F0A!important;--o-bg:#E2F2BD!important;--mid:#8A5200!important;--mid-bg:#FFE9A8!important;--x:#B83A08!important;--x-bg:#FFD9C2!important;--xx:#A81C14!important;--xx-bg:#FFCFCA!important;--personal:#A01850!important;--personal-bg:#FBDCE8!important}
+body.app-palchejil h1,body.app-palchejil h2,body.app-palchejil .family h3,body.app-palchejil .const-name,body.app-palchejil .const-orb,body.app-palchejil .badge i,body.app-palchejil .dish-name,body.app-palchejil .summary .head{font-family:var(--life-sans)!important;font-weight:900!important;letter-spacing:-.045em}
+body.app-palchejil .hero{background:var(--life-green);border-radius:0;box-shadow:none;padding:10px 20px 26px;color:#fff}
+body.app-palchejil .eyebrow{color:var(--spark);font-size:14px;letter-spacing:0;font-weight:800}
+body.app-palchejil .eyebrow:before{display:none}
+body.app-palchejil .hero h1{font-size:46px;line-height:1.05;margin-top:4px}
+body.app-palchejil .hero h1.small{font-size:34px;line-height:1.14;margin:0}
+body.app-palchejil .hero .life-hero{height:196px;margin-top:16px}
+body.app-palchejil .hero .sub{font-size:17px;font-weight:700;color:#fff;margin-top:16px}
+body.app-palchejil .hero .trait{font-size:16px;font-weight:800;color:var(--spark);margin-top:10px;line-height:1.45}
+body.app-palchejil .hero .desc{font-size:14.5px;font-weight:600;color:#DDEDE2;margin-top:6px}
+body.app-palchejil .badges{gap:2px}
+body.app-palchejil .badge{color:#fff;font-size:12px;font-weight:700}
+body.app-palchejil .badge i{box-shadow:none;border-radius:12px;font-size:19px}
+body.app-palchejil .change{background:#fff;color:var(--life-green);border:0;border-radius:10px;font-weight:800;min-height:44px}
+body.app-palchejil .searchbox{border-radius:14px;box-shadow:none;padding:4px 6px 4px 14px;margin-top:18px;border:3px solid var(--spark)}
+body.app-palchejil .searchbox svg{color:var(--life-green)}
+body.app-palchejil .searchbox input{font-size:17px;color:var(--life-ink)}
+body.app-palchejil .searchbox input::placeholder{color:#5C6B60;opacity:1}
+body.app-palchejil .clear{background:var(--life-tint);color:var(--life-ink);border-radius:9px}
+body.app-palchejil .quick button{background:var(--life-green-2);border:1.5px solid #6FA886;color:#fff;font-size:15px;font-weight:800;min-height:42px;border-radius:10px}
+body.app-palchejil .note,body.app-palchejil .const-card,body.app-palchejil .card{border:1px solid var(--life-line);box-shadow:none;border-radius:18px}
+body.app-palchejil .note h2{font-size:21px}
+body.app-palchejil .note p,body.app-palchejil .const-trait,body.app-palchejil .sec-title p{font-size:15px;font-weight:600}
+body.app-palchejil .const-card.recent{border:3px solid var(--spark)}
+body.app-palchejil .const-name{font-size:25px}
+body.app-palchejil .const-orb{border-radius:16px;font-size:32px}
+body.app-palchejil .const-card .arrow{display:none}
+body.app-palchejil .nav{gap:8px}
+body.app-palchejil .nav button{background:var(--spark);border:0;box-shadow:none;border-radius:16px;font-size:16px;font-weight:900;color:var(--life-ink);text-align:left;padding:14px 12px}
+body.app-palchejil .nav .num{display:none}
+body.app-palchejil .sec-title h2{font-size:28px}
+body.app-palchejil .tier-badge{border-radius:11px}
+body.app-palchejil .compact{box-shadow:none;border:1px solid var(--life-line)}
+body.app-palchejil .cond-btn{background:#fff;border-width:2px}
+body.app-palchejil .scroll-btns{border:0;background:var(--life-green);border-radius:14px;box-shadow:0 4px 14px rgba(6,36,23,.3)}
+body.app-palchejil .scroll-btns button{color:#fff;font-size:11px;font-weight:800}
+body.app-palchejil .scroll-btns .sep{background:#3E7A5B}
+/* 사진 안내는 요청대로 옅은 회색. 대신 읽을 수 있는 농도까지만 */
+.pc-faint{color:#76827A!important;font-weight:600!important}
+.pc-box{background:#fff;border:1px solid var(--life-line);border-radius:20px;padding:16px;margin:0 0 14px}
+.pc-box label{display:block;font-weight:800;font-size:15px;margin-top:14px}
+.pc-box input,.pc-box textarea{width:100%;margin-top:6px;padding:12px 14px;border-radius:12px;border:2px solid var(--life-line);background:#fff;font:inherit;font-weight:600;font-size:16px;color:inherit;outline:none}
+.pc-box input:focus,.pc-box textarea:focus{border-color:var(--life-green)}
+.pc-box textarea::placeholder,.pc-box input::placeholder{color:#76827A;opacity:1}
+.pc-btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.pc-btn{flex:1;min-width:120px;min-height:54px;padding:12px;border-radius:14px;font-weight:900;font-size:17px;background:var(--life-green);color:#fff}
+.pc-btn.ghost{background:var(--spark);color:var(--life-ink)}
+.pc-tabs{display:flex;gap:4px;background:var(--life-tint);border-radius:13px;padding:4px;margin-bottom:6px}
+.pc-tabs button{flex:1;border-radius:10px;padding:8px 0;font-weight:800;color:var(--life-muted);min-height:44px}
+.pc-tabs button.on{background:var(--life-green);color:#fff}
+.pc-hint{font-size:14px;line-height:1.55;margin:10px 2px 0}
 
-/* ───────── 고전 카드 ───────── */
-body.app-gojeon .font-serif-kr, body.app-gojeon .font-myeongjo{font-family:var(--life-serif)!important}
-body.app-gojeon .life-hero{padding-top:6px}
+/* ───────── 고전 카드: 갈색을 걷고 진초록 먹빛으로 ───────── */
+body.app-gojeon,body.app-gojeon [data-generated-space-root]{--bg:#0B3B27!important;--surface:#062A1B!important;--surface-2:#062417!important;--text:#FFFFFF!important;--dim:#C6DDCD!important;--border:#2F6A4C!important;--accent:#F4C552!important;--on-accent:#0E1A13!important}
+body.app-gojeon{background:#0B3B27!important}
+body.app-gojeon main>header h1{font-family:var(--life-sans)!important;font-weight:900!important;font-size:38px!important;letter-spacing:-.045em;line-height:1.1}
+body.app-gojeon main h2{font-family:var(--life-sans)!important;font-weight:900!important;font-size:22px!important;letter-spacing:-.04em}
+body.app-gojeon main>header{padding-top:8px!important}
+/* 고전 카드 본문은 화면에 고정된 스크롤 상자라, 맨 위 줄 높이만큼 내려 줌 */
+body.app-gojeon > div[data-generated-space-root],body.app-gojeon > .hatch-space-root,body.app-gojeon > #lifeSyncBar + div{top:calc(56px + env(safe-area-inset-top))!important;height:auto!important;bottom:0!important}
+body.app-gojeon main>header p.font-serif-kr{font-family:var(--life-sans)!important;font-weight:900!important;font-size:38px!important;letter-spacing:-.045em;line-height:1.1}
+body.app-gojeon main>header p{font-weight:600}
+body.app-expense .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+body.app-stamp #lifeSyncBar .in{max-width:56rem;padding-inline:20px}
+body.app-expense #lifeSyncBar .in{max-width:680px}
+body.app-expense .months .ml{white-space:nowrap;padding:3px 7px}
+body.app-expense .catsum{margin-bottom:0}

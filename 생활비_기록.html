@@ -84,28 +84,30 @@
     .bottom { background:linear-gradient(to top,#12150f 65%,transparent); }
   }
 </style>
-<link rel="stylesheet" href="theme.css">
-<meta name="theme-color" content="#F8F4EE">
+<link rel="stylesheet" href="theme.css?v=2">
+<meta name="theme-color" content="#0B3B27">
 </head>
 <body class="life app-expense">
 <main>
-  <div class="life-hero"><img src="assets/art-expense.svg" alt=""></div>
-  <div class="tabs" id="tabs"></div>
-  <section class="card">
+  <div class="life-top">
+    <div class="tabs" id="tabs"></div>
     <div class="monthrow">
       <button class="navbtn" id="prev" aria-label="이전 달">‹</button>
       <h1 id="monthTitle"></h1>
       <button class="navbtn" id="next" aria-label="다음 달">›</button>
     </div>
     <p class="total" id="total"></p>
-    <span class="compare" id="compare"></span>
-  </section>
+    <div class="sumrow">
+      <span class="compare" id="compare"></span>
+      <div class="life-hero"><img src="assets/art-expense.svg?v=2" alt=""></div>
+    </div>
+  </div>
   <h2>종류별 비중</h2>
   <div class="subs" id="subs"></div>
   <div id="catCards"></div>
   <section class="card">
     <h1>월별 사용액</h1>
-    <p class="legend"><span><i style="background:#4f7a52"></i>식비</span><span><i style="background:#a8547c"></i>뷰티</span></p>
+    <p class="legend"><span><i style="background:#1E8A55"></i>식비</span><span><i style="background:#C22F63"></i>뷰티</span></p>
     <div class="months" id="months"></div>
   </section>
   <input class="search" id="search" placeholder="검색 · 메모, 구매처, 결제수단" aria-label="기록 검색">
@@ -149,10 +151,10 @@
 var SEED = [];
 var KEY = "saenghwalbi-homepage-blank-v1";
 var SUBS = [
-  { key:"mart", label:"마트", cat:"food", color:"#4f7a52" },
+  { key:"mart", label:"마트", cat:"food", color:"#1E8A55" },
   { key:"delivery", label:"배달", cat:"food", color:"#c07a35" },
   { key:"eatout", label:"사먹은 것", cat:"food", color:"#b4552f" },
-  { key:"cosmetics", label:"화장품", cat:"beauty", color:"#a8547c" },
+  { key:"cosmetics", label:"화장품", cat:"beauty", color:"#C22F63" },
   { key:"hair", label:"헤어", cat:"beauty", color:"#7d639f" },
   { key:"nail", label:"네일", cat:"beauty", color:"#c05f8d" },
   { key:"care", label:"관리", cat:"beauty", color:"#5d7f9e" }
@@ -224,7 +226,7 @@ function render(){
   var beautyTotal = monthRows.filter(function(r){ return subInfo(r.subcategory).cat==="beauty"; })
     .reduce(function(s,r){ return s+r.amount; },0);
   var grand = foodTotal + beautyTotal;
-  document.getElementById("catCards").innerHTML = [["food",foodTotal,"#4f7a52"],["beauty",beautyTotal,"#a8547c"]].map(function(c){
+  document.getElementById("catCards").innerHTML = [["food",foodTotal,"#1E8A55"],["beauty",beautyTotal,"#C22F63"]].map(function(c){
     var pct = grand>0 ? Math.round(c[1]/grand*100) : 0;
     return '<section class="card catcard"><div><p style="margin:0;font-weight:700">'
       + '<span class="coin" style="background:'+c[2]+'">'+CAT[c[0]].slice(0,1)+'</span>'+CAT[c[0]]
@@ -244,8 +246,8 @@ function render(){
   monthsEl.innerHTML = last6.map(function(d){
     var sum = d.food + d.beauty;
     return '<button data-month="'+d.month+'"><span class="mv">'+(sum>0?Math.round(sum/10000)+"만":"0")+'</span>'
-      + '<span class="col"><span style="height:'+(d.food/max6*100)+'%;background:#4f7a52"></span>'
-      + '<span style="height:'+(d.beauty/max6*100)+'%;background:#a8547c"></span></span>'
+      + '<span class="col"><span style="height:'+(d.food/max6*100)+'%;background:#1E8A55"></span>'
+      + '<span style="height:'+(d.beauty/max6*100)+'%;background:#C22F63"></span></span>'
       + '<span class="ml'+(d.month===month?" on":"")+'">'+Number(d.month.slice(5))+'월</span></button>';
   }).join("");
   Array.prototype.forEach.call(monthsEl.querySelectorAll("button"), function(b){
@@ -418,6 +420,6 @@ document.getElementById("importFile").onchange = function(){
 
 render();
 </script>
-<script src="sync.js" data-app="expense" data-keys="saenghwalbi-homepage-blank-v1"></script>
+<script src="sync.js?v=2" data-app="expense" data-keys="saenghwalbi-homepage-blank-v1"></script>
 </body>
 </html>

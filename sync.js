@@ -11,11 +11,8 @@
 
   var bar = document.createElement("div");
   bar.id = "lifeSyncBar";
-  bar.style.cssText = "position:fixed;right:10px;top:calc(10px + env(safe-area-inset-top));z-index:99999;display:flex;align-items:center;gap:6px;" +
-    "background:rgba(255,253,249,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(60,44,28,.08);box-shadow:0 4px 14px rgba(60,44,28,.10);border-radius:999px;padding:4px 4px 4px 10px;" +
-    "font:600 12px 'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo',sans-serif;color:#6F665D;max-width:80vw";
-  bar.innerHTML = '<a href="index.html" style="color:inherit;text-decoration:none;font-weight:800" aria-label="앱 모음으로">⌂</a><span id="lifeSyncMsg"></span><button id="lifeSyncBtn" type="button" style="border:0;border-radius:999px;padding:6px 11px;font:inherit;font-weight:700;background:#2B2723;color:#fff;cursor:pointer">구글로 로그인</button>';
-  function mount() { if (!document.getElementById("lifeSyncBar")) document.body.appendChild(bar); }
+  bar.innerHTML = '<div class="in"><a href="index.html"><span aria-hidden="true">←</span>앱 모음</a><span id="lifeSyncMsg" aria-live="polite"></span><button id="lifeSyncBtn" type="button">구글로 로그인</button></div>';
+  function mount() { if (!document.getElementById("lifeSyncBar")) document.body.insertBefore(bar, document.body.firstChild); }
   if (document.body) mount(); else document.addEventListener("DOMContentLoaded", mount);
   function msg(t) { var m = document.getElementById("lifeSyncMsg") || bar.querySelector("#lifeSyncMsg"); if (m) m.textContent = t; }
   function btn(t, fn) { var b = bar.querySelector("#lifeSyncBtn"); b.textContent = t; b.onclick = fn; }

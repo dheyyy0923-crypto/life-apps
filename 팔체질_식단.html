@@ -171,8 +171,8 @@ footer a{color:inherit;font-weight:700}
 .scroll-btns button{width:44px;height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:var(--accent);line-height:1.1}
 .scroll-btns .sep{height:1px;background:var(--border);margin:0 10px}
 </style>
-<link rel="stylesheet" href="theme.css">
-<meta name="theme-color" content="#F8F4EE">
+<link rel="stylesheet" href="theme.css?v=2">
+<meta name="theme-color" content="#0B3B27">
 </head>
 <body class="life app-palchejil">
 <div id="app"></div>
@@ -193,14 +193,14 @@ var GRADE_WORD = {
   xx: { label: "아주 해로움", sub: "절대 피하기" }
 };
 var BADGE = {
-  mogyang: { el: "목", color: "#4caf50", bg: "#dcf0dc" },
-  mogeum: { el: "목", color: "#5da465", bg: "#e7f3e0" },
-  toyang: { el: "토", color: "#e8a33d", bg: "#fdeeda" },
-  toeum: { el: "토", color: "#b08968", bg: "#f1e9da" },
-  geumyang: { el: "금", color: "#2bb3a3", bg: "#d8f1ea" },
-  geumeum: { el: "금", color: "#14b8a6", bg: "#e2f4f1" },
-  suyang: { el: "수", color: "#4a90d9", bg: "#fde8d7" },
-  sueum: { el: "수", color: "#3b82c4", bg: "#ddebfb" }
+  mogyang: { el: "목", color: "#1E8A3C", bg: "#dcf0dc" },
+  mogeum: { el: "목", color: "#4B7A1F", bg: "#e7f3e0" },
+  toyang: { el: "토", color: "#B86E00", bg: "#fdeeda" },
+  toeum: { el: "토", color: "#8A5630", bg: "#f1e9da" },
+  geumyang: { el: "금", color: "#0B7D74", bg: "#d8f1ea" },
+  geumeum: { el: "금", color: "#1B6F8A", bg: "#e2f4f1" },
+  suyang: { el: "수", color: "#2563C9", bg: "#fde8d7" },
+  sueum: { el: "수", color: "#4B47B0", bg: "#ddebfb" }
 };
 var NUTRIENTS = [
   { id: "carb", label: "탄수화물" },
@@ -940,16 +940,16 @@ function renderPicker() {
     var recent = c.id === DATA.focusId;
     return '<button type="button" class="const-card' + (recent ? " recent" : "") +
       '" data-action="pick-const" data-id="' + esc(c.id) + '" aria-label="' + esc(c.name) + '체질로 들어가기">' +
-      '<span class="const-orb" style="background:' + b.bg + ";color:" + b.color + '" aria-hidden="true">' + b.el + "</span>" +
+      '<span class="const-orb" style="background:' + b.color + ';color:#fff" aria-hidden="true">' + b.el + "</span>" +
       '<span style="min-width:0"><span class="const-name">' + esc(c.name) + "체질</span>" +
       (recent ? '<span class="recent-tag">최근에 본 체질</span>' : "") +
       '<span class="const-trait">' + esc(c.trait) + "</span></span>" +
-      '<span class="arrow" style="background:' + b.bg + ";color:" + b.color + '" aria-hidden="true">›</span></button>';
+      '<span class="arrow" style="background:' + b.color + ';color:#fff" aria-hidden="true">›</span></button>';
   }).join("");
   document.getElementById("app").innerHTML =
     '<header class="hero"><div class="wrap"><p class="eyebrow">8체질 섭생표</p>' +
     "<h1>팔체질 식단 앱</h1>" +
-    '<div class="life-hero"><img src="assets/art-palchejil.svg" alt=""></div>' +
+    '<div class="life-hero"><img src="assets/art-palchejil.svg?v=2" alt=""></div>' +
     '<p class="sub">내 체질을 고르면, 맞는 음식과 피할 음식을 한눈에 나눠줘요.</p>' +
     '<div class="badges" aria-hidden="true">' + badges + "</div></div></header>" +
     "<main>" +
@@ -967,7 +967,7 @@ function renderMain() {
   }).join("");
   document.getElementById("app").innerHTML =
     '<header class="hero"><div class="wrap">' +
-    '<div class="hero-top"><h1 class="small">' + esc(info.name) + '체질, 이 음식은?</h1>' +
+    '<div class="hero-top"><h1 class="small">' + esc(info.name) + '체질,<br>이 음식은?</h1>' +
     '<button type="button" class="change" data-action="change-const">체질 바꾸기</button></div>' +
     '<p class="trait">' + esc(info.trait) + "</p>" +
     '<p class="desc">음식·메뉴 이름이나 초성으로 검색하면 먹어도 되는 부분과 조심할 부분을 나눠서 보여줘요.</p>' +
@@ -1125,6 +1125,6 @@ document.addEventListener("change", function (e) {
 renderPicker();
 
 </script>
-<script src="sync.js" data-app="palchejil" data-keys="palchejil-site-conditions,palchejil-my-meals,palchejil-my-place"></script>
+<script src="sync.js?v=2" data-app="palchejil" data-keys="palchejil-site-conditions,palchejil-my-meals,palchejil-my-place"></script>
 </body>
 </html>

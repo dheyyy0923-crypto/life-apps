@@ -3,42 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#F8F4EE">
+<meta name="theme-color" content="#0B3B27">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="생활 앱">
 <title>로제타의 생활 앱</title>
-<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="theme.css?v=2">
 <style>
-body{margin:0;background:var(--life-bg);color:var(--life-ink)}
-main{max-width:560px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 20px 90px}
-.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.3em;color:var(--life-muted);margin:0;text-align:center}
-h1{font-family:var(--life-serif);font-size:32px;font-weight:700;margin:8px 0 6px;text-align:center;letter-spacing:-.02em}
-.sub{color:var(--life-muted);margin:0 auto 8px;line-height:1.65;font-size:14.5px;text-align:center;max-width:360px}
-.list{display:grid;gap:12px;margin-top:18px}
-a.app{display:flex;align-items:center;gap:14px;background:var(--life-surface);border:1px solid var(--life-line);border-radius:22px;padding:12px 16px 12px 12px;text-decoration:none;color:inherit;box-shadow:var(--life-shadow);transition:transform .15s}
-a.app:active{transform:scale(.985)}
-.thumb{width:84px;height:64px;border-radius:16px;flex-shrink:0;display:grid;place-items:center;overflow:hidden}
-.thumb img{width:120%;height:auto}
-.name{font-family:var(--life-serif);font-weight:700;font-size:18.5px}
-.desc{color:var(--life-muted);font-size:13.5px;margin-top:3px;line-height:1.45}
-.arrow{margin-left:auto;color:var(--life-faint);font-size:20px}
-.foot{color:var(--life-faint);font-size:12px;line-height:1.7;margin-top:26px;text-align:center}
-.foot a{color:inherit}
+body{margin:0;min-height:100vh;min-height:100dvh}
+main{max-width:640px;margin:0 auto;padding:0 16px 48px}
+.life-top{padding-top:calc(34px + env(safe-area-inset-top));padding-bottom:104px}
+h1{font-size:clamp(46px,14vw,68px);font-weight:900;line-height:1;letter-spacing:-.055em;margin:0}
+h1 em{font-style:normal;color:var(--spark)}
+.lead{font-size:17px;font-weight:700;line-height:1.5;margin:16px 0 0;color:#fff}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:-76px}
+a.app{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;text-decoration:none;color:#fff;background:var(--life-deep);transition:transform .15s}
+a.app:active{transform:scale(.97)}
+.pic{background:var(--c);display:block}
+.pic img{display:block;width:100%;aspect-ratio:4/3}
+.cap{display:block;padding:13px 14px 16px;flex:1}
+.name{display:block;font-weight:900;font-size:20px;letter-spacing:-.045em}
+.desc{display:block;font-size:14px;font-weight:600;line-height:1.42;margin-top:4px;color:#D6E7DB;word-break:keep-all}
+.foot{color:var(--life-muted);font-size:14px;font-weight:600;line-height:1.6;margin:24px 2px 0}
+.foot a{color:var(--life-green);font-weight:800}
 </style>
 </head>
 <body class="life">
 <main>
-<div class="life-hero"><img src="assets/art-hub.svg" alt=""></div>
-<p class="eyebrow">ROSETTA · LIFE APPS</p>
-<h1>로제타의 생활 앱</h1>
-<p class="sub">하루를 돌보는 작은 앱들이에요. 앱 안에서 구글로 로그인하면 내 기록이 폰과 컴퓨터 어디서든 이어져요.</p>
-<div class="list">
-<a class="app" href="팔체질_식단.html"><span class="thumb" style="background:#EEF2E8"><img src="assets/art-palchejil.svg" alt=""></span><span><div class="name">팔체질 식단</div><div class="desc">내 체질에 맞는 음식, 직장 식단표 분석</div></span><span class="arrow">›</span></a>
-<a class="app" href="관리_스탬프_달력.html"><span class="thumb" style="background:#F3EDF5"><img src="assets/art-stamp.svg" alt=""></span><span><div class="name">관리 스탬프 달력</div><div class="desc">홈케어·관리·운동을 스탬프로 모아 보기</div></span><span class="arrow">›</span></a>
-<a class="app" href="생활비_기록.html"><span class="thumb" style="background:#F6EAE2"><img src="assets/art-expense.svg" alt=""></span><span><div class="name">생활비 기록</div><div class="desc">식비·뷰티 지출을 달마다 한눈에</div></span><span class="arrow">›</span></a>
-<a class="app" href="고전_카드.html"><span class="thumb" style="background:#F3EEE4"><img src="assets/art-gojeon.svg" alt=""></span><span><div class="name">고전 카드</div><div class="desc">매일 한 편, 고전 문장 따라 쓰기</div></span><span class="arrow">›</span></a>
+<div class="life-top">
+<h1>로제타의<br><em>생활 앱</em></h1>
+<p class="lead">먹고, 돌보고, 쓰고, 읽는 하루를 여기에 모아요.</p>
 </div>
-<p class="foot">기록은 로그인한 본인만 볼 수 있어요 · <a href="privacy.html">개인정보 처리 안내</a></p>
+<div class="list">
+<a class="app" href="팔체질_식단.html" style="--c:#FFCB45"><span class="pic"><img src="assets/art-palchejil.svg?v=2" alt=""></span><span class="cap"><span class="name">팔체질 식단</span><span class="desc">내 체질에 맞는 음식과 직장 식단표</span></span></a>
+<a class="app" href="관리_스탬프_달력.html" style="--c:#FFA9B4"><span class="pic"><img src="assets/art-stamp.svg?v=2" alt=""></span><span class="cap"><span class="name">관리 스탬프</span><span class="desc">홈케어, 관리, 운동을 한 달 달력에</span></span></a>
+<a class="app" href="생활비_기록.html" style="--c:#FF9A55"><span class="pic"><img src="assets/art-expense.svg?v=2" alt=""></span><span class="cap"><span class="name">생활비 기록</span><span class="desc">식비와 뷰티 지출을 달마다</span></span></a>
+<a class="app" href="고전_카드.html" style="--c:#BFD8A6"><span class="pic"><img src="assets/art-gojeon.svg?v=2" alt=""></span><span class="cap"><span class="name">고전 카드</span><span class="desc">매일 한 편, 옛 문장 따라 쓰기</span></span></a>
+</div>
+<p class="foot">앱에서 구글로 로그인하면 폰과 컴퓨터에서 기록이 이어지고, 본인만 볼 수 있어요. <a href="privacy.html">개인정보 처리 안내</a></p>
 </main>
 </body>
 </html>
