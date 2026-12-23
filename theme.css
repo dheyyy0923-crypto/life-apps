@@ -193,3 +193,11 @@ body.app-stamp #lifeSyncBar .in{max-width:56rem;padding-inline:20px}
 body.app-expense #lifeSyncBar .in{max-width:680px}
 body.app-expense .months .ml{white-space:nowrap;padding:3px 7px}
 body.app-expense .catsum{margin-bottom:0}
+body.app-expense .item .mid{overflow:hidden}
+body.app-expense .item .mid br{display:none}
+body.app-expense .item .memo,body.app-expense .item .meta{display:block}
+body.app-expense .item .memo{white-space:normal;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+body.app-expense .item .meta{margin-top:2px}
+body.app-expense .amt{white-space:nowrap}
+body.app-expense .months{gap:4px}
+body.app-expense .months button{min-width:0;padding-inline:0}
