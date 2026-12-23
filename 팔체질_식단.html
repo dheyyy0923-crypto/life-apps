@@ -183,6 +183,62 @@ footer a{color:inherit;font-weight:700}
 .pc-prog span{font-weight:900;font-size:15px;min-width:42px;text-align:right}
 .pc-edit{margin-top:16px}
 .pc-edit summary{font-weight:800;font-size:15px;cursor:pointer;padding:6px 0}
+/* 뮤즈판 구성: 홈 카드 01~05, 단원 머리, 주치의, 사진 판정 */
+.home-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:6px 0 8px}
+.home-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;background:#fff;border-radius:26px;padding:22px 6px 18px;box-shadow:var(--soft,0 10px 28px rgba(16,42,28,.08));text-align:center}
+.hc-num{position:absolute;top:12px;right:14px;font-size:13px;font-weight:900;letter-spacing:.1em}
+.hc-ico{width:58px;height:58px;border-radius:20px;display:flex;align-items:center;justify-content:center}
+.hc-label{font-size:16px;font-weight:800;line-height:1.3;color:var(--ink,#101A15);letter-spacing:-.02em}
+.sec-wrap{margin-top:52px}
+.sec-head{display:flex;align-items:center;gap:14px;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid #E1E6E0;position:relative;scroll-margin-top:16px}
+.sec-head:after{content:"";position:absolute;left:0;bottom:-1px;width:34%;height:2px;background:linear-gradient(90deg,var(--sc),transparent)}
+.sh-ico{width:50px;height:50px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sh-txt{flex:1;min-width:0}
+.sh-txt h2{font-family:"AppleMyungjo","Nanum Myeongjo","Batang",serif;font-size:24px;font-weight:700;line-height:1.25;margin:0;color:var(--ink,#101A15)}
+.sh-txt p{font-size:13.5px;font-weight:500;line-height:1.5;color:var(--sub,#525E57);margin:4px 0 0}
+.sh-num{font-size:14px;font-weight:900;letter-spacing:.1em;flex-shrink:0;align-self:flex-start;margin-top:8px}
+.cond-banner{background:#FBE5EE;color:#9B1F55;border-radius:18px;padding:12px 16px;font-size:15px;font-weight:800;line-height:1.5;margin:0 0 16px}
+.cond-banner.off{background:var(--fill,#EDF0EC);color:var(--sub,#525E57);font-weight:700;font-size:14px}
+.doc-cap{font-size:14px;font-weight:800;color:var(--sub,#525E57);margin:0 0 10px}
+.doc-sugs{display:grid;gap:10px}
+.doc-sug{background:var(--fill,#EDF0EC);border-radius:18px;padding:14px 16px;text-align:left;font-size:16px;font-weight:700;line-height:1.45;color:var(--ink,#101A15)}
+.doc-label{display:block;font-size:15px;font-weight:800;margin:20px 0 8px}
+#docQ{width:100%;border:2px solid transparent;background:var(--fill,#EDF0EC);border-radius:18px;padding:14px 16px;font:inherit;font-size:16px;font-weight:600;line-height:1.5;color:var(--ink,#101A15);resize:vertical}
+#docQ:focus{outline:0;border-color:var(--ink,#101A15);background:#fff}
+.doc-go{width:100%;min-height:52px;margin-top:10px;font-size:16px}
+.doc-turn{margin-top:20px}
+.doc-q{margin:0 0 10px auto;max-width:88%;width:fit-content;background:var(--ink,#101A15);color:#fff;border-radius:20px 20px 6px 20px;padding:11px 15px;font-size:15px;font-weight:700;line-height:1.45}
+.doc-a{background:#F4F1FC;border-radius:6px 22px 22px 22px;padding:16px}
+.doc-lead{font-family:"AppleMyungjo","Nanum Myeongjo","Batang",serif;font-size:19px;font-weight:700;line-height:1.45;margin:0 0 4px;color:#2E1F75}
+.doc-block{margin-top:12px}
+.doc-h{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:900;margin:0 0 4px;color:var(--ink,#101A15)}
+.doc-p{font-size:15px;font-weight:600;line-height:1.6;margin:0}
+.doc-list,.doc-tips{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.doc-list li{background:#fff;border-radius:14px;padding:10px 12px;font-size:15px;line-height:1.5}
+.doc-sub{display:block;font-size:13px;font-weight:600;color:var(--sub,#525E57);margin-top:2px}
+.doc-tips li{font-size:14.5px;font-weight:600;line-height:1.5;padding-left:12px;position:relative}
+.doc-tips li:before{content:"·";position:absolute;left:2px;font-weight:900}
+.doc-foot{font-size:12px;font-weight:600;color:var(--sub,#525E57);margin:14px 0 0}
+.shot-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.shot-btn{min-height:58px;border-radius:20px;font-size:17px;font-weight:800;background:#fff;color:var(--ink,#101A15);box-shadow:inset 0 0 0 2.5px var(--ink,#101A15)}
+.shot-btn.main{background:var(--ink,#101A15);color:#fff;box-shadow:0 12px 22px -12px rgba(16,26,21,.6)}
+.shot-btn:disabled{opacity:.45}
+.shot-edit{margin:4px 0 14px}
+.shot-verdict{margin-top:4px}
+.refresh-btn{flex-shrink:0;background:var(--ink,#101A15);color:#fff;border-radius:16px;padding:0 16px;min-height:48px;font-size:15px;font-weight:800}
+.refresh-btn:disabled{opacity:.45}
+.school-now{font-size:17px;margin:0 0 4px}
+.school-hits{display:grid;gap:8px;margin-top:12px}
+.school-hit{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--fill,#EDF0EC);border-radius:16px;padding:12px 14px;text-align:left;font-size:16px}
+.school-hit span{font-size:13px;font-weight:700;color:var(--sub,#525E57)}
+.pc-tabwrap{margin-bottom:10px}
+.life-guide{margin-top:12px}
+.lg-title{font-size:15px;font-weight:900;margin:0 0 6px}
+.lg-title span{font-size:12px;font-weight:700;color:var(--sub,#525E57);margin-left:6px}
+.lg-cap{font-size:12px;font-weight:900;color:var(--sub,#525E57);margin:12px 0 0}
+.lg-note{font-size:13px;font-weight:600;line-height:1.55;color:var(--sub,#525E57);margin:10px 0 0}
+.link-btn{display:inline;min-height:0;padding:0;font-size:12px;font-weight:800;text-decoration:underline;color:var(--ink,#101A15)}
+@media (max-width:360px){.hc-label{font-size:14px}.home-grid{gap:8px}}
 </style>
 <link rel="stylesheet" href="theme.css?v=8">
 <meta name="theme-color" content="#F3F5F2">
@@ -506,10 +562,13 @@ function monthTextFromMeals(ym) {
 var ocrPhoto = null, ocrBusy = false, ocrPct = 0, ocrMsgText = "";
 function setOcrMsg(t) { ocrMsgText = t; var el = document.getElementById("ocrMsg"); if (el) el.textContent = t; }
 function worstTier(list) { var w = null; list.forEach(function (t) { if (t && (w === null || TIER_ORDER[t] > TIER_ORDER[w])) w = t; }); return w; }
+// 메뉴 이름에 흔히 쓰는 다른 이름(섭생표 항목 등급으로 추정)
+var FOOD_ALIAS = { "소고기": "쇠고기", "한우": "쇠고기", "고등어": "바다생선", "삼치": "바다생선", "갈치": "바다생선", "꽁치": "바다생선", "연어": "바다생선", "참치": "바다생선", "명태": "바다생선", "동태": "바다생선", "조기": "바다생선", "대구": "바다생선", "오징어": "바다생선", "멸치": "바다생선", "꽃게": "새우·게", "새우": "새우·게" };
 function ingredientMap(cid) {
   var map = {};
   DATA.charts[cid].forEach(function (c) { map[c.name] = c.tier; });
   Object.keys(DATA.foods[cid]).forEach(function (t) { DATA.foods[cid][t].forEach(function (n) { if (!(n in map)) map[n] = t; }); });
+  Object.keys(FOOD_ALIAS).forEach(function (k) { if (!(k in map) && FOOD_ALIAS[k] in map) map[k] = map[FOOD_ALIAS[k]]; });
   return map;
 }
 function judgeDish(name, codes, cid) {
@@ -517,7 +576,7 @@ function judgeDish(name, codes, cid) {
   var exact = null;
   DATA.dishes[cid].forEach(function (d) {
     if (exact) return;
-    if (norm(d.name) === nn || (d.aliases || []).some(function (a) { return norm(a) === nn; })) exact = d;
+    if (norm(d.name) === nn || (d.aliases || []).concat(d.name.indexOf("·") > 0 ? d.name.split("·") : []).some(function (a) { return norm(a) === nn; })) exact = d;
   });
   var chips = [], main = [];
   if (exact) {
@@ -568,15 +627,18 @@ function parseMenuLine(line) {
 function mealDays() {
   var cid = state.cid;
   return loadMyMeals().slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; }).map(function (m) {
-    return { date: m.date, source: "upload", kcal: null, raw: m.items, dishes: m.items.map(function (it) { return judgeDish(it.name, it.codes || [], cid); }) };
+    return { date: m.date, source: m.src === "neis" ? "neis" : "upload", kcal: m.kcal || null, raw: m.items, dishes: m.items.map(function (it) { return judgeDish(it.name, it.codes || [], cid); }) };
   });
 }
-var mealTab = "month";
+var mealTab = null;
 function mealFormHtml(day) {
   var text = day ? day.raw.map(function (it) { return it.name + (it.codes && it.codes.length ? "(" + it.codes.join(".") + ")" : ""); }).join("\n") : "";
   var ym = (day ? day.date : todayIso()).slice(0, 7);
-  var tabs = '<div class="pc-tabs" role="tablist"><button type="button" data-action="pc-tab" data-tab="month" class="' + (mealTab === "month" ? "on" : "") + '">한 달 식단표</button>' +
+  if (!mealTab) mealTab = schoolInfo() ? "school" : "month";
+  var tabs = '<div class="pc-tabs" role="tablist"><button type="button" data-action="pc-tab" data-tab="school" class="' + (mealTab === "school" ? "on" : "") + '">학교 급식</button>' +
+    '<button type="button" data-action="pc-tab" data-tab="month" class="' + (mealTab === "month" ? "on" : "") + '">식단표 사진</button>' +
     '<button type="button" data-action="pc-tab" data-tab="day" class="' + (mealTab === "day" ? "on" : "") + '">하루씩</button></div>';
+  if (mealTab === "school") return '<div class="pc-tabwrap">' + tabs + "</div>" + schoolFormHtml();
   var place = '<label>직장 이름 <input id="myPlace" value="' + esc(myPlace()) + '" placeholder="예: 우리 회사, ○○초등학교"></label>';
   if (mealTab === "month") {
     var ms = loadMonthStore();
@@ -630,9 +692,12 @@ function prepMenuPhoto(file) {
     im.src = url;
   });
 }
+// 사진 글자 읽기에서 자주 틀리는 글자 바로잡기(한 달 식단표·식단 사진 판정이 같이 씀)
+var OCR_FIX = [[/[뷰부류복]음/g, "볶음"], [/톤까스/g, "돈까스"], [/돈가스/g, "돈까스"], [/어[목룩륵]/g, "어묵"], [/고동어/g, "고등어"], [/^글$/, "귤"], [/나몰/g, "나물"], [/묶음/g, "볶음"], [/[총롱]나물/g, "콩나물"], [/[씨짜]개/g, "찌개"], [/^투부/, "두부"], [/조[힘팀]/g, "조림"], [/(^|\s)[까꾸깍깜짝꺽]두?기(?=[(\d\s.,]|$)/g, "$1깍두기"], [/떡[뷰부복보볶]이/g, "떡볶이"], [/붙고기/g, "불고기"], [/참쌀/g, "찹쌀"], [/참스테이크/g, "찹스테이크"], [/단팔/g, "단팥"], [/감글/g, "감귤"], [/달갈/g, "달걀"], [/만듯/g, "만둣"], [/보음/g, "볶음"], [/[?¿!]+$/, ""]];
+var OCR_SKIP = /^(중식|석식|조식|점심|식단표?|급식|영양|에너지|열량|탄수화물|단백질|지방|비타민|칼슘|철분|티아민|리보플라빈|나트륨|원산지|알레르기|kcal|mg)/;
 // 식단표 사진 OCR 결과(단어 위치)를 날짜 칸별 메뉴로 정리
 function menuOcrToText(words, ym) {
-  var FIX = [[/[뷰부류복]음/g, "볶음"], [/톤까스/g, "돈까스"], [/돈가스/g, "돈까스"], [/어[목룩륵]/g, "어묵"], [/고동어/g, "고등어"], [/^글$/, "귤"], [/나몰/g, "나물"], [/묶음/g, "볶음"], [/[총롱]나물/g, "콩나물"], [/[씨짜]개/g, "찌개"], [/^투부/, "두부"], [/조[힘팀]/g, "조림"], [/(^|\s)[까꾸깍깜짝꺽]두?기(?=[(\d\s.,]|$)/g, "$1깍두기"], [/떡[뷰부복보볶]이/g, "떡볶이"], [/붙고기/g, "불고기"], [/참쌀/g, "찹쌀"], [/참스테이크/g, "찹스테이크"], [/단팔/g, "단팥"], [/감글/g, "감귤"], [/달갈/g, "달걀"], [/만듯/g, "만둣"], [/보음/g, "볶음"], [/[?¿!]+$/, ""]];
+  var FIX = OCR_FIX;
   var y = Number(ym.slice(0, 4)), m = Number(ym.slice(5, 7));
   var ws = words.filter(function (w) { return w && w.text && w.text.trim(); }).map(function (w) {
     var b = w.bbox; return { t: w.text.trim(), x0: b.x0, x1: b.x1, y0: b.y0, y1: b.y1, cx: (b.x0 + b.x1) / 2, cy: (b.y0 + b.y1) / 2, h: b.y1 - b.y0, line: w.line };
@@ -733,7 +798,7 @@ function menuOcrToText(words, ym) {
   // 칸 오른쪽 끝(줄이 넘쳐서 다음 줄로 이어졌는지 보려고)
   var colRight = cols.map(function (c, i) { return cols[i + 1] ? cols[i + 1].left - H * 0.3 : null; });
   ws.forEach(function (w) { var ci = colOf(w.x0 + H * 0.5); if (ci >= 0 && !cols[ci + 1]) colRight[ci] = Math.max(colRight[ci] || 0, w.x1); });
-  var SKIP = /^(중식|석식|조식|점심|식단표?|급식|영양|에너지|열량|탄수화물|단백질|지방|비타민|칼슘|철분|티아민|리보플라빈|나트륨|원산지|알레르기|kcal|mg)/;
+  var SKIP = OCR_SKIP;
   var JUNK = /[|_~`'"“”‘’<>\[\]{}#@$%^*=+\\、：:;!?¿]/g;
   var out = [], n = 0;
   Object.keys(cells).map(Number).sort(function (a, b) { return a - b; }).forEach(function (d) {
@@ -811,6 +876,7 @@ function selectedMeal() {
   var found = null;
   days.forEach(function (d) { if (d.date === state.mealDate) found = d; });
   if (found) return found;
+  if (state.mealDate) for (var k = 0; k < days.length; k++) if (days[k].date >= state.mealDate) return days[k];
   var today = todayIso();
   for (var i = 0; i < days.length; i++) if (days[i].date >= today) return days[i];
   return days[days.length - 1];
@@ -832,7 +898,8 @@ function judgedHtml(d) {
     (d.inferred ? '<span class="codes">' + (state.cid === "mogyang" ? "표에 직접 없음 · 추정" : "재료 등급 추정") + "</span>" : "") +
     chips + '<p class="howto">' + esc(d.howTo) + "</p></li>";
 }
-function mealSummaryHtml(day, subject) {
+function mealSummaryHtml(day, subject, noun) {
+  noun = noun || "날";
   var total = day.dishes.length;
   if (!total) return "";
   var good = day.dishes.filter(function (d) { return d.group === "good"; });
@@ -841,9 +908,9 @@ function mealSummaryHtml(day, subject) {
   var edible = good.length + pick.length;
   var many = avoid.length === 0 ? pick.length <= 1 : edible / total >= 0.75 && avoid.length <= 1;
   var few = edible / total <= 0.4;
-  var headline = many ? subject + " 먹을 게 많은 날이에요"
+  var headline = many ? subject + " 먹을 게 많은 " + noun + "이에요"
     : few ? subject + " 먹을 수 있는 게 많이 없어요"
-    : subject + " 골라 먹어야 하는 날이에요";
+    : subject + " 골라 먹어야 하는 " + noun + "이에요";
   var tips = [];
   var soupBad = day.dishes.filter(function (d) {
     return /국|찌개|탕|장국|수프|우동|짬뽕|라면|칼국수|수제비/.test(d.name) && d.group === "pick" &&
@@ -866,7 +933,7 @@ function mealSummaryHtml(day, subject) {
     tips.push(hidden.map(function (d) { return d.name; }).join(", ") +
       "은(는) 주재료는 괜찮아요. 양념에 숨은 " + labels.join("·") + "만 조심하세요.");
   }
-  if (avoid.length) tips.push("피할 메뉴는 " + avoid.map(function (d) { return d.name; }).join(", ") + "예요.");
+  if (avoid.length) tips.push("피할 메뉴는 " + avoid.map(function (d) { return d.name; }).join(", ") + josa(avoid[avoid.length - 1].name, "이에요.", "예요."));
   else if (!tips.length && pick.length) {
     tips.push(pick.map(function (d) { return d.name; }).join(", ") + "은(는) 조심할 재료만 덜어내면 돼요.");
   }
@@ -883,9 +950,12 @@ function renderMeals() {
   if (!box) return;
   var days = mealDays();
   var day = selectedMeal();
+  var sc = schoolInfo();
+  if (sc) setTimeout(function () { loadNeisMonth((state.mealDate || todayIso()).slice(0, 7)); }, 0);
   if (!day) {
     box.innerHTML = mealFormHtml(null) + '<div class="empty"><p class="big">아직 넣은 식단이 없어요</p>' +
-      "<p>위에 한 달 식단표를 넣으면, 날마다 내 체질에 맞춰 먹어도 좋은 것·덜어 낼 것·피할 것을 나눠 줘요.</p></div>";
+      "<p>" + (sc ? "급식을 불러오면 날마다 내 체질에 맞춰 먹어도 좋은 것·덜어 낼 것·피할 것을 나눠 줘요."
+        : "학교를 고르거나 한 달 식단표 사진을 넣으면, 날마다 내 체질에 맞춰 먹어도 좋은 것·덜어 낼 것·피할 것을 나눠 줘요.") + "</p></div>";
     return;
   }
   state.mealDate = day.date;
@@ -893,13 +963,7 @@ function renderMeals() {
   var today = todayIso();
   var tomorrow = addDays(today, 1);
   var subject = day.date === today ? "오늘은" : day.date === tomorrow ? "내일은" : "이 날은";
-  var groups = MEAL_GROUPS.map(function (g) {
-    var items = day.dishes.filter(function (d) { return d.group === g.id; });
-    if (!items.length) return "";
-    return '<section class="group" style="background:' + g.bg + '"><h4 style="color:' + g.color + '">' +
-      g.title + ' <span style="font-size:14px;opacity:.7">' + items.length + "개</span></h4><ul>" +
-      items.map(judgedHtml).join("") + "</ul></section>";
-  }).join("");
+  var groups = judgedGroupsHtml(day.dishes);
   var allergenText = Object.keys(DATA.allergens).map(function (n) {
     return n + " " + DATA.allergens[n].name;
   }).join(" · ");
@@ -910,13 +974,14 @@ function renderMeals() {
     (day.date === today ? '<span class="today">오늘</span>' : "") +
     (day.date === tomorrow ? '<span class="today">내일</span>' : "") + "</div>" +
     '<div class="meta">중식' + (day.kcal ? " · " + day.kcal + "kcal" : "") + " · " +
-    (myPlace() ? esc(myPlace()) + " · " : "") + "직접 넣은 식단" + "</div></div>" +
-    '<button type="button" class="meal-nav" data-action="meal-next" aria-label="다음 급식일"' + (idx >= days.length - 1 ? " disabled" : "") + ">›</button></div>" +
+    (day.source === "neis" ? "나이스 공개 급식" : (myPlace() ? esc(myPlace()) + " · " : "") + "직접 넣은 식단") + "</div></div>" +
+    '<button type="button" class="meal-nav" data-action="meal-next" aria-label="다음 급식일"' + (idx >= days.length - 1 && !sc ? " disabled" : "") + ">›</button></div>" +
     '<div class="date-row"><label>날짜 이동 <input type="date" id="mealDate" aria-label="급식 날짜 선택" value="' +
-    esc(day.date) + '" min="' + esc(days[0].date) + '" max="' + esc(days[days.length - 1].date) + '"></label></div>' +
+    esc(day.date) + '"' + (sc ? "" : ' min="' + esc(days[0].date) + '" max="' + esc(days[days.length - 1].date) + '"') + "></label>" +
+    (sc ? '<button type="button" class="refresh-btn" data-action="neis-refresh"' + (neisBusy ? " disabled" : "") + ">급식 새로고침</button>" : "") + "</div>" +
     mealSummaryHtml(day, subject) + groups +
     '<p class="allergens">알레르기 번호: ' + esc(allergenText) + "</p>" +
-    '<p class="allergens">넣은 식단은 로그인하면 내 계정에, 아니면 이 기기에 저장돼요. 메뉴 이름 속 재료를 섭생표에 맞춰 추정한 판정이에요.</p>';
+    '<p class="allergens">' + (sc ? "급식은 나이스 교육정보 개방 포털의 공개 급식을 불러와요. " : "") + "넣은 식단은 로그인하면 내 계정에, 아니면 이 기기에 저장돼요. 메뉴 이름 속 재료를 섭생표에 맞춰 추정한 판정이에요.</p>";
 }
 
 /* ---------- 음식 분류표 ---------- */
@@ -1018,9 +1083,10 @@ function unique(list) {
   list.forEach(function (x) { if (out.indexOf(x) < 0) out.push(x); });
   return out;
 }
-function recommend() {
+function recommend(condIds, opts) {
   var cid = state.cid;
-  var conds = DATA.conditions.filter(function (c) { return state.conditions.indexOf(c.id) >= 0; });
+  condIds = condIds || state.conditions; opts = opts || {};
+  var conds = DATA.conditions.filter(function (c) { return condIds.indexOf(c.id) >= 0; });
   var goodRules = [];
   var cautionRules = [];
   conds.forEach(function (c) {
@@ -1055,6 +1121,9 @@ function recommend() {
   DATA.dishes[cid].forEach(function (dish) {
     if (TIER_ORDER[dish.tier] >= 2) return;
     if (dish.parts.some(function (p) { return TIER_ORDER[p.tier] >= 3; })) return;
+    if (opts.exclude && opts.exclude.indexOf(dish.name) >= 0) return;
+    if (opts.light && HEAVY.test(dish.name)) return;
+    if (opts.meal && /빵·간식|차·음료/.test(dish.cat)) return;
     var text = [dish.name].concat(dish.parts.map(function (p) { return p.label + " " + p.desc; })).join(" ");
     var good = matchesAny(text, goodRules);
     var notes = conditionDishNotes(dish);
@@ -1062,7 +1131,7 @@ function recommend() {
     dishes.push({
       dish: dish, notes: notes,
       reasons: unique(good.map(function (r) { return r[1]; })).slice(0, 3),
-      score: (dish.tier === "oo" ? 3 : 2) + Math.min(good.length, 3) - midCount - notes.length
+      score: (dish.tier === "oo" ? 3 : 2) + Math.min(good.length, 3) - midCount - notes.length + (opts.light && LIGHT.test(dish.name) ? 2 : 0)
     });
   });
   dishes.sort(function (a, b) { return b.score - a.score; });
@@ -1096,7 +1165,7 @@ function renderPersonal() {
   }).join("");
   var html = '<div class="card"><p style="font-size:15px;font-weight:600;line-height:1.6;margin:0">' +
     esc(constInfo(cid).name) + "체질 등급에, 지금 몸 상태까지 겹쳐서 골라줘요. 해당하는 것을 눌러 보세요. " +
-    '<span style="color:var(--dim)">체크는 이 파일이 열린 기기에만 저장돼요.</span></p>' +
+    '<span style="color:var(--dim)">체크는 01 주치의 답에도 반영돼요.</span></p>' +
     '<div class="cond-grid" role="group" aria-label="몸 상태 체크">' + buttons + "</div>";
   if (!state.conditions.length) {
     html += '<p style="margin:16px 0 0;background:var(--bg);border-radius:12px;padding:12px 14px;font-size:14px;font-weight:600;line-height:1.6;color:var(--dim)">체크하면 ' +
@@ -1129,17 +1198,548 @@ function renderPersonal() {
     }
     html += '<div class="tips"><h3>이렇게 해 보세요</h3><ul>' +
       rec.tips.map(function (t) { return "<li>· " + esc(t) + "</li>"; }).join("") + "</ul></div>";
-    html += '<p class="disclaimer" style="margin:0">식사 안내일 뿐 진단·치료를 대신하지 않아요. 약을 드시거나 수치 관리를 하고 계시면 담당 의사·한의사와 함께 정해 주세요.</p></div>';
+    html += '<p class="disclaimer" style="margin:0">식사 안내일 뿐 진단·치료를 대신하지 않아요. 약을 드시거나 수치 관리를 하고 계시면 담당 의사·한의사와 함께 정해 주세요.' +
+      ' <button type="button" class="link-btn" data-action="clear-conditions">체크 지우기</button></p></div>';
   }
   html += "</div>";
   box.innerHTML = html;
+}
+
+/* ---------- 뮤즈판 구성: 홈 카드 01~05 ---------- */
+var ICON = {
+  chat: '<path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.3A8.5 8.5 0 1 1 21 11.5z"/>',
+  camera: '<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/>',
+  cloche: '<path d="M3 18h18M4.5 18a7.5 7.5 0 0 1 15 0M12 7.5V6M10.5 6h3"/>',
+  list: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
+  heart: '<path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/><path d="M6.5 12.5h3l1.3-2.4 2 4.4 1.4-2h3.3"/>'
+};
+function iconSvg(k, size) {
+  return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[k] + "</svg>";
+}
+function schoolInfo() { try { var r = JSON.parse(localStorage.getItem("palchejil-school") || "null"); return r && r.code ? r : null; } catch (e) { return null; } }
+function shortSchool(n) { return String(n || "").replace(/초등학교$/, "초").replace(/중학교$/, "중").replace(/고등학교$/, "고"); }
+function mealTitle() {
+  var sc = schoolInfo();
+  if (sc) return "학교 급식 · " + shortSchool(sc.name);
+  if (myPlace()) return "급식 날짜별 · " + myPlace();
+  return "급식 날짜별 보기";
+}
+function setMealTitle() { var h = document.querySelector("#sec-meals h2"); if (h) h.textContent = mealTitle(); }
+function sections() {
+  var cn = constInfo(state.cid).name;
+  return [
+    { id: "sec-doctor", n: "01", icon: "chat", card: "나의 팔체질<br>주치의", title: "나의 팔체질 주치의", c: "#5B3FC4", bg: "#EEEAFB",
+      sub: "음식 궁금증부터 오늘 먹은 것, 다이어트, 몸 고민까지 " + cn + "체질에 맞춰 상담해요." },
+    { id: "sec-photo", n: "02", icon: "camera", card: "식단 사진<br>판정하기", title: "식단 사진 판정", c: "#22766A", bg: "#E1F2EE",
+      sub: "급식 사진이나 메뉴판 사진을 찍으면 메뉴를 읽어 등급으로 나눠 줘요." },
+    { id: "sec-meals", n: "03", icon: "cloche", card: "학교 급식<br>날짜별 보기", title: mealTitle(), c: "#2F55B5", bg: "#E5EBFA",
+      sub: "날짜를 옮겨 보며 해로운 재료가 든 메뉴를 미리 확인하세요." },
+    { id: "sec-list", n: "04", icon: "list", card: "음식<br>분류표", title: "음식 분류표", c: "#9A4A1C", bg: "#FBEADF",
+      sub: "매우 유익부터 아주 해로움까지 순서대로 보고, 형광펜 색은 대표 영양소예요. 음식을 누르면 검색으로 자세히 보여줘요." },
+    { id: "sec-personal", n: "05", icon: "heart", card: "내 몸 맞춤<br>식탁", title: "내 몸 맞춤 식탁", c: "#A3245A", bg: "#FBE5EE",
+      sub: "당뇨·고혈압·관절·갱년기처럼 지금 몸 상태를 체크하면, 체질 등급에 겹쳐서 재료와 메뉴를 골라줘요." }
+  ];
+}
+function homeGridHtml() {
+  return '<nav class="home-grid" id="quickNav" aria-label="바로 가기 메뉴">' + sections().map(function (s) {
+    return '<button type="button" class="home-card" data-action="goto" data-target="' + s.id + '">' +
+      '<span class="hc-num" style="color:' + s.c + '">' + s.n + "</span>" +
+      '<span class="hc-ico" style="background:' + s.bg + ";color:" + s.c + '">' + iconSvg(s.icon, 30) + "</span>" +
+      '<span class="hc-label">' + s.card + "</span></button>";
+  }).join("") + "</nav>";
+}
+function secHeadHtml(s) {
+  return '<div class="sec-head" id="' + s.id + '" style="--sc:' + s.c + '">' +
+    '<span class="sh-ico" style="background:' + s.bg + ";color:" + s.c + '">' + iconSvg(s.icon, 26) + "</span>" +
+    '<div class="sh-txt"><h2>' + esc(s.title) + "</h2><p>" + esc(s.sub) + "</p></div>" +
+    '<span class="sh-num" style="color:' + s.c + '">' + s.n + "</span></div>";
+}
+function condBannerHtml() {
+  var labels = DATA.conditions.filter(function (c) { return state.conditions.indexOf(c.id) >= 0; }).map(function (c) { return c.label; });
+  if (!labels.length) return '<p class="cond-banner off">아래 05 「내 몸 맞춤 식탁」에서 몸 상태를 체크하면 답에 함께 반영해요.</p>';
+  return '<p class="cond-banner">내 몸 맞춤 체크 반영 중: ' + esc(labels.join(" · ")) + "</p>";
+}
+function judgedGroupsHtml(dishes) {
+  return MEAL_GROUPS.map(function (g) {
+    var items = dishes.filter(function (d) { return d.group === g.id; });
+    if (!items.length) return "";
+    return '<section class="group" style="background:' + g.bg + '"><h4 style="color:' + g.color + '">' +
+      g.title + ' <span style="font-size:14px;opacity:.7">' + items.length + "개</span></h4><ul>" +
+      items.map(judgedHtml).join("") + "</ul></section>";
+  }).join("");
+}
+
+/* ---------- 01 나의 팔체질 주치의 (섭생표로 답하는 상담) ---------- */
+var docLog = [];
+function docSuggestions() {
+  var cn = constInfo(state.cid).name;
+  return [
+    "오늘 점심에 김치찌개를 먹었어요. 저녁에는 어떤 걸 먹으면 좋을까요?",
+    "다이어트 중인데 저녁에 가볍게 뭐 먹으면 좋을까요? 구체적인 메뉴로 알려주세요.",
+    "생강차 효능이 " + cn + "체질인 저한테도 도움이 되나요?",
+    "요즘 피곤하고 잠도 잘 안 와요. 먹는 걸로 챙길 수 있는 게 있을까요?",
+    "어제 회식을 했는데 오늘 아침에 가볍게 먹고 싶어요. 옥수수차 먹으면 다이어트에도 체질에도 도움이 될까요?"
+  ];
+}
+var DOC_INTENTS = [
+  { id: "weight", re: /다이어트|살\s*(을\s*)?(빼|빠|찌|쪄)|체중|가볍게|가벼운|칼로리|뱃살/ },
+  { id: "stamina", re: /피곤|피로|기운|체력|지쳐|지친|무기력|힘이\s*없/ },
+  { id: "sleep", re: /잠|수면|불면|깨요|못\s*자/ },
+  { id: "digestion", re: /소화|속이|속\s*쓰|더부룩|체했|체한|배탈|위가|장이/ },
+  { id: "swelling", re: /붓|부종|부어/ },
+  { id: "diabetes", re: /혈당|당뇨/ },
+  { id: "hypertension", re: /혈압/ },
+  { id: "lipid", re: /콜레스테롤|고지혈|중성지방/ },
+  { id: "joint", re: /관절|무릎|허리/ },
+  { id: "menopause", re: /갱년기|열감|안면\s*홍조/ },
+  { id: "hangover", re: /회식|술자리|과음|해장|숙취|술을|술\s*마/ }
+];
+var INTENT_COND = { weight: "weight", stamina: "stamina", sleep: "stamina", digestion: "digestion", swelling: "swelling",
+  diabetes: "diabetes", hypertension: "hypertension", lipid: "lipid", joint: "joint", menopause: "menopause", hangover: "digestion" };
+var DOC_SKIP_CATS = ["생활 활동", "광물", "약재", "주류·기호식품"];
+// 질문 속 음식 이름 찾기(긴 이름부터, 찾은 자리는 가려서 겹치지 않게)
+function findFoodsIn(q, cid) {
+  var cands = [];
+  DATA.dishes[cid].forEach(function (d) {
+    [d.name].concat(d.aliases || []).concat(d.name.split("·")).forEach(function (n) {
+      if (norm(n).length >= 2) cands.push({ key: norm(n), name: d.name, tier: d.tier, dish: d, cat: d.cat });
+    });
+  });
+  DATA.charts[cid].forEach(function (c) {
+    if (c.cat === "생활 활동") return;
+    [c.name].concat(c.name.split("·")).forEach(function (n) {
+      var k = norm(n.replace(/\(.*\)/, ""));
+      if (k.length >= 2) cands.push({ key: k, name: c.name, label: n.replace(/\(.*\)/, ""), tier: c.tier, note: c.note, cat: c.cat });
+    });
+  });
+  DATA.tiers.forEach(function (t) {
+    (DATA.foods[cid][t.id] || []).forEach(function (n) {
+      n.split("·").forEach(function (p) { var k = norm(p); if (k.length >= 2) cands.push({ key: k, name: n, label: p, tier: t.id, note: "", cat: "재료" }); });
+    });
+  });
+  // 표 메모 속 예시(장어·미꾸라지 등)와 알레르기 이름, 흔한 생선 이름은 그 항목 등급으로 추정
+  var byName = {};
+  DATA.charts[cid].forEach(function (c) { byName[c.name] = c; });
+  DATA.charts[cid].forEach(function (c) {
+    if (c.cat === "생활 활동" || !c.note) return;
+    c.note.replace(/\s*등$/, "").split(/[·,]/).forEach(function (p) {
+      var k = norm(p);
+      if (k.length >= 2 && !/중탕|따뜻|뿌리|열성|주사|카페인|화학|착용/.test(p)) cands.push({ key: k, name: p.trim(), label: p.trim(), tier: c.tier, note: c.name + "에 들어가요", cat: c.cat });
+    });
+  });
+  var EXTRA = {};
+  Object.keys(FOOD_ALIAS).forEach(function (k) { EXTRA[k] = FOOD_ALIAS[k]; });
+  Object.keys(DATA.allergens).forEach(function (n) { var a = DATA.allergens[n]; if (a.base && !EXTRA[a.name]) EXTRA[a.name] = a.base; });
+  Object.keys(EXTRA).forEach(function (n) {
+    var c = byName[EXTRA[n]];
+    if (c && norm(n).length >= 2 && n !== c.name) cands.push({ key: norm(n), name: n, label: n, tier: c.tier, note: c.name + " 등급으로 본 추정", cat: c.cat });
+  });
+  // 파스타·치킨처럼 종류가 여럿인 음식
+  Object.keys(DATA.familyInfo).forEach(function (fam) {
+    var sib = DATA.dishes[cid].filter(function (d) { return d.family === fam; });
+    if (sib.length < 2) return;
+    [fam].concat(DATA.familyInfo[fam].synonyms || []).forEach(function (n) {
+      if (norm(n).length >= 2) cands.push({ key: norm(n), name: fam, label: fam, tier: null, family: fam, siblings: sib, cat: "family" });
+    });
+  });
+  cands.sort(function (a, b) { return b.key.length - a.key.length || (a.dish ? -1 : 0) - (b.dish ? -1 : 0); });
+  var nq = norm(q), found = [], seen = {};
+  cands.forEach(function (c) {
+    var at = nq.indexOf(c.key);
+    if (at < 0) return;
+    nq = nq.slice(0, at) + "□".repeat(c.key.length) + nq.slice(at + c.key.length);
+    if (seen[c.name]) return;
+    seen[c.name] = true;
+    found.push({ name: c.name, label: c.label || c.name, tier: c.tier, dish: c.dish || null, note: c.note || "", cat: c.cat, family: c.family || null, siblings: c.siblings || null, pos: at });
+  });
+  return found.sort(function (a, b) { return a.pos - b.pos; }).slice(0, 5);
+}
+function tierWord(t) { var m = tierMeta(t); return m.symbol + " " + m.label; }
+function josa(word, a, b) {
+  var ch = String(word).replace(/[^가-힣]+$/, "").slice(-1);
+  if (!ch) return a;
+  var code = ch.charCodeAt(0) - 0xac00;
+  return code >= 0 && code <= 11171 && code % 28 ? a : b;
+}
+function chipHtml(name, t, extra) {
+  return '<span class="chip" style="' + tierStyle(t) + ";color:" + tierColor(t) + '"><b>' + esc(tierMeta(t).symbol) + "</b>" + esc(name) +
+    (extra ? '<span style="font-size:12px;opacity:.8">' + esc(extra) + "</span>" : "") + "</span>";
+}
+function condCautionFor(text, condIds) {
+  var out = [];
+  DATA.conditions.forEach(function (c) {
+    if (condIds.indexOf(c.id) < 0) return;
+    c.caution.forEach(function (r) { if (text.indexOf(r[0]) >= 0) out.push(c.label + "(" + r[1] + ")"); });
+  });
+  return unique(out);
+}
+var HEAVY = /튀김|치킨|피자|햄버거|돈까스|탕수육|라면|짜장|짬뽕|케이크|도넛|아이스크림|크림|치즈|삼겹살|족발|보쌈|부대찌개|볶음밥|닭강정|빵|쿠키|초콜릿|라떼|모카|우유/;
+var LIGHT = /죽|국|샐러드|나물|무침|조림|찜|구이|두부|계란|탕|차$|묵/;
+function doctorAnswer(q) {
+  var cid = state.cid, cn = constInfo(cid).name;
+  var intents = DOC_INTENTS.filter(function (it) { return it.re.test(q); }).map(function (it) { return it.id; });
+  var condIds = unique(state.conditions.concat(intents.map(function (i) { return INTENT_COND[i]; })));
+  var foods = findFoodsIn(q, cid);
+  var ateAt = q.search(/먹었|마셨|드셨|먹고\s*왔|먹은\s*날/);
+  var mealWords = [];
+  q.replace(/아침|점심|저녁|야식|간식/g, function (m, i) { mealWords.push({ w: m, i: i }); return m; });
+  var nextMeal = null;
+  if (ateAt >= 0) mealWords.forEach(function (m) { if (m.i > ateAt) nextMeal = m.w; });
+  if (!nextMeal && mealWords.length) nextMeal = mealWords[mealWords.length - 1].w;
+  var normQ = norm(q), atePos = ateAt >= 0 ? norm(q.slice(0, ateAt)).length : -1;
+  var ate = foods.filter(function (f) { return atePos >= 0 && f.pos < atePos; });
+  var asked = foods.filter(function (f) { return ate.indexOf(f) < 0; });
+  var wantsMenu = /뭐|무엇|무슨|어떤\s*(걸|것|음식|메뉴)|추천|메뉴|먹으면\s*좋|챙길|챙기|골라|식단|끼니/.test(q) || ate.length > 0;
+  var nothing = !foods.length && !intents.length && !wantsMenu;
+  var light = state.conditions.indexOf("weight") >= 0 || state.conditions.indexOf("digestion") >= 0 || intents.indexOf("weight") >= 0 || intents.indexOf("hangover") >= 0 || intents.indexOf("digestion") >= 0 || nextMeal === "아침" || nextMeal === "야식";
+  var askEffect = /효능|효과|도움|좋아|좋은가|좋을까|낫|괜찮/.test(q);
+  var blocks = [];
+  var lead = [];
+  // 먹은 음식 돌아보기
+  if (ate.length) {
+    var badParts = [];
+    var lines = ate.map(function (f) {
+      if (f.family) {
+        var fi = DATA.familyInfo[f.family];
+        f.siblings.forEach(function (d) { if (TIER_ORDER[d.tier] >= 3) badParts.push(d.name); });
+        return (mealWords.length && mealWords[0].i < ateAt && mealWords[0].w !== nextMeal ? mealWords[0].w + "에 드신 " : "드신 ") + f.label + josa(f.label, "은", "는") + " 종류에 따라 등급이 달라요." + (fi && fi.desc ? " " + fi.desc : "");
+      }
+      var s = (mealWords.length && mealWords[0].i < ateAt && mealWords[0].w !== nextMeal ? mealWords[0].w + "에 드신 " : "드신 ") + f.label + josa(f.label, "은", "는") +
+        " " + cn + "체질 기준 " + tierWord(f.tier) + josa(tierMeta(f.tier).label, "이에요.", "예요.");
+      if (f.dish) {
+        f.dish.parts.forEach(function (p) { if (TIER_ORDER[p.tier] >= 3) badParts.push(p.label); });
+        s += " " + f.dish.verdict + (/[.!?]$/.test(f.dish.verdict) ? "" : ".");
+      }
+      return s;
+    });
+    blocks.push({ title: "먹은 것 돌아보기", text: lines.join(" "), chips: ate.map(function (f) {
+      if (f.family) return f.siblings.slice(0, 8).map(function (d) { return chipHtml(d.name, d.tier); }).join("");
+      return f.dish ? f.dish.parts.map(function (p) { return chipHtml(p.label, p.tier); }).join("") : chipHtml(f.label, f.tier);
+    }).join("") });
+    var famAte = ate.filter(function (f) { return f.family; });
+    if (famAte.length && !ate.some(function (f) { return !f.family && f.dish; })) { badParts = []; lead.push("드신 " + famAte[0].label + josa(famAte[0].label, "이", "가") + " 어떤 종류였는지에 따라 다르지만, " + (nextMeal ? nextMeal + "에는 " : "다음 끼니에는 ") + "아래처럼 " + cn + "체질에 맞는 메뉴로 골라 보세요."); }
+    if (lead.length) {} else if (badParts.length) lead.push((nextMeal ? nextMeal + "에는 " : "다음 끼니에는 ") + unique(badParts).join("·") + josa(unique(badParts).slice(-1)[0], "이", "가") + " 들어가지 않은 메뉴로 고르면 좋아요.");
+    else lead.push((nextMeal ? nextMeal + "에도 " : "다음 끼니도 ") + cn + "체질에 맞는 재료 위주로 이어 가면 돼요.");
+  }
+  // 물어본 음식 하나씩
+  asked.forEach(function (f) {
+    if (f.family) {
+      var fi2 = DATA.familyInfo[f.family];
+      var goodS = f.siblings.filter(function (d) { return TIER_ORDER[d.tier] <= 1 && !d.parts.some(function (p) { return TIER_ORDER[p.tier] >= 3; }); });
+      blocks.push({ title: fi2 ? fi2.title : f.label, text: (fi2 && fi2.desc ? fi2.desc + " " : "") + (goodS.length ? cn + "체질에는 " + goodS.slice(0, 3).map(function (d) { return d.name; }).join(", ") + " 쪽이 무난해요." : "종류마다 조심할 부분이 있어요. 아래 등급을 보고 골라 보세요."),
+        chips: f.siblings.slice(0, 10).map(function (d) { return chipHtml(d.name, d.tier); }).join("") });
+      return;
+    }
+    var meta = tierMeta(f.tier), good = TIER_ORDER[f.tier] <= 1;
+    var s = f.label + josa(f.label, "은", "는") + " " + cn + "체질 섭생표에서 " + tierWord(f.tier) + josa(meta.label, "이에요. ", "예요. ") + meta.verdict + ".";
+    if (f.note) s += " (표 메모: " + f.note + ")";
+    if (askEffect) s = (good ? "효과를 장담할 수는 없지만, 체질 등급으로 보면 맞는 쪽이에요. " : "효과를 떠나서, 체질 등급으로 보면 맞지 않는 쪽이에요. ") + s;
+    if (f.dish) s += " " + f.dish.verdict + (/[.!?]$/.test(f.dish.verdict) ? "" : ".");
+    var fam = f.dish && f.dish.family && DATA.familyInfo[f.dish.family];
+    if (!fam && /차$/.test(f.label)) fam = DATA.familyInfo["차"];
+    if (fam && fam.desc) s += " " + fam.desc;
+    var cc = condCautionFor(f.name + " " + f.note + " " + (f.dish ? f.dish.parts.map(function (p) { return p.label + " " + p.desc; }).join(" ") : ""), condIds);
+    if (cc.length) s += " 다만 지금 몸 상태로는 " + cc.join(", ") + " 때문에 양을 줄이는 게 좋아요.";
+    var alt = "";
+    if (!good) {
+      var same = DATA.charts[cid].filter(function (c) { return c.cat === f.cat && TIER_ORDER[c.tier] <= 1 && c.name !== f.name; }).slice(0, 4);
+      if (same.length) alt = same.map(function (c) { return chipHtml(c.name, c.tier); }).join("");
+      if (same.length) s += " 대신 같은 종류에서는 아래 것이 맞아요.";
+    }
+    blocks.push({ title: f.label, tier: f.tier, text: s, chips: (f.dish ? f.dish.parts.map(function (p) { return chipHtml(p.label, p.tier, p.desc); }).join("") : "") + alt });
+  });
+  // 메뉴 추천
+  if (!nothing && (wantsMenu || intents.length || !asked.length)) {
+    var rec = recommend(condIds, { light: light, meal: true, exclude: ate.map(function (f) { return f.name; }) });
+    var dishes = rec.dishes.slice(0, 4);
+    if (dishes.length) {
+      var who = (nextMeal ? nextMeal + " " : "") + (light ? "가볍게 먹기 좋은 메뉴" : "골라 먹기 좋은 메뉴");
+      blocks.push({ title: who, list: dishes.map(function (r) {
+        return '<li><span class="mini-sym" style="background:' + tierColor(r.dish.tier) + '">' + esc(tierMeta(r.dish.tier).symbol) + "</span><b>" + esc(r.dish.name) + "</b> " +
+          '<span class="doc-sub">' + esc(r.notes[0] || r.dish.verdict) + "</span></li>";
+      }).join("") });
+    }
+    var ings = rec.ingredients.length ? rec.ingredients.slice(0, 8) : DATA.charts[cid].filter(function (c) {
+      return c.tier === "oo" && DOC_SKIP_CATS.indexOf(c.cat) < 0;
+    }).slice(0, 8).map(function (c) { return { name: c.name, tier: c.tier, reasons: [] }; });
+    if (ings.length) blocks.push({ title: rec.ingredients.length ? "몸 상태까지 맞춰 더 챙기면 좋은 재료" : cn + "체질에 매우 유익한 재료",
+      chips: ings.map(function (i) { return chipHtml(i.name, i.tier, i.reasons[0] || ""); }).join("") });
+    if (rec.cautions.length) blocks.push({ title: "체질엔 맞아도 지금은 양을 줄일 것",
+      chips: rec.cautions.slice(0, 5).map(function (i) { return '<span class="chip" style="background:var(--x-bg);color:var(--x)"><b>' + esc(tierMeta(i.tier).symbol) + "</b>" + esc(i.name) +
+        '<span style="font-size:12px;opacity:.8">' + esc(i.reasons.join(" · ")) + "</span></span>"; }).join("") });
+  }
+  // 술·생활 습관
+  if (intents.indexOf("hangover") >= 0) {
+    var drinks = DATA.charts[cid].filter(function (c) { return c.cat === "주류·기호식품" && !/담배|초콜릿|코코아|커피/.test(c.name); });
+    if (drinks.length) blocks.push({ title: "술은 섭생표에서 이렇게 나뉘어요", chips: drinks.slice(0, 8).map(function (c) { return chipHtml(c.name, c.tier); }).join(""),
+      text: "회식 다음 날은 짜고 기름진 국물보다 죽이나 맑은 국처럼 속이 편한 메뉴가 무난해요." });
+  }
+  if (intents.indexOf("sleep") >= 0 || intents.indexOf("stamina") >= 0) {
+    var life = DATA.charts[cid].filter(function (c) { return c.cat === "생활 활동" && TIER_ORDER[c.tier] <= 1 && !/금|은$|옥/.test(c.name); });
+    var drink = DATA.charts[cid].filter(function (c) { return c.name === "커피"; })[0];
+    var t2 = "";
+    if (life.length) t2 += "섭생표 생활 항목에서는 " + life.map(function (c) { return c.name + "(" + tierMeta(c.tier).symbol + ")"; }).join(", ") + josa(life[life.length - 1].name.replace(/\(.*\)$/, ""), "이", "가") + " 맞는 쪽이에요. ";
+    if (drink && intents.indexOf("sleep") >= 0) t2 += "커피는 " + tierWord(drink.tier) + (drink.note ? "(" + drink.note + ")" : "") + "이지만, 잠이 안 오면 오후에는 줄여 보세요.";
+    if (t2) blocks.push({ title: "생활에서 챙길 것", text: t2.trim() });
+  }
+  var tips = [], tipIds = intents.map(function (i) { return INTENT_COND[i]; });
+  if (!tipIds.length && wantsMenu) tipIds = state.conditions;
+  DATA.conditions.forEach(function (c) { if (tipIds.indexOf(c.id) >= 0) tips = tips.concat(c.tips.slice(0, 1)); });
+  if (tips.length) blocks.push({ title: "이렇게 해 보세요", tips: unique(tips).slice(0, 3) });
+  if (nothing) blocks.unshift({ text: "질문에서 음식 이름이나 몸 고민을 찾지 못했어요. 「고등어 먹어도 돼요?」, 「저녁에 뭐 먹을까요?」처럼 음식 이름이나 끼니를 넣어 물어보시면 " + cn + "체질 등급으로 답해 드려요. 위 검색창에서 음식 이름을 찾아봐도 돼요." });
+  var headline = lead.length ? lead[0]
+    : asked.length === 1 && asked[0].family ? asked[0].label + josa(asked[0].label, "은", "는") + " 종류에 따라 달라요."
+    : asked.length === 1 ? asked[0].label + josa(asked[0].label, "은", "는") + " " + cn + "체질에 " + (TIER_ORDER[asked[0].tier] <= 1 ? "맞는 쪽이에요." : asked[0].tier === "mid" ? "가끔만 드시는 게 좋아요." : "맞지 않는 쪽이에요.")
+    : asked.length > 1 ? "물어보신 음식을 " + cn + "체질 등급으로 하나씩 볼게요."
+    : nothing ? "어떤 음식이 궁금하신지 알려 주세요."
+    : light ? cn + "체질에 맞으면서 가볍게 먹을 수 있는 쪽으로 골라 봤어요."
+    : cn + "체질에 맞춰 골라 봤어요.";
+  var health = intents.filter(function (i) { return i !== "weight" && i !== "hangover"; }).length > 0;
+  return { q: q, headline: headline, blocks: blocks, health: health };
+}
+function docAnswerHtml(a) {
+  var body = a.blocks.map(function (b) {
+    var h = "";
+    if (b.title) h += '<h4 class="doc-h">' + (b.tier ? '<span class="mini-sym" style="background:' + tierColor(b.tier) + '">' + esc(tierMeta(b.tier).symbol) + "</span>" : "") + esc(b.title) + "</h4>";
+    if (b.text) h += '<p class="doc-p">' + esc(b.text) + "</p>";
+    if (b.chips) h += '<div class="chips">' + b.chips + "</div>";
+    if (b.list) h += '<ul class="doc-list">' + b.list + "</ul>";
+    if (b.tips) h += '<ul class="doc-tips">' + b.tips.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
+    return '<div class="doc-block">' + h + "</div>";
+  }).join("");
+  return '<div class="doc-turn"><p class="doc-q">' + esc(a.q) + "</p>" +
+    '<div class="doc-a"><p class="doc-lead">' + esc(a.headline) + "</p>" + body +
+    '<p class="doc-foot">' + (a.health ? "식사 안내예요. 불편한 증상이 이어지면 진료를 받아 보세요." : "섭생표 등급과 체크한 몸 상태로 만든 답이에요.") + "</p></div></div>";
+}
+function renderDoctor() {
+  var box = document.getElementById("doctorBody");
+  if (!box) return;
+  box.innerHTML = '<div class="card doc-card">' + condBannerHtml() +
+    '<p class="doc-cap">이렇게 물어보세요 — 누르면 바로 답해요</p>' +
+    '<div class="doc-sugs">' + docSuggestions().map(function (s) {
+      return '<button type="button" class="doc-sug" data-action="doc-ask" data-q="' + esc(s) + '">' + esc(s) + "</button>";
+    }).join("") + "</div>" +
+    '<label class="doc-label" for="docQ">주치의에게 상담하기</label>' +
+    '<textarea id="docQ" rows="3" placeholder="예: 점심에 파스타를 먹었어요. 저녁은 뭐가 좋을까요?"></textarea>' +
+    '<button type="button" class="pc-btn doc-go" data-action="doc-send">주치의에게 물어보기</button>' +
+    '<div id="docLog" aria-live="polite">' + docLog.map(docAnswerHtml).join("") + "</div></div>";
+}
+function askDoctor(q) {
+  q = String(q || "").trim();
+  if (!q) return;
+  docLog.unshift(doctorAnswer(q));
+  if (docLog.length > 8) docLog.pop();
+  var log = document.getElementById("docLog");
+  if (log) log.innerHTML = docLog.map(docAnswerHtml).join("");
+  var first = log && log.firstChild;
+  if (first && first.scrollIntoView) first.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* ---------- 02 식단 사진 판정 ---------- */
+var shotPhoto = null, shotBusy = false, shotPct = 0, shotMsg = "";
+function loadShotMenu() { try { return localStorage.getItem("palchejil-photo-menu") || ""; } catch (e) { return ""; } }
+function saveShotMenu(t) { try { localStorage.setItem("palchejil-photo-menu", t); } catch (e) {} }
+function withTesseract(go, fail) {
+  if (window.Tesseract) return go();
+  var sc = document.createElement("script");
+  sc.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+  sc.onload = go;
+  sc.onerror = function () { fail("사진 읽기 도구를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요."); };
+  document.head.appendChild(sc);
+}
+var MENU_TAIL = /(밥|국|탕|찌개|볶음|조림|무침|구이|김치|전|찜|죽|면|샐러드|튀김|나물|우유|주스|빵|떡|까스|스테이크|카레|피자|파스타|스프|수프|과일|요거트|쌈|장아찌|절임|말이|버거|만두|강정|떡볶이|소시지)$/;
+// 사진 속 글자에서 메뉴 이름만 골라내기
+function shotTextToMenu(lines) {
+  var cid = state.cid, out = [], unknown = [];
+  lines.forEach(function (raw) {
+    var codes = [];
+    var t = String(raw).replace(/[\(（]([\d\s.,·]+)[\)）]?/g, function (m, g) { g.split(/[^\d]+/).forEach(function (n) { if (n && +n >= 1 && +n <= 19) codes.push(n); }); return " "; });
+    t = t.replace(/\d+(\.\d+)?\s*(kcal|g|mg|%)/gi, " ").replace(/[^가-힣\s\/&,·]/g, " ");
+    OCR_FIX.forEach(function (f) { t = t.replace(f[0], f[1]); });
+    t.split(/[\s,·\/&]+/).forEach(function (tok) {
+      if (OCR_SKIP.test(tok) || /^[월화수목금토일](요일)?$/.test(tok)) return;
+      if (tok.length < 2) { if (ingredientMap(cid)[tok] && out.indexOf(tok) < 0) out.push(tok); return; }
+      var j = judgeDish(tok, [], cid);
+      if (j.chips.length || MENU_TAIL.test(tok)) { if (out.indexOf(tok) < 0) out.push(tok); }
+      else if (unknown.indexOf(tok) < 0) unknown.push(tok);
+    });
+  });
+  return { menu: out, unknown: unknown.slice(0, 12) };
+}
+function renderPhoto() {
+  var box = document.getElementById("photoBody");
+  if (!box) return;
+  var text = loadShotMenu();
+  var dishes = text.split(/\n/).map(parseMenuLine).filter(Boolean).map(function (it) { return judgeDish(it.name, it.codes, state.cid); });
+  var top = '<input type="file" id="shotCam" accept="image/*" capture="environment" class="pc-file" tabindex="-1" aria-hidden="true">' +
+    '<input type="file" id="shotAlbum" accept="image/*" class="pc-file" tabindex="-1" aria-hidden="true">' +
+    '<div class="shot-btns"><button type="button" class="shot-btn main" data-action="shot-cam"' + (shotBusy ? " disabled" : "") + ">사진 찍기·올리기</button>" +
+    '<button type="button" class="shot-btn" data-action="shot-album"' + (shotBusy ? " disabled" : "") + ">앨범에서 고르기</button></div>";
+  var mid = "";
+  if (shotPhoto) mid += '<div class="pc-photo-prev"><img src="' + esc(shotPhoto.url) + '" alt="고른 식단 사진"></div>';
+  if (shotBusy) mid += '<div class="pc-prog"><progress id="shotProg" max="100" value="' + shotPct + '"></progress><span id="shotPct">' + shotPct + "%</span></div>";
+  if (shotMsg) mid += '<p class="pc-hint" id="shotMsg" aria-live="polite">' + esc(shotMsg) + "</p>";
+  var verdict = dishes.length
+    ? mealSummaryHtml({ dishes: dishes }, "이 식단은", "식단") + judgedGroupsHtml(dishes)
+    : '<div class="empty"><p class="big">사진을 올리면 여기서 나눠 줘요</p><p>메뉴판·급식표처럼 메뉴 이름이 글자로 보이는 사진을 읽어요. 메뉴를 직접 적어도 돼요.</p></div>';
+  box.innerHTML = top + mid +
+    '<details class="pc-edit shot-edit"' + (!dishes.length && !shotPhoto ? "" : "") + '><summary>메뉴 직접 적기 · 고치기</summary>' +
+    '<div class="pc-box"><label>메뉴 <span class="pc-faint" style="font-size:12.5px">한 줄에 하나씩 · 알레르기 번호는 괄호로</span>' +
+    '<textarea id="shotMenu" rows="6" placeholder="쌀밥&#10;소고기시래기된장국(5.6.16)&#10;배추김치(9)">' + esc(text) + "</textarea></label>" +
+    '<div class="pc-btns"><button type="button" class="pc-btn" data-action="shot-judge">이 메뉴로 판정하기</button>' +
+    (text ? '<button type="button" class="pc-btn ghost" data-action="shot-clear">지우기</button>' : "") + "</div></div></details>" +
+    '<div class="shot-verdict">' + verdict + "</div>";
+}
+function startShotOcr(file) {
+  if (shotBusy) return;
+  if (shotPhoto) URL.revokeObjectURL(shotPhoto.url);
+  shotPhoto = { file: file, url: URL.createObjectURL(file) };
+  shotBusy = true; shotPct = 2; shotMsg = "사진을 올렸어요. 메뉴 글자를 읽는 중이에요… (처음에는 30초쯤 걸려요)";
+  renderPhoto();
+  var setPct = function (p) {
+    shotPct = Math.max(shotPct, Math.min(100, Math.round(p)));
+    var pr = document.getElementById("shotProg"), sp = document.getElementById("shotPct");
+    if (pr) pr.value = shotPct; if (sp) sp.textContent = shotPct + "%";
+  };
+  var fail = function (t) { shotBusy = false; shotPct = 0; shotMsg = t; renderPhoto(); };
+  withTesseract(function () {
+    prepMenuPhoto(file).then(function (img) {
+      setPct(8);
+      return window.Tesseract.recognize(img, "kor", {
+        logger: function (m) {
+          if (!m || typeof m.progress !== "number") return;
+          if (m.status === "recognizing text") setPct(40 + m.progress * 60);
+          else if (/language|traineddata/.test(m.status || "")) setPct(10 + m.progress * 25);
+        }
+      });
+    }).then(function (r) {
+      var data = (r && r.data) || {};
+      var lines = (data.lines || []).map(function (l) { return l.text; });
+      if (!lines.length && data.text) lines = data.text.split(/\n/);
+      var res = shotTextToMenu(lines);
+      shotBusy = false; shotPct = 0;
+      if (res.menu.length) {
+        saveShotMenu(res.menu.join("\n"));
+        if (shotPhoto) { URL.revokeObjectURL(shotPhoto.url); shotPhoto = null; }
+        shotMsg = "메뉴 " + res.menu.length + "개를 읽었어요. 틀린 이름은 「메뉴 직접 적기 · 고치기」에서 고칠 수 있어요.";
+        renderPhoto();
+        var v = document.querySelector(".shot-verdict"); if (v && v.scrollIntoView) v.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        fail("사진에서 메뉴 이름을 찾지 못했어요. 음식만 찍힌 사진은 글자가 없어서 알아보기 어려워요. 메뉴판이나 식단표를 찍거나, 메뉴를 직접 적어 주세요.");
+      }
+    }).catch(function () { fail("사진을 읽지 못했어요. 다시 올리거나 메뉴를 직접 적어 주세요."); });
+  }, fail);
+}
+
+/* ---------- 03 학교 급식(나이스 공개 급식) ---------- */
+var NEIS = "https://open.neis.go.kr/hub/";
+var neisLoaded = {}, neisBusy = false, neisMsg = "", schoolHits = null;
+function neisGet(path, params) {
+  var qs = Object.keys(params).map(function (k) { return k + "=" + encodeURIComponent(params[k]); }).join("&");
+  return fetch(NEIS + path + "?Type=json&pIndex=1&pSize=5&" + qs).then(function (r) {
+    if (!r.ok) throw new Error("http");
+    return r.json();
+  }).then(function (j) {
+    var body = j[path];
+    if (!body) return [];
+    var rows = [];
+    body.forEach(function (part) { if (part.row) rows = rows.concat(part.row); });
+    return rows;
+  });
+}
+function searchSchool(name) {
+  name = String(name || "").trim();
+  if (name.length < 2) { neisMsg = "학교 이름을 두 글자 넘게 적어 주세요."; renderMeals(); return; }
+  neisBusy = true; neisMsg = "학교를 찾는 중이에요…"; renderMeals();
+  neisGet("schoolInfo", { SCHUL_NM: name }).then(function (rows) {
+    neisBusy = false;
+    schoolHits = rows.map(function (r) { return { atpt: r.ATPT_OFCDC_SC_CODE, code: r.SD_SCHUL_CODE, name: r.SCHUL_NM, area: (r.ORG_RDNMA || r.LCTN_SC_NM || "").split(" ").slice(0, 2).join(" ") }; });
+    neisMsg = schoolHits.length ? "우리 학교를 눌러 주세요." + (schoolHits.length >= 5 ? " (5곳까지만 보여요. 안 보이면 이름을 더 길게 적어 주세요.)" : "") : "그 이름의 학교를 찾지 못했어요. 이름을 다시 확인해 주세요.";
+    renderMeals();
+  }).catch(function () { neisBusy = false; neisMsg = "나이스에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요."; renderMeals(); });
+}
+function ymd(iso) { return iso.replace(/-/g, ""); }
+function cleanNeisDish(s) {
+  var it = parseMenuLine(String(s).replace(/<[^>]+>/g, "").replace(/[*#@&]+/g, " ").replace(/\s+/g, " "));
+  if (!it) return null;
+  it.name = it.name.replace(/[\(（][^)）]*[\)）]/g, "").replace(/\s+/g, " ").trim();
+  return it.name ? it : null;
+}
+// 나이스는 인증키 없이 한 번에 5건까지라 5일씩 나눠서 불러와요
+function loadNeisMonth(ym, force) {
+  var sc = schoolInfo();
+  if (!sc || neisBusy) return;
+  if (neisLoaded[sc.code + ym] && !force) return;
+  neisLoaded[sc.code + ym] = true;
+  neisBusy = true; neisMsg = Number(ym.slice(5, 7)) + "월 급식을 불러오는 중이에요…"; renderMeals();
+  var y = Number(ym.slice(0, 4)), m = Number(ym.slice(5, 7)), last = new Date(y, m, 0).getDate(), jobs = [];
+  for (var d = 1; d <= last; d += 5) {
+    var from = ym + "-" + String(d).padStart(2, "0"), to = ym + "-" + String(Math.min(last, d + 4)).padStart(2, "0");
+    jobs.push(neisGet("mealServiceDietInfo", { ATPT_OFCDC_SC_CODE: sc.atpt, SD_SCHUL_CODE: sc.code, MMEAL_SC_CODE: 2, MLSV_FROM_YMD: ymd(from), MLSV_TO_YMD: ymd(to) }));
+  }
+  Promise.all(jobs).then(function (parts) {
+    var rows = [].concat.apply([], parts), got = {};
+    rows.forEach(function (r) {
+      var iso = r.MLSV_YMD.slice(0, 4) + "-" + r.MLSV_YMD.slice(4, 6) + "-" + r.MLSV_YMD.slice(6, 8);
+      var items = String(r.DDISH_NM || "").split(/<br\s*\/?>/i).map(cleanNeisDish).filter(Boolean);
+      if (!items.length) return;
+      var kcal = parseFloat(String(r.CAL_INFO || "").replace(/[^\d.]/g, ""));
+      got[iso] = { date: iso, items: items, kcal: isNaN(kcal) ? null : kcal, src: "neis" };
+    });
+    var keys = Object.keys(got);
+    var list = loadMyMeals().filter(function (x) { return !got[x.date] && !(x.src === "neis" && x.date.slice(0, 7) === ym); });
+    keys.forEach(function (k) { list.push(got[k]); });
+    saveMyMeals(list);
+    neisBusy = false;
+    neisMsg = keys.length ? shortSchool(sc.name) + " " + m + "월 급식 " + keys.length + "일치를 불러왔어요." : m + "월에는 나이스에 올라온 급식이 아직 없어요.";
+    if (keys.length && !state.mealDate) { keys.sort(); state.mealDate = keys.filter(function (k) { return k >= todayIso(); })[0] || keys[keys.length - 1]; }
+    renderMeals();
+  }).catch(function () {
+    neisBusy = false; neisLoaded[sc.code + ym] = false;
+    neisMsg = "급식을 불러오지 못했어요. 인터넷 연결을 확인하고 「급식 새로고침」을 눌러 주세요."; renderMeals();
+  });
+}
+function schoolFormHtml() {
+  var sc = schoolInfo();
+  var html = '<div class="pc-box">';
+  if (sc) {
+    html += '<p class="school-now"><b>' + esc(sc.name) + "</b>" + (sc.area ? ' <span class="pc-faint">' + esc(sc.area) + "</span>" : "") + "</p>" +
+      '<div class="pc-btns"><button type="button" class="pc-btn ghost" data-action="school-change">다른 학교 고르기</button></div>';
+  } else {
+    html += '<label>학교 이름 <input id="schoolName" placeholder="예: ○○초, ○○중학교" enterkeyhint="search"></label>' +
+      '<div class="pc-btns"><button type="button" class="pc-btn" data-action="school-search"' + (neisBusy ? " disabled" : "") + ">학교 찾기</button></div>";
+    if (schoolHits && schoolHits.length) html += '<div class="school-hits">' + schoolHits.map(function (h, i) {
+      return '<button type="button" class="school-hit" data-action="school-pick" data-i="' + i + '"><b>' + esc(h.name) + "</b><span>" + esc(h.area) + "</span></button>";
+    }).join("") + "</div>";
+    html += '<p class="pc-hint pc-faint">나이스(교육청 공개 급식)에서 학교 중식 식단을 날짜별로 불러와요.</p>';
+  }
+  if (neisMsg) html += '<p class="pc-hint" aria-live="polite">' + esc(neisMsg) + "</p>";
+  return html + "</div>";
+}
+
+/* ---------- 04 설명지 생활 안내 ---------- */
+function lifeGuideHtml() {
+  var cid = state.cid, cn = constInfo(cid).name;
+  var life = DATA.charts[cid].filter(function (c) { return c.cat === "생활 활동"; });
+  var drinks = DATA.charts[cid].filter(function (c) { return c.cat === "음료·차"; });
+  if (!life.length && !drinks.length) return "";
+  function row(title, items) {
+    if (!items.length) return "";
+    return '<p class="lg-cap">' + title + '</p><div class="chips">' + items.map(function (c) { return chipHtml(c.name, c.tier, c.note); }).join("") + "</div>";
+  }
+  var sorted = function (a) { return a.slice().sort(function (x, y) { return TIER_ORDER[x.tier] - TIER_ORDER[y.tier]; }); };
+  var fam = DATA.familyInfo["차"];
+  return '<div class="card life-guide"><p class="lg-title">설명지 생활 안내 <span>음식 표와 함께 보세요</span></p>' +
+    row("목욕·운동·생활", sorted(life)) + row("물·차·음료", sorted(drinks)) +
+    (fam && fam.desc ? '<p class="lg-note">' + esc(fam.desc) + "</p>" : "") +
+    '<p class="lg-note">' + esc(cn) + "체질 섭생표의 생활 항목을 등급 순서로 모았어요.</p></div>";
 }
 
 /* ---------- 화면 ---------- */
 function footerHtml() {
   return "<footer><p style=\"margin:0\">음식 등급 출처: 권도원 박사의 8체질의학에 근거한 「8체질 섭생표」 (2023.10.11 개정) · " +
     '<a href="http://www.ecmed.org/etc/ecmedtable.php" target="_blank" rel="noreferrer">ecmed.org</a>' +
-    ". 직장 식단은 직접 넣은 메뉴 이름을 기준으로 판정해요.</p>" +
+    ". 급식·직장 식단과 사진 판정은 메뉴 이름을 기준으로 판정하고, 주치의 답은 섭생표 등급과 체크한 몸 상태로 만들어요.</p>" +
     '<p style="margin:4px 0 0">' +
     "구체적인 음식과 급식 메뉴는 주재료와 국물·양념·토핑·알레르기 번호 기준 추정 판정이고, " +
     "목양 외 체질의 부분 등급은 재료를 섭생표 등급으로 환산한 추정이에요. 이 파일은 섭생표 안내를 돕는 도구이며, 진단이나 치료를 대신하지 않아요.</p></footer>";
@@ -1190,21 +1790,17 @@ function renderMain() {
     '" placeholder="예: 파스타, 오일 파스타, 김치찌개, ㅅㄱㄱ">' +
     '<button type="button" class="clear" data-action="clear-search" aria-label="검색어 지우기">✕</button></div>' +
     '<div class="quick">' + quick + "</div></div></header>" +
-    "<main>" +
-    '<nav class="nav" id="quickNav" aria-label="바로 가기 메뉴">' +
-    '<button type="button" data-action="goto" data-target="sec-meals"><span class="num">01</span>직장 식단표<br>월별로 보기</button>' +
-    '<button type="button" data-action="goto" data-target="sec-list"><span class="num">02</span>음식<br>분류표</button>' +
-    '<button type="button" data-action="goto" data-target="sec-personal"><span class="num">03</span>내 몸 맞춤<br>식탁</button></nav>' +
+    "<main>" + homeGridHtml() +
     '<section class="results" id="searchResults" aria-live="polite"></section>' +
-    '<div class="sec-title" id="sec-meals"><h2>직장 식단표' + (myPlace() ? " · " + esc(myPlace()) : "") + '</h2><p>직장 식단표를 한 달치 넣어 두고, 날마다 해로운 재료가 든 메뉴를 미리 확인하세요.</p></div>' +
-    '<div id="mealBody"></div>' +
-    '<div class="sec-title" id="sec-list"><h2>음식 분류표</h2><p>매우 유익부터 아주 해로움까지 순서대로 보고, 형광펜 색은 대표 영양소예요. 음식을 누르면 검색으로 자세히 보여줘요.</p></div>' +
-    '<div id="classificationBody"></div>' +
-    '<div class="sec-title" id="sec-personal"><h2>내 몸 맞춤 식탁</h2><p>당뇨·고혈압·관절·갱년기처럼 지금 몸 상태를 체크하면, 체질 등급에 겹쳐서 재료와 메뉴를 골라줘요.</p></div>' +
-    '<div id="personalBody"></div>' +
+    sections().map(function (sec) {
+      var body = { "sec-doctor": "doctorBody", "sec-photo": "photoBody", "sec-meals": "mealBody", "sec-list": "classificationBody", "sec-personal": "personalBody" }[sec.id];
+      return '<section class="sec-wrap">' + secHeadHtml(sec) + '<div id="' + body + '"></div>' + (sec.id === "sec-list" ? lifeGuideHtml() : "") + "</section>";
+    }).join("") +
     footerHtml() +
     "</main>";
   renderSearch();
+  renderDoctor();
+  renderPhoto();
   renderMeals();
   renderClassification();
   renderPersonal();
@@ -1232,7 +1828,7 @@ function analyzeMonth() {
   saveMyMeals(list2);
   keys.sort(); state.mealDate = keys.filter(function (k) { return k >= todayIso(); })[0] || keys[0];
   mealTab = "month";
-  var h2b = document.querySelector("#sec-meals h2"); if (h2b) h2b.textContent = "직장 식단표" + (pl.trim() ? " · " + pl.trim() : "");
+  setMealTitle();
   renderMeals();
   var mh = document.querySelector(".meal-head"); if (mh && mh.scrollIntoView) mh.scrollIntoView({ behavior: "smooth", block: "start" });
   return keys.length;
@@ -1318,6 +1914,11 @@ document.addEventListener("click", function (e) {
     var idx = day ? days.indexOf(day) : -1;
     var next = days[idx + (action === "meal-next" ? 1 : -1)];
     if (next) { state.mealDate = next.date; renderMeals(); }
+    else if (action === "meal-next" && schoolInfo() && day) {
+      var nm = new Date(Number(day.date.slice(0, 4)), Number(day.date.slice(5, 7)), 1);
+      state.mealDate = nm.getFullYear() + "-" + String(nm.getMonth() + 1).padStart(2, "0") + "-01";
+      loadNeisMonth(state.mealDate.slice(0, 7));
+    }
   } else if (action === "pc-tab") {
     mealTab = btn.getAttribute("data-tab"); renderMeals();
   } else if (action === "pc-photo") {
@@ -1335,8 +1936,7 @@ document.addEventListener("click", function (e) {
     if (items.length) list.push({ date: date, items: items });
     saveMyMeals(list);
     state.mealDate = date;
-    var h2 = document.querySelector("#sec-meals h2");
-    if (h2) h2.textContent = "직장 식단표" + (place.trim() ? " · " + place.trim() : "");
+    setMealTitle();
     renderMeals();
   } else if (action === "my-delete") {
     var d0 = state.mealDate;
@@ -1355,11 +1955,47 @@ document.addEventListener("click", function (e) {
     try { localStorage.setItem("palchejil-site-conditions", JSON.stringify(state.conditions)); } catch (err) { /* 무시 */ }
     renderPersonal();
     renderSearch();
+    var bn = document.querySelector(".cond-banner"); if (bn) bn.outerHTML = condBannerHtml();
+  } else if (action === "doc-ask") {
+    askDoctor(btn.getAttribute("data-q"));
+  } else if (action === "doc-send") {
+    var qa = document.getElementById("docQ");
+    if (qa && qa.value.trim()) { askDoctor(qa.value); qa.value = ""; qa.blur(); }
+  } else if (action === "shot-cam" || action === "shot-album") {
+    var si = document.getElementById(action === "shot-cam" ? "shotCam" : "shotAlbum"); if (si) si.click();
+  } else if (action === "shot-judge") {
+    saveShotMenu(((document.getElementById("shotMenu") || {}).value || "").trim());
+    shotMsg = ""; renderPhoto();
+    var sv = document.querySelector(".shot-verdict"); if (sv && sv.scrollIntoView) sv.scrollIntoView({ behavior: "smooth", block: "start" });
+  } else if (action === "shot-clear") {
+    saveShotMenu(""); shotMsg = ""; renderPhoto();
+  } else if (action === "school-search") {
+    searchSchool((document.getElementById("schoolName") || {}).value);
+  } else if (action === "school-pick") {
+    var h = schoolHits && schoolHits[+btn.getAttribute("data-i")];
+    if (h) {
+      try { localStorage.setItem("palchejil-school", JSON.stringify(h)); } catch (err) {}
+      schoolHits = null; neisMsg = ""; state.mealDate = null; mealTab = "school";
+      setMealTitle(); loadNeisMonth(todayIso().slice(0, 7), true);
+    }
+  } else if (action === "school-change") {
+    try { localStorage.removeItem("palchejil-school"); } catch (err) {}
+    saveMyMeals(loadMyMeals().filter(function (m) { return m.src !== "neis"; }));
+    neisMsg = ""; schoolHits = null; state.mealDate = null; setMealTitle(); renderMeals();
+  } else if (action === "neis-refresh") {
+    loadNeisMonth((state.mealDate || todayIso()).slice(0, 7), true);
+  } else if (action === "clear-conditions") {
+    state.conditions = [];
+    try { localStorage.setItem("palchejil-site-conditions", "[]"); } catch (err) {}
+    renderPersonal(); renderDoctor(); renderSearch();
   } else if (action === "scroll-top") {
     window.scrollTo({ top: 0, behavior: "smooth" });
   } else if (action === "scroll-bottom") {
     window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
   }
+});
+document.addEventListener("keydown", function (e) {
+  if (e.target.id === "schoolName" && e.key === "Enter") { e.preventDefault(); searchSchool(e.target.value); }
 });
 document.addEventListener("input", function (e) {
   if (e.target.id === "myPlace") { try { localStorage.setItem("palchejil-my-place", e.target.value.trim()); } catch (err) {} }
@@ -1373,6 +2009,11 @@ document.addEventListener("input", function (e) {
   }
 });
 document.addEventListener("change", function (e) {
+  if ((e.target.id === "shotCam" || e.target.id === "shotAlbum") && e.target.files && e.target.files[0]) {
+    var sf = e.target.files[0]; e.target.value = "";
+    startShotOcr(sf);
+    return;
+  }
   if (e.target.id === "menuPhoto" && e.target.files && e.target.files[0]) {
     if (ocrBusy) return;
     if (ocrPhoto) URL.revokeObjectURL(ocrPhoto.url);
@@ -1388,6 +2029,11 @@ document.addEventListener("change", function (e) {
     var ms0 = loadMonthStore();
     var ta0 = document.getElementById("myMonthMenu");
     saveMonthStore(e.target.value, ta0 ? ta0.value : (ms0 && ms0.text) || "");
+  }
+  if (e.target.id === "mealDate" && schoolInfo() && e.target.value) {
+    state.mealDate = e.target.value;
+    var lm = e.target.value.slice(0, 7);
+    if (!neisLoaded[schoolInfo().code + lm]) { loadNeisMonth(lm); return; }
   }
   if (e.target.id === "mealDate") {
     var days = mealDays();
@@ -1407,6 +2053,6 @@ document.addEventListener("change", function (e) {
 </script>
 <script src="shell.js?v=6"></script>
 <script src="press.js?v=6"></script>
-<script src="sync.js?v=6" data-app="palchejil" data-keys="palchejil-site-conditions,palchejil-my-meals,palchejil-my-place,palchejil-my-month,palchejil-my-cid"></script>
+<script src="sync.js?v=6" data-app="palchejil" data-keys="palchejil-site-conditions,palchejil-my-meals,palchejil-my-place,palchejil-my-month,palchejil-my-cid,palchejil-school,palchejil-photo-menu"></script>
 </body>
 </html>
