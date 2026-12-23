@@ -596,6 +596,10 @@ function judgeDish(name, codes, cid) {
         main.push(map[k]);
       });
   }
+  if (!exact && !chips.length && /밥$/.test(nn)) {
+    var rice = ingredientMap(cid)["쌀"];
+    if (rice) { chips.push({ label: "쌀", tier: rice, estimated: true }); main.push(rice); }
+  }
   var map2 = ingredientMap(cid);
   codes.forEach(function (c) {
     var a = DATA.allergens[c];
@@ -959,7 +963,7 @@ function renderMeals() {
     return;
   }
   state.mealDate = day.date;
-  var idx = days.indexOf(day);
+  var idx = -1; days.forEach(function (d, i) { if (d.date === day.date) idx = i; });
   var today = todayIso();
   var tomorrow = addDays(today, 1);
   var subject = day.date === today ? "오늘은" : day.date === tomorrow ? "내일은" : "이 날은";
@@ -1123,7 +1127,7 @@ function recommend(condIds, opts) {
     if (dish.parts.some(function (p) { return TIER_ORDER[p.tier] >= 3; })) return;
     if (opts.exclude && opts.exclude.indexOf(dish.name) >= 0) return;
     if (opts.light && HEAVY.test(dish.name)) return;
-    if (opts.meal && /빵·간식|차·음료/.test(dish.cat)) return;
+    if (opts.meal && /빵·간식|차·음료|반찬·김치/.test(dish.cat)) return;
     var text = [dish.name].concat(dish.parts.map(function (p) { return p.label + " " + p.desc; })).join(" ");
     var good = matchesAny(text, goodRules);
     var notes = conditionDishNotes(dish);
@@ -1137,11 +1141,13 @@ function recommend(condIds, opts) {
   dishes.sort(function (a, b) { return b.score - a.score; });
   var picked = [];
   var usedFamily = {};
+  var usedCat = {};
   dishes.forEach(function (d) {
     if (picked.length >= 6) return;
     var fam = d.dish.family || d.dish.cat;
-    if (usedFamily[fam]) return;
+    if (usedFamily[fam] || (opts.meal && (usedCat[d.dish.cat] || 0) >= 1 && picked.length < 3)) return;
     usedFamily[fam] = true;
+    usedCat[d.dish.cat] = (usedCat[d.dish.cat] || 0) + 1;
     picked.push(d);
   });
   var tips = [];
@@ -1768,8 +1774,8 @@ function renderPicker() {
     '<div class="badges" aria-hidden="true">' + badges + "</div></div></header>" +
     "<main>" +
     '<section class="note" aria-label="사용 안내"><h2>이렇게 써 보세요</h2>' +
-    "<p>내 체질을 고르면 음식 검색, 음식 분류표, 직장 식단표, 내 몸 맞춤 식탁을 쓸 수 있어요. " +
-    "직장의 월별 식단표를 넣으면 날마다 내 체질에 맞춰 나눠 줘요.</p></section>" +
+    "<p>내 체질을 고르면 주치의 상담, 식단 사진 판정, 급식 날짜별 보기, 음식 분류표, 내 몸 맞춤 식탁을 쓸 수 있어요. " +
+    "학교를 고르거나 식단표를 넣으면 날마다 내 체질에 맞춰 나눠 줘요.</p></section>" +
     '<div class="const-grid">' + cards + "</div>" +
     '<p class="source">음식 등급은 권도원 박사의 8체질의학에 근거한 「8체질 섭생표」(ecmed.org, 2023.10.11 개정)를 따라요.</p>' +
     "</main>";
@@ -1911,7 +1917,7 @@ document.addEventListener("click", function (e) {
   } else if (action === "meal-prev" || action === "meal-next") {
     var days = mealDays();
     var day = selectedMeal();
-    var idx = day ? days.indexOf(day) : -1;
+    var idx = -1; if (day) days.forEach(function (d, i) { if (d.date === day.date) idx = i; });
     var next = days[idx + (action === "meal-next" ? 1 : -1)];
     if (next) { state.mealDate = next.date; renderMeals(); }
     else if (action === "meal-next" && schoolInfo() && day) {
