@@ -208,6 +208,8 @@ footer a{color:inherit;font-weight:700}
 #docQ{width:100%;border:2px solid transparent;background:var(--fill,#EDF0EC);border-radius:18px;padding:14px 16px;font:inherit;font-size:16px;font-weight:600;line-height:1.5;color:var(--ink,#101A15);resize:vertical}
 #docQ:focus{outline:0;border-color:var(--ink,#101A15);background:#fff}
 .doc-go{width:100%;min-height:52px;margin-top:10px;font-size:16px}
+.doc-quick{width:100%;min-height:46px;margin-top:8px;border-radius:18px;font-size:15px;font-weight:800;box-shadow:inset 0 0 0 2px var(--ink,#101A15)}
+.doc-hint{font-size:12.5px;font-weight:600;line-height:1.55;color:var(--sub,#525E57);margin:8px 2px 0}
 .doc-turn{margin-top:20px}
 .doc-q{margin:0 0 10px auto;max-width:88%;width:fit-content;background:var(--ink,#101A15);color:#fff;border-radius:20px 20px 6px 20px;padding:11px 15px;font-size:15px;font-weight:700;line-height:1.45}
 .doc-a{background:#F4F1FC;border-radius:6px 22px 22px 22px;padding:16px}
@@ -1548,14 +1550,35 @@ function renderDoctor() {
   var box = document.getElementById("doctorBody");
   if (!box) return;
   box.innerHTML = '<div class="card doc-card">' + condBannerHtml() +
-    '<p class="doc-cap">이렇게 물어보세요 — 누르면 바로 답해요</p>' +
+    '<p class="doc-cap">이렇게 물어보세요 — 누르면 Claude가 답해요</p>' +
     '<div class="doc-sugs">' + docSuggestions().map(function (s) {
-      return '<button type="button" class="doc-sug" data-action="doc-ask" data-q="' + esc(s) + '">' + esc(s) + "</button>";
+      return '<button type="button" class="doc-sug" data-action="doc-claude" data-q="' + esc(s) + '">' + esc(s) + "</button>";
     }).join("") + "</div>" +
     '<label class="doc-label" for="docQ">주치의에게 상담하기</label>' +
     '<textarea id="docQ" rows="3" placeholder="예: 점심에 파스타를 먹었어요. 저녁은 뭐가 좋을까요?"></textarea>' +
-    '<button type="button" class="pc-btn doc-go" data-action="doc-send">주치의에게 물어보기</button>' +
+    '<button type="button" class="pc-btn doc-go" data-action="doc-claude">Claude 주치의에게 물어보기 ↗</button>' +
+    '<button type="button" class="doc-quick" data-action="doc-send">앱에서 바로 간단히 보기</button>' +
+    '<p class="doc-hint">Claude 주치의는 새 창에서 열려요. Claude에 로그인한 내 계정의 사용량으로 답하고, 체질과 05 몸 체크를 같이 넘겨요.</p>' +
     '<div id="docLog" aria-live="polite">' + docLog.map(docAnswerHtml).join("") + "</div></div>";
+}
+// Claude 주치의 페이지(Claude가 섭생표를 보고 답함). 주소 끝에 체질·몸 체크·질문을 붙여 넘겨요
+var CLAUDE_DOCTOR_URL = "https://claude.ai/artifact/GgSeGjieMMQs6eiE9uT8AA";
+function claudeDoctorLink(q) {
+  var h = "c-" + state.cid;
+  if (state.conditions.length) h += "-k-" + state.conditions.join("-");
+  q = String(q || "").trim();
+  if (q) {
+    var bytes = new TextEncoder().encode(q.slice(0, 300)), hex = "";
+    for (var i = 0; i < bytes.length; i++) hex += (bytes[i] < 16 ? "0" : "") + bytes[i].toString(16);
+    h += "-q-" + hex;
+  }
+  return CLAUDE_DOCTOR_URL + "#" + h;
+}
+function openClaudeDoctor(q) {
+  var url = claudeDoctorLink(q);
+  var w = null;
+  try { w = window.open(url, "_blank"); } catch (e) {}
+  if (!w) location.href = url;
 }
 function askDoctor(q) {
   q = String(q || "").trim();
@@ -1772,7 +1795,7 @@ function lifeGuideHtml() {
 function footerHtml() {
   return "<footer><p style=\"margin:0\">음식 등급 출처: 권도원 박사의 8체질의학에 근거한 「8체질 섭생표」 (2023.10.11 개정) · " +
     '<a href="http://www.ecmed.org/etc/ecmedtable.php" target="_blank" rel="noreferrer">ecmed.org</a>' +
-    ". 급식·직장 식단과 사진 판정은 메뉴 이름을 기준으로 판정하고, 주치의 답은 섭생표 등급과 체크한 몸 상태로 만들어요.</p>" +
+    ". 급식·직장 식단과 사진 판정은 메뉴 이름을 기준으로 판정하고, 주치의는 섭생표 등급과 체크한 몸 상태를 Claude에게 함께 보내 답을 받고, 「앱에서 바로 간단히 보기」는 앱 안에서 정해진 방식으로 답해요.</p>" +
     '<p style="margin:4px 0 0">' +
     "구체적인 음식과 급식 메뉴는 주재료와 국물·양념·토핑·알레르기 번호 기준 추정 판정이고, " +
     "목양 외 체질의 부분 등급은 재료를 섭생표 등급으로 환산한 추정이에요. 이 파일은 섭생표 안내를 돕는 도구이며, 진단이나 치료를 대신하지 않아요.</p></footer>";
@@ -1998,6 +2021,10 @@ document.addEventListener("click", function (e) {
     renderPersonal();
     renderSearch();
     var bn = document.querySelector(".cond-banner"); if (bn) bn.outerHTML = condBannerHtml();
+  } else if (action === "doc-claude") {
+    var qc = btn.getAttribute("data-q");
+    if (qc == null) { var ta = document.getElementById("docQ"); qc = ta ? ta.value : ""; }
+    openClaudeDoctor(qc);
   } else if (action === "doc-ask") {
     askDoctor(btn.getAttribute("data-q"));
   } else if (action === "doc-send") {

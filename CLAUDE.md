@@ -5,7 +5,7 @@ GitHub Pages로 공개되어 누구나 자기 기록을 넣어 쓸 수 있습니
 
 ## 들어 있는 것
 - index.html: 앱 모음 첫 화면
-- 팔체질_식단.html: 뮤즈판 구성(홈 카드 01~05). 01 나의 팔체질 주치의(AI 없이 섭생표·몸 체크로 답을 만드는 규칙형 상담), 02 식단 사진 판정(사진 글자 읽기 Tesseract.js), 03 급식 날짜별 보기(나이스 공개 급식 open.neis.go.kr, 인증키 없이 5건씩 / 한 달 식단표 사진 / 하루씩 입력), 04 음식 분류표 + 설명지 생활 안내, 05 내 몸 맞춤 식탁. 학교는 palchejil-school, 사진 판정 메뉴는 palchejil-photo-menu에 저장
+- 팔체질_식단.html: 뮤즈판 구성(홈 카드 01~05). 01 나의 팔체질 주치의(「Claude 주치의에게 물어보기」는 Claude 아티팩트 페이지 CLAUDE_DOCTOR_URL을 새 창으로 열고 주소 끝 #c-체질-k-몸체크-q-질문(UTF-8 16진수)으로 넘김. 그 페이지가 섭생표와 함께 Claude에게 물어 답함(보는 사람의 Claude 사용량). 「앱에서 바로 간단히 보기」는 AI 없는 규칙형 답), 02 식단 사진 판정(사진 글자 읽기 Tesseract.js), 03 급식 날짜별 보기(나이스 공개 급식 open.neis.go.kr, 인증키 없이 5건씩 / 한 달 식단표 사진 / 하루씩 입력), 04 음식 분류표 + 설명지 생활 안내, 05 내 몸 맞춤 식탁. 학교는 palchejil-school, 사진 판정 메뉴는 palchejil-photo-menu에 저장
 - 관리_스탬프_달력.html: 관리 종류별 스탬프 달력
 - 생활비_기록.html: 식비·뷰티 지출 기록
 - sync.js: 구글 로그인과 기록 동기화(Firebase 프로젝트 rosetta-life-apps). 각 앱 맨 아래 <script src="sync.js" data-app=... data-keys=...>로 붙어 있음
