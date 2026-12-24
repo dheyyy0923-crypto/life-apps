@@ -229,6 +229,8 @@ footer a{color:inherit;font-weight:700}
 .shot-btn:disabled{opacity:.45}
 .shot-edit{margin:4px 0 14px}
 .shot-verdict{margin-top:4px}
+.shot-day{font-size:18px;font-weight:800;margin:4px 2px 10px}
+.shot-day span{display:inline-block;font-size:13px;font-weight:900;color:#fff;background:var(--oo);border-radius:999px;padding:2px 9px;margin-left:4px;vertical-align:2px}
 .refresh-btn{flex-shrink:0;background:var(--ink,#101A15);color:#fff;border-radius:16px;padding:0 16px;min-height:48px;font-size:15px;font-weight:800}
 .refresh-btn:disabled{opacity:.45}
 .school-now{font-size:17px;margin:0 0 4px}
@@ -1592,7 +1594,7 @@ function askDoctor(q) {
 }
 
 /* ---------- 02 식단 사진 판정 ---------- */
-var shotPhoto = null, shotBusy = false, shotPct = 0, shotMsg = "";
+var shotPhoto = null, shotBusy = false, shotPct = 0, shotMsg = "", shotMonth = false;
 function loadShotMenu() { try { return localStorage.getItem("palchejil-photo-menu") || ""; } catch (e) { return ""; } }
 function saveShotMenu(t) { try { localStorage.setItem("palchejil-photo-menu", t); } catch (e) {} }
 function withTesseract(go, fail) {
@@ -1614,7 +1616,7 @@ function shotTextToMenu(lines) {
     OCR_FIX.forEach(function (f) { t = t.replace(f[0], f[1]); });
     t.split(/[\s,·\/&]+/).forEach(function (tok) {
       if (OCR_SKIP.test(tok) || /^[월화수목금토일](요일)?$/.test(tok)) return;
-      if (tok.length < 2) { if (ingredientMap(cid)[tok] && out.indexOf(tok) < 0) out.push(tok); return; }
+      if (tok.length < 2) { if (/^[귤배무감김떡굴밤콩팥쌀]$/.test(tok) && ingredientMap(cid)[tok] && out.indexOf(tok) < 0) out.push(tok); return; }
       var j = judgeDish(tok, [], cid);
       if (j.chips.length || MENU_TAIL.test(tok)) { if (out.indexOf(tok) < 0) out.push(tok); }
       else if (unknown.indexOf(tok) < 0) unknown.push(tok);
@@ -1626,6 +1628,8 @@ function renderPhoto() {
   var box = document.getElementById("photoBody");
   if (!box) return;
   var text = loadShotMenu();
+  // 예전에 한 달 식단표를 통째로 읽어 둔 긴 목록은 비움(한 끼 식단이 아님)
+  if (text.split(/\n/).filter(Boolean).length > 20) { saveShotMenu(""); text = ""; }
   var dishes = text.split(/\n/).map(parseMenuLine).filter(Boolean).map(function (it) { return judgeDish(it.name, it.codes, state.cid); });
   var top = '<input type="file" id="shotCam" accept="image/*" capture="environment" class="pc-file" tabindex="-1" aria-hidden="true">' +
     '<input type="file" id="shotAlbum" accept="image/*" class="pc-file" tabindex="-1" aria-hidden="true">' +
@@ -1635,8 +1639,10 @@ function renderPhoto() {
   if (shotPhoto) mid += '<div class="pc-photo-prev"><img src="' + esc(shotPhoto.url) + '" alt="고른 식단 사진"></div>';
   if (shotBusy) mid += '<div class="pc-prog"><progress id="shotProg" max="100" value="' + shotPct + '"></progress><span id="shotPct">' + shotPct + "%</span></div>";
   if (shotMsg) mid += '<p class="pc-hint" id="shotMsg" aria-live="polite">' + esc(shotMsg) + "</p>";
+  if (shotMonth) mid += '<div class="pc-btns"><button type="button" class="pc-btn" data-action="goto" data-target="sec-meals">03 급식 날짜별 보기로 가기</button></div>';
   var verdict = dishes.length
-    ? mealSummaryHtml({ dishes: dishes }, "이 식단은", "식단") + judgedGroupsHtml(dishes)
+    ? (shotMonth ? '<p class="shot-day">' + esc(fmtDate(todayIso())) + ' <span>오늘 급식</span></p>' : "") +
+      mealSummaryHtml({ dishes: dishes }, shotMonth ? "오늘은" : "이 식단은", shotMonth ? "날" : "식단") + judgedGroupsHtml(dishes)
     : '<div class="empty"><p class="big">사진을 올리면 여기서 나눠 줘요</p><p>메뉴판·급식표처럼 메뉴 이름이 글자로 보이는 사진을 읽어요. 메뉴를 직접 적어도 돼요.</p></div>';
   box.innerHTML = top + mid +
     '<details class="pc-edit shot-edit"' + (!dishes.length && !shotPhoto ? "" : "") + '><summary>메뉴 직접 적기 · 고치기</summary>' +
@@ -1667,13 +1673,31 @@ function startShotOcr(file) {
           if (m.status === "recognizing text") setPct(40 + m.progress * 60);
           else if (/language|traineddata/.test(m.status || "")) setPct(10 + m.progress * 25);
         }
-      });
+      }, { text: true, blocks: true });
     }).then(function (r) {
-      var data = (r && r.data) || {};
-      var lines = (data.lines || []).map(function (l) { return l.text; });
+      var data = (r && r.data) || {}, words = [], lines = [];
+      (data.blocks || []).forEach(function (b) { (b.paragraphs || []).forEach(function (p) { (p.lines || []).forEach(function (l) { lines.push(l.text); (l.words || []).forEach(function (w) { words.push(w); }); }); }); });
+      if (!lines.length && data.lines) lines = data.lines.map(function (l) { return l.text; });
       if (!lines.length && data.text) lines = data.text.split(/\n/);
-      var res = shotTextToMenu(lines);
       shotBusy = false; shotPct = 0;
+      // 한 달 식단표 사진이면 메뉴를 전부 늘어놓지 않고 날짜별로 정리해서 오늘 것만 보여 줌
+      var month = words.length ? menuOcrToText(words, todayIso().slice(0, 7)) : { days: 0 };
+      if (month.days >= 3) {
+        var mkeys = saveMonthMenus(month.text, month.ym);
+        var today = todayIso(), tm = null;
+        loadMyMeals().forEach(function (m) { if (m.date === today) tm = m; });
+        saveShotMenu(tm ? tm.items.map(function (it) { return it.name + (it.codes && it.codes.length ? "(" + it.codes.join(".") + ")" : ""); }).join("\n") : "");
+        if (shotPhoto) { URL.revokeObjectURL(shotPhoto.url); shotPhoto = null; }
+        shotMonth = true;
+        shotMsg = "한 달 식단표라서 " + mkeys.length + "일치를 날짜별로 정리했어요. " +
+          (tm ? "여기에는 오늘 급식만 보여 드려요." : "오늘은 식단표에 급식이 없어요.") + " 다른 날은 03 「급식 날짜별 보기」에서 볼 수 있어요.";
+        state.mealDate = null; mealTab = "month"; setMealTitle(); renderMeals();
+        renderPhoto();
+        var v0 = document.getElementById("photoBody"); if (v0 && v0.scrollIntoView) v0.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      shotMonth = false;
+      var res = shotTextToMenu(lines);
       if (res.menu.length) {
         saveShotMenu(res.menu.join("\n"));
         if (shotPhoto) { URL.revokeObjectURL(shotPhoto.url); shotPhoto = null; }
@@ -1870,19 +1894,24 @@ function setQuery(name, scrollTop) {
 }
 
 // 한 달 메뉴 글을 날짜별로 저장하고 분석 화면 보여 주기
+// 한 달 메뉴 글을 날짜별 식단으로 저장(03 급식 날짜별 보기에서 씀). 저장한 날짜 목록을 돌려줌
+function saveMonthMenus(text, ym) {
+  saveMonthStore(ym, text);
+  var parsed = parseMonthText(text, ym);
+  var keys = Object.keys(parsed).filter(function (k) { return parsed[k].length; });
+  if (!keys.length) return [];
+  var list2 = loadMyMeals().filter(function (x) { return keys.indexOf(x.date) < 0; });
+  keys.forEach(function (k) { list2.push({ date: k, items: parsed[k] }); });
+  saveMyMeals(list2);
+  return keys.sort();
+}
 function analyzeMonth() {
   var pl = (document.getElementById("myPlace") || {}).value || "";
   try { localStorage.setItem("palchejil-my-place", pl.trim()); } catch (err) {}
   var ym2 = (document.getElementById("myMonth") || {}).value || todayIso().slice(0, 7);
   var text = (document.getElementById("myMonthMenu") || {}).value || "";
-  saveMonthStore(ym2, text);
-  var parsed = parseMonthText(text, ym2);
-  var keys = Object.keys(parsed).filter(function (k) { return parsed[k].length; });
+  var keys = saveMonthMenus(text, ym2);
   if (!keys.length) { setOcrMsg("날짜를 찾지 못했어요. 날짜(예: 12/1)를 한 줄에 쓰고 그 아래에 메뉴를 적어 주세요."); return 0; }
-  var list2 = loadMyMeals().filter(function (x) { return keys.indexOf(x.date) < 0; });
-  keys.forEach(function (k) { list2.push({ date: k, items: parsed[k] }); });
-  saveMyMeals(list2);
-  keys.sort();
   // 이번 달 식단표면 오늘 날짜로, 다른 달이면 그 달 첫 급식일로
   state.mealDate = keys.some(function (k) { return k.slice(0, 7) === todayIso().slice(0, 7); }) ? todayIso() : keys[0];
   mealTab = "month";
@@ -2034,10 +2063,10 @@ document.addEventListener("click", function (e) {
     var si = document.getElementById(action === "shot-cam" ? "shotCam" : "shotAlbum"); if (si) si.click();
   } else if (action === "shot-judge") {
     saveShotMenu(((document.getElementById("shotMenu") || {}).value || "").trim());
-    shotMsg = ""; renderPhoto();
+    shotMsg = ""; shotMonth = false; renderPhoto();
     var sv = document.querySelector(".shot-verdict"); if (sv && sv.scrollIntoView) sv.scrollIntoView({ behavior: "smooth", block: "start" });
   } else if (action === "shot-clear") {
-    saveShotMenu(""); shotMsg = ""; renderPhoto();
+    saveShotMenu(""); shotMsg = ""; shotMonth = false; renderPhoto();
   } else if (action === "school-search") {
     searchSchool((document.getElementById("schoolName") || {}).value);
   } else if (action === "school-pick") {
