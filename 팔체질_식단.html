@@ -105,7 +105,9 @@ main{max-width:760px;margin:0 auto;padding:20px 16px 110px}
 .meal-nav:disabled{opacity:.3}
 .meal-date{flex:1;text-align:center;min-width:0}
 .meal-date .d{font-size:18px;font-weight:800;line-height:1.3}
-.meal-date .today{font-size:14px;font-weight:900;color:var(--oo);margin-left:6px}
+.meal-date .today{display:inline-block;font-size:13px;font-weight:900;color:#fff;background:var(--oo);border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.meal-head.is-today .meal-date{background:var(--oo-bg);border-radius:16px;padding:6px 4px}
+.today-btn{flex-shrink:0;background:#fff;color:var(--ink,#101A15);border-radius:16px;padding:0 14px;min-height:48px;font-size:15px;font-weight:800;box-shadow:inset 0 0 0 2px var(--ink,#101A15)}
 .meal-date .meta{font-size:12px;font-weight:700;color:var(--dim)}
 .date-row{display:flex;align-items:center;gap:8px;margin-bottom:12px}
 .date-row label{flex:1;display:flex;align-items:center;gap:8px;background:var(--surface);border-radius:12px;padding:8px 12px;font-size:14px;font-weight:800}
@@ -877,13 +879,20 @@ function parseMonthText(text, ym) {
 function selectedMeal() {
   var days = mealDays();
   if (!days.length) return null;
+  var view = state.mealDate || todayIso();
   var found = null;
-  days.forEach(function (d) { if (d.date === state.mealDate) found = d; });
+  days.forEach(function (d) { if (d.date === view) found = d; });
   if (found) return found;
-  if (state.mealDate) for (var k = 0; k < days.length; k++) if (days[k].date >= state.mealDate) return days[k];
-  var today = todayIso();
-  for (var i = 0; i < days.length; i++) if (days[i].date >= today) return days[i];
+  // 오늘은 급식이 없어도 오늘 날짜를 보여 줌(renderMeals가 빈 날로 그림)
+  if (view === todayIso()) return null;
+  for (var k = 0; k < days.length; k++) if (days[k].date >= view) return days[k];
   return days[days.length - 1];
+}
+// 보고 있는 날짜 앞뒤 급식일
+function neighborMeals(days, cur) {
+  var prev = null, next = null;
+  days.forEach(function (d) { if (d.date < cur) prev = d; if (!next && d.date > cur) next = d; });
+  return { prev: prev, next: next };
 }
 function judgedHtml(d) {
   var sym = d.headline
@@ -956,15 +965,32 @@ function renderMeals() {
   var day = selectedMeal();
   var sc = schoolInfo();
   if (sc) setTimeout(function () { loadNeisMonth((state.mealDate || todayIso()).slice(0, 7)); }, 0);
+  var today = todayIso();
+  if (!day && days.length) {
+    // 오늘 급식이 없는 날: 오늘 날짜를 그대로 보여 주고 앞뒤 급식일로 옮겨 갈 수 있게
+    state.mealDate = today;
+    var nb0 = neighborMeals(days, today);
+    var loadingToday = sc && neisBusy;
+    box.innerHTML = mealFormHtml(null) + '<div class="meal-head is-today">' +
+      '<button type="button" class="meal-nav" data-action="meal-prev" aria-label="이전 급식일"' + (nb0.prev ? "" : " disabled") + ">‹</button>" +
+      '<div class="meal-date"><div class="d">' + esc(fmtDate(today)) + '<span class="today">오늘</span></div>' +
+      '<div class="meta">' + (loadingToday ? "급식을 불러오는 중이에요" : "급식 없는 날") + "</div></div>" +
+      '<button type="button" class="meal-nav" data-action="meal-next" aria-label="다음 급식일"' + (nb0.next || sc ? "" : " disabled") + ">›</button></div>" +
+      '<div class="date-row"><label>날짜 이동 <input type="date" id="mealDate" aria-label="급식 날짜 선택" value="' + esc(today) + '"></label>' +
+      (sc ? '<button type="button" class="refresh-btn" data-action="neis-refresh"' + (neisBusy ? " disabled" : "") + ">급식 새로고침</button>" : "") + "</div>" +
+      '<div class="empty"><p class="big">' + (loadingToday ? "오늘 급식을 불러오는 중이에요" : "오늘은 넣은 식단표에 급식이 없어요") + "</p><p>" +
+      (nb0.next ? "다음 급식은 " + esc(fmtDate(nb0.next.date)) + "이에요. " : "") +
+      (nb0.prev ? "지난 급식은 " + esc(fmtDate(nb0.prev.date)) + "이에요. " : "") + "‹ › 버튼으로 옮겨 볼 수 있어요.</p></div>";
+    return;
+  }
   if (!day) {
     box.innerHTML = mealFormHtml(null) + '<div class="empty"><p class="big">아직 넣은 식단이 없어요</p>' +
       "<p>" + (sc ? "급식을 불러오면 날마다 내 체질에 맞춰 먹어도 좋은 것·덜어 낼 것·피할 것을 나눠 줘요."
         : "학교를 고르거나 한 달 식단표 사진을 넣으면, 날마다 내 체질에 맞춰 먹어도 좋은 것·덜어 낼 것·피할 것을 나눠 줘요.") + "</p></div>";
     return;
   }
-  state.mealDate = day.date;
-  var idx = -1; days.forEach(function (d, i) { if (d.date === day.date) idx = i; });
-  var today = todayIso();
+  if (!neisBusy) state.mealDate = day.date;
+  var nb = neighborMeals(days, day.date);
   var tomorrow = addDays(today, 1);
   var subject = day.date === today ? "오늘은" : day.date === tomorrow ? "내일은" : "이 날은";
   var groups = judgedGroupsHtml(day.dishes);
@@ -972,16 +998,17 @@ function renderMeals() {
     return n + " " + DATA.allergens[n].name;
   }).join(" · ");
   box.innerHTML =
-    mealFormHtml(day) + '<div class="meal-head">' +
-    '<button type="button" class="meal-nav" data-action="meal-prev" aria-label="이전 급식일"' + (idx <= 0 ? " disabled" : "") + ">‹</button>" +
+    mealFormHtml(day) + '<div class="meal-head' + (day.date === today ? " is-today" : "") + '">' +
+    '<button type="button" class="meal-nav" data-action="meal-prev" aria-label="이전 급식일"' + (nb.prev || day.date > today ? "" : " disabled") + ">‹</button>" +
     '<div class="meal-date"><div class="d">' + esc(fmtDate(day.date)) +
     (day.date === today ? '<span class="today">오늘</span>' : "") +
     (day.date === tomorrow ? '<span class="today">내일</span>' : "") + "</div>" +
     '<div class="meta">중식' + (day.kcal ? " · " + day.kcal + "kcal" : "") + " · " +
     (day.source === "neis" ? "나이스 공개 급식" : (myPlace() ? esc(myPlace()) + " · " : "") + "직접 넣은 식단") + "</div></div>" +
-    '<button type="button" class="meal-nav" data-action="meal-next" aria-label="다음 급식일"' + (idx >= days.length - 1 && !sc ? " disabled" : "") + ">›</button></div>" +
+    '<button type="button" class="meal-nav" data-action="meal-next" aria-label="다음 급식일"' + (nb.next || sc || day.date < today ? "" : " disabled") + ">›</button></div>" +
     '<div class="date-row"><label>날짜 이동 <input type="date" id="mealDate" aria-label="급식 날짜 선택" value="' +
-    esc(day.date) + '"' + (sc ? "" : ' min="' + esc(days[0].date) + '" max="' + esc(days[days.length - 1].date) + '"') + "></label>" +
+    esc(day.date) + '"></label>' +
+    (day.date !== today ? '<button type="button" class="today-btn" data-action="meal-today">오늘로</button>' : "") +
     (sc ? '<button type="button" class="refresh-btn" data-action="neis-refresh"' + (neisBusy ? " disabled" : "") + ">급식 새로고침</button>" : "") + "</div>" +
     mealSummaryHtml(day, subject) + groups +
     '<p class="allergens">알레르기 번호: ' + esc(allergenText) + "</p>" +
@@ -1698,7 +1725,7 @@ function loadNeisMonth(ym, force) {
     saveMyMeals(list);
     neisBusy = false;
     neisMsg = keys.length ? shortSchool(sc.name) + " " + m + "월 급식 " + keys.length + "일치를 불러왔어요." : m + "월에는 나이스에 올라온 급식이 아직 없어요.";
-    if (keys.length && !state.mealDate) { keys.sort(); state.mealDate = keys.filter(function (k) { return k >= todayIso(); })[0] || keys[keys.length - 1]; }
+    if (keys.length && !state.mealDate && ym !== todayIso().slice(0, 7)) { keys.sort(); state.mealDate = keys[0]; }
     renderMeals();
   }).catch(function () {
     neisBusy = false; neisLoaded[sc.code + ym] = false;
@@ -1832,7 +1859,9 @@ function analyzeMonth() {
   var list2 = loadMyMeals().filter(function (x) { return keys.indexOf(x.date) < 0; });
   keys.forEach(function (k) { list2.push({ date: k, items: parsed[k] }); });
   saveMyMeals(list2);
-  keys.sort(); state.mealDate = keys.filter(function (k) { return k >= todayIso(); })[0] || keys[0];
+  keys.sort();
+  // 이번 달 식단표면 오늘 날짜로, 다른 달이면 그 달 첫 급식일로
+  state.mealDate = keys.some(function (k) { return k.slice(0, 7) === todayIso().slice(0, 7); }) ? todayIso() : keys[0];
   mealTab = "month";
   setMealTitle();
   renderMeals();
@@ -1916,15 +1945,22 @@ document.addEventListener("click", function (e) {
     if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
   } else if (action === "meal-prev" || action === "meal-next") {
     var days = mealDays();
-    var day = selectedMeal();
-    var idx = -1; if (day) days.forEach(function (d, i) { if (d.date === day.date) idx = i; });
-    var next = days[idx + (action === "meal-next" ? 1 : -1)];
-    if (next) { state.mealDate = next.date; renderMeals(); }
-    else if (action === "meal-next" && schoolInfo() && day) {
-      var nm = new Date(Number(day.date.slice(0, 4)), Number(day.date.slice(5, 7)), 1);
+    var cur = state.mealDate || todayIso(), tdy = todayIso();
+    var nbh = neighborMeals(days, cur);
+    var next = action === "meal-next" ? nbh.next : nbh.prev;
+    // 오늘을 건너뛰지 않게: 오늘 급식이 없어도 오늘을 한 번 거쳐 감
+    if (cur !== tdy && ((action === "meal-next" && cur < tdy && (!next || next.date > tdy)) || (action === "meal-prev" && cur > tdy && (!next || next.date < tdy)))) { state.mealDate = tdy; renderMeals(); }
+    else if (next) { state.mealDate = next.date; renderMeals(); }
+    else if (action === "meal-next" && schoolInfo()) {
+      var nm = new Date(Number(cur.slice(0, 4)), Number(cur.slice(5, 7)), 1);
       state.mealDate = nm.getFullYear() + "-" + String(nm.getMonth() + 1).padStart(2, "0") + "-01";
       loadNeisMonth(state.mealDate.slice(0, 7));
     }
+  } else if (action === "meal-today") {
+    state.mealDate = todayIso();
+    var tm = state.mealDate.slice(0, 7);
+    if (schoolInfo() && !neisLoaded[schoolInfo().code + tm]) loadNeisMonth(tm); else renderMeals();
+    var mh0 = document.querySelector(".meal-head"); if (mh0 && mh0.scrollIntoView) mh0.scrollIntoView({ behavior: "smooth", block: "start" });
   } else if (action === "pc-tab") {
     mealTab = btn.getAttribute("data-tab"); renderMeals();
   } else if (action === "pc-photo") {
@@ -2042,11 +2078,7 @@ document.addEventListener("change", function (e) {
     if (!neisLoaded[schoolInfo().code + lm]) { loadNeisMonth(lm); return; }
   }
   if (e.target.id === "mealDate") {
-    var days = mealDays();
-    var near = null;
-    days.forEach(function (d) { if (!near && d.date >= e.target.value) near = d; });
-    if (!near) near = days[days.length - 1];
-    if (near) { state.mealDate = near.date; renderMeals(); }
+    if (e.target.value) { state.mealDate = e.target.value; renderMeals(); }
   }
 });
 
