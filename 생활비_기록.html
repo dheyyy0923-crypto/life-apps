@@ -112,7 +112,7 @@
   <div id="catCards"></div>
   <section class="card">
     <h1>월별 사용액</h1>
-    <p class="legend"><span><i style="background:#1E8A55"></i>식비</span><span><i style="background:#C22F63"></i>뷰티</span></p>
+    <p class="legend"><span><i style="background:#1E8A55"></i>식비</span><span><i style="background:#C22F63"></i>뷰티</span><span><i style="background:#7a7466"></i>기타</span></p>
     <div class="months" id="months"></div>
   </section>
   <input class="search" id="search" placeholder="검색 · 메모, 구매처, 결제수단" aria-label="기록 검색">
@@ -162,9 +162,10 @@ var SUBS = [
   { key:"cosmetics", label:"화장품", cat:"beauty", color:"#C22F63" },
   { key:"hair", label:"헤어", cat:"beauty", color:"#7d639f" },
   { key:"nail", label:"네일", cat:"beauty", color:"#c05f8d" },
-  { key:"care", label:"관리", cat:"beauty", color:"#5d7f9e" }
+  { key:"care", label:"관리", cat:"beauty", color:"#5d7f9e" },
+  { key:"etc", label:"기타", cat:"etc", color:"#7a7466" }
 ];
-var CAT = { food:"식비", beauty:"뷰티" };
+var CAT = { food:"식비", beauty:"뷰티", etc:"기타" };
 function subInfo(k){ for (var i=0;i<SUBS.length;i++) if (SUBS[i].key===k) return SUBS[i]; return SUBS[0]; }
 function pad(n){ return (n<10?"0":"")+n; }
 function todayStr(){ var d=new Date(); return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
@@ -185,7 +186,7 @@ var editingIndex = -1, formSub = "eatout";
 
 function render(){
   var tabsEl = document.getElementById("tabs");
-  tabsEl.innerHTML = [["all","전체"],["food","식비"],["beauty","뷰티"]].map(function(t){
+  tabsEl.innerHTML = [["all","전체"],["food","식비"],["beauty","뷰티"],["etc","기타"]].map(function(t){
     return '<button data-tab="'+t[0]+'" class="'+(tab===t[0]?"on":"")+'">'+t[1]+'</button>';
   }).join("");
   Array.prototype.forEach.call(tabsEl.querySelectorAll("button"), function(b){
@@ -230,8 +231,10 @@ function render(){
     .reduce(function(s,r){ return s+r.amount; },0);
   var beautyTotal = monthRows.filter(function(r){ return subInfo(r.subcategory).cat==="beauty"; })
     .reduce(function(s,r){ return s+r.amount; },0);
-  var grand = foodTotal + beautyTotal;
-  document.getElementById("catCards").innerHTML = [["food",foodTotal,"#1E8A55"],["beauty",beautyTotal,"#C22F63"]].map(function(c){
+  var etcTotal = monthRows.filter(function(r){ return subInfo(r.subcategory).cat==="etc"; })
+    .reduce(function(s,r){ return s+r.amount; },0);
+  var grand = foodTotal + beautyTotal + etcTotal;
+  document.getElementById("catCards").innerHTML = [["food",foodTotal,"#1E8A55"],["beauty",beautyTotal,"#C22F63"],["etc",etcTotal,"#7a7466"]].map(function(c){
     var pct = grand>0 ? Math.round(c[1]/grand*100) : 0;
     return '<section class="card catcard"><div><p style="margin:0;font-weight:700">'
       + '<span class="coin" style="background:'+c[2]+'">'+CAT[c[0]].slice(0,1)+'</span>'+CAT[c[0]]
@@ -244,15 +247,17 @@ function render(){
     var mrows = rows.filter(function(r){ return r.date.slice(0,7)===mm; });
     last6.push({ month:mm,
       food: mrows.filter(function(r){ return subInfo(r.subcategory).cat==="food"; }).reduce(function(s,r){ return s+r.amount; },0),
-      beauty: mrows.filter(function(r){ return subInfo(r.subcategory).cat==="beauty"; }).reduce(function(s,r){ return s+r.amount; },0) });
+      beauty: mrows.filter(function(r){ return subInfo(r.subcategory).cat==="beauty"; }).reduce(function(s,r){ return s+r.amount; },0),
+      etc: mrows.filter(function(r){ return subInfo(r.subcategory).cat==="etc"; }).reduce(function(s,r){ return s+r.amount; },0) });
   }
-  var max6 = Math.max.apply(null, [1].concat(last6.map(function(d){ return d.food+d.beauty; })));
+  var max6 = Math.max.apply(null, [1].concat(last6.map(function(d){ return d.food+d.beauty+d.etc; })));
   var monthsEl = document.getElementById("months");
   monthsEl.innerHTML = last6.map(function(d){
-    var sum = d.food + d.beauty;
+    var sum = d.food + d.beauty + d.etc;
     return '<button data-month="'+d.month+'"><span class="mv">'+(sum>0?Math.round(sum/10000)+"만":"0")+'</span>'
       + '<span class="col"><span style="height:'+(d.food/max6*100)+'%;background:#1E8A55"></span>'
-      + '<span style="height:'+(d.beauty/max6*100)+'%;background:#C22F63"></span></span>'
+      + '<span style="height:'+(d.beauty/max6*100)+'%;background:#C22F63"></span>'
+      + '<span style="height:'+(d.etc/max6*100)+'%;background:#7a7466"></span></span>'
       + '<span class="ml'+(d.month===month?" on":"")+'">'+Number(d.month.slice(5))+'월</span></button>';
   }).join("");
   Array.prototype.forEach.call(monthsEl.querySelectorAll("button"), function(b){
@@ -282,7 +287,7 @@ function render(){
     var info = subInfo(x.r.subcategory);
     var memo = x.r.memo || info.label;
     if (x.r.installmentMonths) memo += " · 할부 "+x.r.installmentIndex+"/"+x.r.installmentMonths;
-    var meta = CAT[info.cat]+" · "+info.label + (x.r.store ? " · "+x.r.store : "") + (x.r.payment ? " · "+x.r.payment : "");
+    var meta = (info.cat===info.key ? info.label : CAT[info.cat]+" · "+info.label) + (x.r.store ? " · "+x.r.store : "") + (x.r.payment ? " · "+x.r.payment : "");
     buf += '<li><button class="item" data-i="'+x.i+'"><span class="coin" style="background:'+info.color+'">'+info.label.slice(0,1)+'</span>'
       + '<span class="mid"><span class="memo">'+esc(memo)+'</span><br><span class="meta">'+esc(meta)+'</span></span>'
       + '<span class="amt">'+won(x.r.amount)+'</span></button></li>';
@@ -300,7 +305,7 @@ function renderCats(){
   var el = document.getElementById("fCats");
   el.innerHTML = SUBS.map(function(s){
     return '<button data-sub="'+s.key+'" class="'+(formSub===s.key?"on":"")+'"'
-      + (formSub===s.key ? ' style="background:'+s.color+'"' : "") + '>'+s.label+'<small>'+CAT[s.cat]+'</small></button>';
+      + (formSub===s.key ? ' style="background:'+s.color+'"' : "") + '>'+s.label+'<small>'+(s.cat===s.key?"&nbsp;":CAT[s.cat])+'</small></button>';
   }).join("");
   Array.prototype.forEach.call(el.querySelectorAll("button"), function(b){
     b.onclick = function(){ formSub = b.getAttribute("data-sub"); renderCats(); };
