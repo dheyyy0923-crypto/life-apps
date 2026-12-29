@@ -21,11 +21,17 @@
     if (i >= SDK.length) return done();
     var s = document.createElement("script"); s.src = SDK[i];
     s.onload = function () { load(i + 1, done); };
-    s.onerror = function () { msg("오프라인"); };
+    s.onerror = function () { msg("오프라인"); ready(false); };
     document.head.appendChild(s);
   }
 
   var user = null, ref = null, timer = null, applying = false;
+  /* 앱이 "기록을 다 불러왔는지" 알 수 있게: window.lifeSync.ready 가 true 가 되면 document 에 "lifesync" 이벤트를 보냄 */
+  window.lifeSync = { ready: false, signedIn: false };
+  function ready(signedIn, failed) {
+    window.lifeSync.ready = true; window.lifeSync.signedIn = !!signedIn; window.lifeSync.failed = !!failed;
+    try { document.dispatchEvent(new CustomEvent("lifesync", { detail: window.lifeSync })); } catch (e) {}
+  }
   var rawSet = Storage.prototype.setItem, rawRemove = Storage.prototype.removeItem;
   function snapshotLocal() { var o = {}; KEYS.forEach(function (k) { var v = localStorage.getItem(k); if (v != null) o[k] = v; }); return o; }
   function push() {
@@ -61,13 +67,13 @@
     }
     auth.onAuthStateChanged(function (u) {
       user = u;
-      if (!u) { ref = null; msg(""); btn("구글로 로그인", login); return; }
+      if (!u) { ref = null; msg(""); btn("구글로 로그인", login); ready(false); return; }
       btn("로그아웃", logout);
       msg("불러오는 중…");
       ref = db.collection("users").doc(u.uid).collection("apps").doc(APP);
       ref.get().then(function (d) {
         var remote = d.exists ? (d.data().data || {}) : null;
-        if (!remote) { push(); return; }
+        if (!remote) { push(); ready(true); return; }
         var local = snapshotLocal(), changed = false;
         applying = true;
         KEYS.forEach(function (k) {
@@ -79,7 +85,8 @@
         if (changed && !sessionStorage.getItem(flag)) { sessionStorage.setItem(flag, "1"); location.reload(); return; }
         sessionStorage.removeItem(flag);
         msg("✓ 저장됨");
-      }).catch(function () { msg("기록을 불러오지 못했어요"); });
+        ready(true);
+      }).catch(function () { msg("기록을 불러오지 못했어요"); ready(true, true); });
     });
   });
 })();

@@ -65,6 +65,11 @@
   .close { float:right; width:40px; height:40px; border-radius:999px; background:#eef0e6; font-size:17px; }
   .err { color:#c62828; font-size:14px; font-weight:600; margin-top:14px; }
   .backup button { background:#eef0e6; border-radius:999px; padding:12px 18px; font-weight:700; font-size:14px; margin:10px 6px 0 0; }
+  .plain { width:100%; margin-top:8px; padding:12px; font-weight:600; color:#67705f; }
+  .linknote { font-size:14px; line-height:1.5; margin:10px 0 0; }
+  .linknote.warn { color:#9a4a00; font-weight:600; }
+  .linkbad { margin:10px 0 0; padding-left:18px; color:#c62828; font-size:14px; font-weight:600; }
+  .sheet ul { padding:4px 16px; }
   .catcard { display:flex; justify-content:space-between; align-items:center; }
   .catcard .coin { width:32px; height:32px; display:inline-flex; vertical-align:middle; margin-right:8px; }
   .catsum { font-family:"AppleMyungjo","Noto Serif KR",serif; font-size:28px; font-weight:700; margin-top:6px; }
@@ -124,6 +129,9 @@
     <button id="importBtn">백업 파일 불러오기</button>
     <input type="file" id="importFile" accept="application/json,.json" hidden>
     <p class="small" id="backupMsg"></p>
+    <label for="pasteLink">받은 링크로 기록 넣기</label>
+    <input class="field" id="pasteLink" placeholder="받은 기록 링크를 여기에 붙여넣기" autocomplete="off">
+    <p class="small dim">링크를 눌렀는데 이 앱이 아니라 다른 창에서 열렸다면, 그 링크를 복사해 여기에 붙여넣으세요.</p>
   </section>
 </main>
 <div class="bottom"><div class="in"><button class="add" id="addBtn">+ 기록하기</button></div></div>
@@ -149,6 +157,19 @@
     <p class="err" id="fErr"></p>
     <button class="save" id="saveBtn">저장하기</button>
     <button class="del" id="delBtn" hidden>이 기록 삭제하기</button>
+  </div></div>
+</div>
+
+<div class="sheetbg" id="linkBg">
+  <div class="sheet"><div class="in">
+    <button class="close" id="linkClose" aria-label="닫기">✕</button>
+    <h1 id="linkTitle">받은 기록 넣기</h1>
+    <p class="linknote dim" id="linkLead"></p>
+    <div id="linkList"></div>
+    <ul class="linkbad" id="linkBad" hidden></ul>
+    <p class="linknote" id="linkState"></p>
+    <button class="save" id="linkOk">넣기</button>
+    <button class="plain" id="linkCancel">넣지 않기</button>
   </div></div>
 </div>
 
@@ -428,10 +449,138 @@ document.getElementById("importFile").onchange = function(){
   });
 };
 
+/* ───── 링크로 기록 넣기 ─────
+   주소 끝 #add=<내용> 으로 기록을 받습니다. <내용>은 아래 JSON을 UTF-8 → base64url 로 바꾼 것.
+   { "id":"링크마다 다른 이름", "items":[ { "d":"2026-12-29", "a":4900, "s":"eatout", "m":"메모", "st":"구매처", "p":"결제수단", "i":3 } ] }
+   s = 분류 key(mart, delivery, eatout, cosmetics, hair, nail, care, etc), i = 할부 개월(없으면 일시불).
+   같은 id 의 링크는 한 번만 들어갑니다(넣은 id 목록은 LINK_KEY 에 저장되고 계정과도 맞춰짐). */
+var LINK_KEY = "saenghwalbi-link-done-v1";
+var linkPending = null;
+function linkDone(){ try { var a = JSON.parse(localStorage.getItem(LINK_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch(e) { return []; } }
+function b64urlToText(t){
+  t = t.replace(/-/g,"+").replace(/_/g,"/"); while (t.length % 4) t += "=";
+  var bin = atob(t), bytes = new Uint8Array(bin.length);
+  for (var i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder("utf-8").decode(bytes);
+}
+function validDate(d){
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return false;
+  var x = new Date(d+"T00:00:00"); return !isNaN(x) && x.getFullYear()+"-"+pad(x.getMonth()+1)+"-"+pad(x.getDate()) === d;
+}
+function cleanText(v){ return String(v==null?"":v).replace(/[\u0000-\u001f]/g," ").trim().slice(0,120); }
+function parseLink(text){
+  var m = /[#&]add=([A-Za-z0-9_\-+\/=]+)/.exec(text || "");
+  if (!m) return null;
+  var data;
+  try { data = JSON.parse(b64urlToText(m[1])); } catch(e) { return { error:"링크 내용을 읽지 못했어요. 링크가 중간에 잘렸는지 확인해 주세요." }; }
+  var list = data && Array.isArray(data.items) ? data.items : (data && (data.d || data.date) ? [data] : null);
+  if (!list || !list.length) return { error:"링크에 넣을 기록이 없어요." };
+  var id = cleanText(data.id) || m[1].slice(0,60);
+  var good = [], bad = [];
+  list.slice(0,30).forEach(function(it, n){
+    it = it || {};
+    var label = "기록 "+(n+1)+(cleanText(it.m||it.memo) ? " ("+cleanText(it.m||it.memo)+")" : "");
+    var date = cleanText(it.d || it.date);
+    var amtRaw = it.a != null ? it.a : it.amount;
+    var amount = typeof amtRaw === "number" ? amtRaw : (/^[\d,]+$/.test(String(amtRaw||"").trim()) ? Number(String(amtRaw).replace(/,/g,"")) : NaN);
+    var sub = cleanText(it.s || it.sub || it.subcategory);
+    var inst = it.i != null ? it.i : (it.inst != null ? it.inst : it.installmentMonths);
+    inst = inst == null || inst === "" ? 1 : Number(inst);
+    if (!validDate(date)) { bad.push(label+": 날짜가 올바르지 않아요"); return; }
+    if (!isFinite(amount) || amount < 0 || Math.round(amount) !== amount) { bad.push(label+": 금액이 숫자가 아니에요"); return; }
+    if (!SUBS.some(function(x){ return x.key === sub; })) { bad.push(label+": 모르는 분류예요"); return; }
+    if (!(inst >= 1 && inst <= 36 && Math.round(inst) === inst)) { bad.push(label+": 할부 개월이 올바르지 않아요"); return; }
+    good.push({ amount:amount, subcategory:sub, date:date, memo:cleanText(it.m||it.memo),
+      store:cleanText(it.st||it.store), payment:cleanText(it.p||it.payment), months:inst });
+  });
+  return { id:id, good:good, bad:bad };
+}
+function isStandalone(){ return window.navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches); }
+function syncState(){ return window.lifeSync || { ready:true, signedIn:false }; }
+function clearHash(){ if (/[#&]add=/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); }
+function closeLink(){ document.getElementById("linkBg").classList.remove("open"); linkPending = null; clearHash(); }
+function updateLinkState(){
+  if (!linkPending) return;
+  var okBtn = document.getElementById("linkOk"), st = document.getElementById("linkState");
+  var p = linkPending, ss = syncState();
+  st.className = "linknote dim"; okBtn.hidden = false; okBtn.disabled = false;
+  if (p.error) { st.className = "linknote warn"; st.textContent = p.error; okBtn.hidden = true; return; }
+  if (linkDone().indexOf(p.id) >= 0) { st.className = "linknote warn"; st.textContent = "이 링크의 기록은 이미 넣었어요. 두 번 들어가지 않아요."; okBtn.hidden = true; return; }
+  if (!p.good.length) { st.className = "linknote warn"; st.textContent = "넣을 수 있는 기록이 없어요."; okBtn.hidden = true; return; }
+  if (!ss.ready) { st.textContent = "계정 기록을 불러오는 중이에요. 잠시만 기다려 주세요."; okBtn.disabled = true; okBtn.textContent = "불러오는 중…"; return; }
+  if (ss.failed) { st.className = "linknote warn"; st.textContent = "계정 기록을 불러오지 못했어요. 인터넷을 확인하고 링크를 다시 열어 주세요."; okBtn.hidden = true; return; }
+  okBtn.textContent = p.good.length+"건 넣기";
+  if (ss.signedIn) st.textContent = "구글 계정에 저장돼서 홈 화면 앱에서도 보여요.";
+  else if (!isStandalone()) { st.className = "linknote warn"; st.textContent = "지금은 홈 화면 앱이 아닌 다른 창에서 열렸어요. 여기서 넣으면 이 창에만 저장돼요. 홈 화면 앱에 넣으려면 위쪽 「구글로 로그인」을 먼저 하거나, 링크를 복사해 홈 화면 앱 맨 아래 「받은 링크로 기록 넣기」 칸에 붙여넣으세요."; }
+  else st.textContent = "이 휴대폰의 앱에 저장돼요.";
+}
+function showLink(p){
+  linkPending = p;
+  closeSheet();
+  var lead = document.getElementById("linkLead"), listEl = document.getElementById("linkList"), badEl = document.getElementById("linkBad");
+  listEl.innerHTML = ""; badEl.innerHTML = ""; badEl.hidden = true; lead.textContent = "";
+  if (!p.error) {
+    lead.textContent = "아래 기록을 확인하고 「넣기」를 누르면 저장돼요.";
+    listEl.innerHTML = p.good.length ? "<ul>" + p.good.map(function(r){
+      var info = subInfo(r.subcategory), d = new Date(r.date+"T00:00:00");
+      var meta = (info.cat===info.key ? info.label : CAT[info.cat]+" · "+info.label) + " · " + (d.getMonth()+1)+"월 "+d.getDate()+"일"
+        + (r.store ? " · "+r.store : "") + (r.payment ? " · "+r.payment : "");
+      var instLine = "";
+      if (r.months > 1) {
+        var per = Math.floor(r.amount / r.months), rest = r.amount - per * r.months;
+        instLine = '<br><span class="meta">'+r.months+'개월 할부로 나눠 들어가요 · 한 달 '+won(per)+(rest ? " (마지막 달 "+won(per+rest)+")" : "")+'</span>';
+      }
+      return '<li><div class="item"><span class="coin" style="background:'+info.color+'">'+esc(info.label.slice(0,1))+'</span>'
+        + '<span class="mid"><span class="memo">'+esc(r.memo || info.label)+'</span><br><span class="meta">'+esc(meta)+'</span>'+instLine+'</span>'
+        + '<span class="amt">'+won(r.amount)+'</span></div></li>';
+    }).join("") + "</ul>" : "";
+    if (p.bad.length) { badEl.hidden = false; badEl.innerHTML = p.bad.map(function(b){ return "<li>"+esc(b)+" · 넣지 않아요</li>"; }).join(""); }
+  }
+  document.getElementById("linkBg").classList.add("open");
+  updateLinkState();
+}
+function applyLink(){
+  var p = linkPending, ss = syncState();
+  if (!p || p.error || !p.good.length || !ss.ready || ss.failed) return;
+  var done = linkDone();
+  if (done.indexOf(p.id) >= 0) { updateLinkState(); return; }
+  try { var fresh = JSON.parse(localStorage.getItem(KEY) || "null"); if (Array.isArray(fresh)) rows = fresh; } catch(e) {}
+  p.good.forEach(function(r){
+    if (r.months > 1) {
+      var per = Math.floor(r.amount / r.months), rest = r.amount - per * r.months;
+      for (var i = 0; i < r.months; i++) {
+        rows.push({ amount: per + (i === r.months-1 ? rest : 0), subcategory: r.subcategory,
+          date: addMonths(r.date, i), memo: r.memo, store: r.store, payment: r.payment,
+          installmentIndex: i+1, installmentMonths: r.months });
+      }
+    } else rows.push({ amount:r.amount, subcategory:r.subcategory, date:r.date, memo:r.memo,
+      store:r.store, payment:r.payment, installmentIndex:null, installmentMonths:null });
+  });
+  done.push(p.id); if (done.length > 500) done = done.slice(-500);
+  try { localStorage.setItem(LINK_KEY, JSON.stringify(done)); } catch(e) {}
+  save();
+  month = p.good[0].date.slice(0,7); tab = "all"; subFilter = null; query = ""; document.getElementById("search").value = "";
+  var n = p.good.length;
+  closeLink(); render();
+  document.getElementById("compare").textContent = "링크로 받은 기록 "+n+"건을 넣었어요";
+}
+document.getElementById("linkOk").onclick = applyLink;
+document.getElementById("linkCancel").onclick = closeLink;
+document.getElementById("linkClose").onclick = closeLink;
+document.getElementById("linkBg").onclick = function(e){ if (e.target === this) closeLink(); };
+document.addEventListener("lifesync", updateLinkState);
+function checkHash(){ var p = parseLink(location.hash); if (p) showLink(p); }
+window.addEventListener("hashchange", checkHash);
+document.getElementById("pasteLink").oninput = function(){
+  var p = parseLink(this.value);
+  if (p) { this.value = ""; this.blur(); showLink(p); }
+};
+checkHash();
+
 render();
 </script>
 <script src="shell.js?v=6"></script>
 <script src="press.js?v=6"></script>
-<script src="sync.js?v=6" data-app="expense" data-keys="saenghwalbi-homepage-blank-v1"></script>
+<script src="sync.js?v=7" data-app="expense" data-keys="saenghwalbi-homepage-blank-v1,saenghwalbi-link-done-v1"></script>
 </body>
 </html>

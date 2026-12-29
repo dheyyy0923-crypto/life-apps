@@ -7,7 +7,7 @@ GitHub Pages로 공개되어 누구나 자기 기록을 넣어 쓸 수 있습니
 - index.html: 앱 모음 첫 화면
 - 팔체질_식단.html: 뮤즈판 구성(홈 카드 01~05). 01 나의 팔체질 주치의(「Claude 주치의에게 물어보기」는 Claude 아티팩트 페이지 CLAUDE_DOCTOR_URL을 새 창으로 열고 주소 끝 #c-체질-k-몸체크-q-질문(UTF-8 16진수)으로 넘김. 그 페이지가 섭생표와 함께 Claude에게 물어 답함(보는 사람의 Claude 사용량). 「앱에서 바로 간단히 보기」는 AI 없는 규칙형 답), 02 식단 사진 판정(사진 글자 읽기 Tesseract.js), 03 급식 날짜별 보기(나이스 공개 급식 open.neis.go.kr, 인증키 없이 5건씩 / 한 달 식단표 사진 / 하루씩 입력), 04 음식 분류표 + 설명지 생활 안내, 05 내 몸 맞춤 식탁. 학교는 palchejil-school, 사진 판정 메뉴는 palchejil-photo-menu에 저장
 - 관리_스탬프_달력.html: 관리 종류별 스탬프 달력
-- 생활비_기록.html: 식비·뷰티 지출 기록
+- 생활비_기록.html: 식비·뷰티·기타 지출 기록. 링크로 기록 넣기: 주소 끝 #add=<base64url(UTF-8 JSON)>, JSON은 {"id":"링크마다 다른 이름","items":[{"d":"YYYY-MM-DD","a":금액,"s":"분류key","m":"메모","st":"구매처","p":"결제수단","i":할부개월}]}. 열면 확인 화면 → 「넣기」로 저장, 같은 id는 한 번만(saenghwalbi-link-done-v1). 앱 맨 아래 「받은 링크로 기록 넣기」 칸에 붙여넣어도 됨. sync.js는 window.lifeSync.ready / "lifesync" 이벤트로 계정 기록을 다 불러왔는지 알려 줌
 - sync.js: 구글 로그인과 기록 동기화(Firebase 프로젝트 rosetta-life-apps). 각 앱 맨 아래 <script src="sync.js" data-app=... data-keys=...>로 붙어 있음
 - privacy.html: 개인정보 처리 안내
 - 고전_카드.html: 고전 문장 따라 쓰기(뮤즈 React 번들). <head> 맨 위 연결부 스크립트가 뮤즈 서버(./actions) 대신 localStorage(gojeon-notes-v1, 손글씨는 gojeon-hand-v1)에 저장. 번들 본문은 고치지 말고 연결부와 theme.css로 고칩니다
