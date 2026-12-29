@@ -68,7 +68,8 @@
   .plain { width:100%; margin-top:8px; padding:12px; font-weight:600; color:#67705f; }
   .linknote { font-size:14px; line-height:1.5; margin:10px 0 0; }
   .linknote.warn { color:#9a4a00; font-weight:600; }
-  .linkbad { margin:10px 0 0; padding-left:18px; color:#c62828; font-size:14px; font-weight:600; }
+  body .sheet ul.linkbad { margin:10px 0 0; padding:0 4px; list-style:none; background:none; border:0; box-shadow:none; color:#c62828; font-size:14px; font-weight:600; line-height:1.6; }
+  body .sheet ul.linkbad li { border:0; }
   .sheet ul { padding:4px 16px; }
   .catcard { display:flex; justify-content:space-between; align-items:center; }
   .catcard .coin { width:32px; height:32px; display:inline-flex; vertical-align:middle; margin-right:8px; }
@@ -504,9 +505,10 @@ function updateLinkState(){
   var okBtn = document.getElementById("linkOk"), st = document.getElementById("linkState");
   var p = linkPending, ss = syncState();
   st.className = "linknote dim"; okBtn.hidden = false; okBtn.disabled = false;
-  if (p.error) { st.className = "linknote warn"; st.textContent = p.error; okBtn.hidden = true; return; }
-  if (linkDone().indexOf(p.id) >= 0) { st.className = "linknote warn"; st.textContent = "이 링크의 기록은 이미 넣었어요. 두 번 들어가지 않아요."; okBtn.hidden = true; return; }
-  if (!p.good.length) { st.className = "linknote warn"; st.textContent = "넣을 수 있는 기록이 없어요."; okBtn.hidden = true; return; }
+  var cancelBtn = document.getElementById("linkCancel"); cancelBtn.textContent = "넣지 않기";
+  if (p.error) { st.className = "linknote warn"; st.textContent = p.error; okBtn.hidden = true; cancelBtn.textContent = "닫기"; return; }
+  if (linkDone().indexOf(p.id) >= 0) { st.className = "linknote warn"; st.textContent = "이 링크의 기록은 이미 넣었어요. 두 번 들어가지 않아요."; okBtn.hidden = true; cancelBtn.textContent = "닫기"; return; }
+  if (!p.good.length) { st.className = "linknote warn"; st.textContent = "넣을 수 있는 기록이 없어요."; okBtn.hidden = true; cancelBtn.textContent = "닫기"; return; }
   if (!ss.ready) { st.textContent = "계정 기록을 불러오는 중이에요. 잠시만 기다려 주세요."; okBtn.disabled = true; okBtn.textContent = "불러오는 중…"; return; }
   if (ss.failed) { st.className = "linknote warn"; st.textContent = "계정 기록을 불러오지 못했어요. 인터넷을 확인하고 링크를 다시 열어 주세요."; okBtn.hidden = true; return; }
   okBtn.textContent = p.good.length+"건 넣기";
